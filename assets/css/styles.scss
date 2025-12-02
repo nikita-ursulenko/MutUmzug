@@ -1346,6 +1346,8 @@ section {
     font-size: 2rem;
     line-height: 1;
     margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
 }
 
 .feature-title {
@@ -1354,6 +1356,7 @@ section {
     font-weight: 700;
     color: $color-text-dark;
     margin: 0;
+    margin-left: 0.5rem;
 
     strong {
         font-weight: 700;

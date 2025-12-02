@@ -37,8 +37,12 @@ return [
     // Страница "Über Uns"
     '/ueber-uns/' => [
         '/assets/images/about/about_background.jpg' => 'Über uns – MUT Umzüge & Transport Hintergrundbild',
-        '/assets/images/main/main-about.jpg' => 'Über uns – Unser Team und unsere Erfahrung',
-        // Добавьте здесь изображения для страницы "Über Uns"
+        '/assets/images/about/svg/experience.svg' => 'Langjährige Erfahrung – Jahrzehntelange Expertise in der Umzugsbranche',
+        '/assets/images/about/svg/abordare.svg' => 'Kundenzentrierter Ansatz – Fokus auf Ihre individuellen Bedürfnisse',
+        '/assets/images/about/svg/service.svg' => 'Vollständiger Service – Von der Planung bis zur Lieferung',
+        '/assets/images/about/svg/fursoge.svg' => 'Fürsorge und Sorgfalt – Höchste Qualität und Sicherheit',
+        '/assets/images/about/svg/inovation.svg' => 'Innovation und Nachhaltigkeit – Moderne Technologie und Umweltbewusstsein',
+        '/assets/images/about/svg/vertrauen.svg' => 'Vertrauen und Zuverlässigkeit – Transparenz und termingerechte Ausführung',
     ],
 
     // Общие изображения (используются на всех страницах)
