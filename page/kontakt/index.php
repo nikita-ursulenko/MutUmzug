@@ -296,9 +296,55 @@ require_once $rootDir . '/Layout/header.php';
                     </div>
                 </div>
                 <div class="form-submit-wrapper">
-                    <button type="submit" class="btn btn-primary contact-form-submit">TRIMITE</button>
+                    <?= Button::render('TRIMITE', null, 'primary', ['type' => 'submit', 'class' => 'contact-form-submit']); ?>
                 </div>
             </form>
+        </div>
+    </section>
+
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-info-wrapper">
+                <h2 class="contact-info-title">Kontakt</h2>
+                
+                <div class="contact-info-content">
+                    <div class="contact-info-block">
+                        <p class="contact-info-subtitle"><strong>Hier finden Sie uns</strong></p>
+                        <div class="contact-details">
+                            <p class="contact-company">
+                                <a href="/" class="contact-link">MUT Umzüge & Transport</a>
+                                <br>
+                                <span class="contact-address">Mainzer Straße 97,</span>
+                                <a href="https://www.google.com/maps?ll=50.064498,8.250973&z=14&t=m&hl=ru-RU&gl=US&mapclient=embed&q=Mainzer+Str.+97+65189+Wiesbaden" target="_blank" rel="noopener noreferrer" class="contact-link">65189 Wiesbaden</a>
+                            </p>
+                            <p class="contact-phone">Telefon: <a href="tel:+4961113702579">+49 61113702579</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-email-row">
+                        <span class="contact-email-label">E-Mail:</span>
+                        <a href="mailto:info@mut-umzug.de" class="contact-email-link">info@mut-umzug.de</a>
+                    </div>
+
+                    <div class="contact-map-row">
+                        <a href="https://maps.google.com/?q=Mainzer+Straße+97,+65189+Wiesbaden" target="_blank" rel="noopener noreferrer" class="contact-map-link">ZUR NAVIGATION</a>
+                    </div>
+                </div>
+
+                <div class="contact-map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d20489.30867674381!2d8.250973!3d50.064498!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bdbdf1f69979b9%3A0xcd44b61c6f95c679!2zTWFpbnplciBTdHIuIDk3LCA2NTE4OSBXaWVzYmFkZW4sINCT0LXRgNC80LDQvdC40Y8!5e0!3m2!1sru!2sus!4v1764684306511!5m2!1sru!2sus"
+                        width="100%"
+                        height="453"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="contact-map-iframe"
+                        title="Karte: MUT Umzüge & Transport, Mainzer Straße 97, 65189 Wiesbaden">
+                    </iframe>
+                </div>
+            </div>
         </div>
     </section>
 </main>

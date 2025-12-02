@@ -9,6 +9,8 @@ $color-secondary: #129fff;
 $color-secondary-dark: #0d7fcc;
 $color-accent: #ff8c00;
 $color-accent-dark: #e67e00;
+$color-cyan: #6ec1e4;
+$color-cyan-dark: #5ba8c4;
 $color-text: #222222;
 $color-text-dark: #0a0001;
 $color-white: #ffffff;
@@ -198,6 +200,16 @@ ul {
 
     &:hover {
         background-color: $color-secondary-dark;
+        color: $color-white;
+    }
+}
+
+.btn-cyan {
+    background-color: $color-cyan;
+    color: $color-white;
+
+    &:hover {
+        background-color: $color-cyan-dark;
         color: $color-white;
     }
 }
@@ -2192,5 +2204,1498 @@ section {
     &:focus {
         outline: none;
         box-shadow: 0 0 0 3px rgba(1, 112, 185, 0.3);
+    }
+}
+
+/* ========================================
+   Contact Info Section (after form)
+   ======================================== */
+
+.contact-info-section {
+    padding: 45.4px 0 0;
+    background-color: $color-white;
+    width: 100%;
+}
+
+.contact-info-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.contact-info-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    text-transform: uppercase;
+    color: #0a0001;
+    margin: 0 0 25.6px 0;
+    width: 100%;
+    max-width: 1140px;
+}
+
+.contact-info-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 0 25.59px;
+    width: 100%;
+    max-width: 1140px;
+    gap: 25.6px;
+}
+
+.contact-info-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    gap: 0;
+}
+
+.contact-info-subtitle {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-text;
+    margin: 0 0 0 0;
+    width: 100%;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    gap: 0;
+}
+
+.contact-company {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-text;
+    margin: 0;
+    align-items: center;
+    gap: 0;
+}
+
+.contact-link {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #00baee;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: darken(#00baee, 10%);
+        text-decoration: underline;
+    }
+}
+
+.contact-address {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-text;
+}
+
+.contact-phone {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-text;
+    margin: 0;
+
+    a {
+        color: $color-text;
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: $color-primary;
+            text-decoration: underline;
+        }
+    }
+}
+
+.contact-email-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    gap: 0;
+}
+
+.contact-email-label {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-text;
+    margin-right: 4px;
+}
+
+.contact-email-link {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #00baee;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: darken(#00baee, 10%);
+        text-decoration: underline;
+    }
+}
+
+.contact-map-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+}
+
+.contact-map-link {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #00baee;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: darken(#00baee, 10%);
+        text-decoration: underline;
+    }
+}
+
+.contact-map-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    max-width: 1140px;
+    height: 453px;
+    margin: 0;
+}
+
+.contact-map-iframe {
+    width: 100%;
+    max-width: 1140px;
+    height: 453px;
+    border: 0;
+    border-radius: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        height: 400px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        height: 300px;
+    }
+}
+
+/* ========================================
+   Lagerhaus2 Page Styles
+   ======================================== */
+
+.lagerhaus-hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    height: 734.18px;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 20px;
+
+    @media (max-width: $breakpoint-tablet) {
+        min-height: 400px;
+        height: auto;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: 350px;
+        padding: 10px;
+        height: auto;
+    }
+}
+
+.lagerhaus-hero-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-image: url("/assets/images/lagerhouse/lagerhouse2/hero_lagerhouse.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.lagerhaus-hero-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: #3a3a3a;
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.lagerhaus-hero-title-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1420px;
+    margin: 0 auto;
+    z-index: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0 20px;
+    }
+}
+
+.lagerhaus-hero-title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 0;
+    width: 100%;
+    max-width: 1140px;
+}
+
+.lagerhaus-hero-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 55px;
+    text-transform: uppercase;
+    color: #f2f5f7;
+    margin: 0;
+    width: 100%;
+    max-width: 928.45px;
+    padding: 109px 0 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 32px;
+        line-height: 42px;
+        padding-top: 60px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+        padding-top: 40px;
+    }
+}
+
+.lagerhaus-hero-bottom-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1420px;
+    margin: 0 auto;
+    z-index: 2;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0 20px;
+    }
+}
+
+.lagerhaus-hero-bottom-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 0;
+    gap: 20px;
+    width: 100%;
+    max-width: 1140px;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 20px;
+    }
+}
+
+.lagerhaus-hero-text-column {
+    width: 100%;
+    max-width: 560px;
+    flex: 1;
+}
+
+.lagerhaus-hero-text-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 33px;
+    width: 100%;
+    gap: 0;
+    position: relative;
+}
+
+.lagerhaus-hero-button-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 100%;
+    max-width: 560px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+.lagerhaus-hero-question {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #f2f5f7;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 444px;
+}
+
+.lagerhaus-hero-subtitle {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #f2f5f7;
+    margin: 25.28px 0 0 0;
+    padding: 0;
+    width: 100%;
+    max-width: 444px;
+}
+
+.lagerhaus-hero-description {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #f2f5f7;
+    margin: 47.46px 0 0 0;
+    padding: 0;
+    width: 100%;
+    max-width: 450px;
+}
+
+.lagerhaus-hero-button-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 100%;
+}
+
+/* Section Divider */
+.section-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 20px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 10px 20px;
+    }
+}
+
+.divider-line {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1420px;
+    height: 1px;
+    border-top: 0.8px solid #000000;
+}
+
+.divider-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    width: 100%;
+    max-width: 1420px;
+    height: auto;
+
+    img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+    }
+}
+
+/* Content Section */
+.lagerhaus-content-section {
+    padding: 10px 0;
+    width: 100%;
+}
+
+.lagerhaus-two-column {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 32px 33px;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        padding: 32px 20px;
+        gap: 30px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 20px 15px;
+        gap: 20px;
+    }
+
+    &.lagerhaus-reverse {
+        @media (min-width: 922px) {
+            flex-direction: row-reverse;
+        }
+    }
+}
+
+.lagerhaus-text-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    max-width: 560px;
+    gap: 19.4px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+    }
+}
+
+.lagerhaus-section-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 34px;
+    color: #0a0001;
+    margin: 0;
+    width: 100%;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 20px;
+        line-height: 28px;
+    }
+}
+
+.lagerhaus-text {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-text;
+    margin: 0;
+    width: 100%;
+}
+
+.lagerhaus-button-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.lagerhaus-image-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    width: 100%;
+    max-width: 560px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+    }
+}
+
+.lagerhaus-image-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 25px;
+    position: relative;
+
+    &::after {
+        content: "";
+        display: block;
+        padding-bottom: 66.67%; // 3:2 aspect ratio
+    }
+
+    img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.05);
+    }
+}
+
+/* ========================================
+   Firmenumzug Page Styles
+   ======================================== */
+
+/* Hero Section */
+.firmenumzug-hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 900px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 279.35px 20px 279.36px;
+    isolation: isolate;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    @media (max-width: $breakpoint-tablet) {
+        min-height: 600px;
+        padding: 150px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: 500px;
+        padding: 100px 20px;
+    }
+}
+
+.firmenumzug-hero-background-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(122.01deg, rgba(16, 42, 67, 0.95) 23%, rgba(56, 190, 201, 0.75) 94%);
+    z-index: 0;
+}
+
+.firmenumzug-hero-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 1140px;
+    max-width: 1140px;
+    height: auto;
+    z-index: 1;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+.firmenumzug-hero-content-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
+    padding: 0;
+    width: 100%;
+    gap: 0;
+}
+
+.firmenumzug-hero-text-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 19.3px 20px 10px;
+    width: 627px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        padding: 0 20px 20px;
+    }
+}
+
+.firmenumzug-hero-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: #ffffff;
+    width: 100%;
+    margin: 0 0 19.2px 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+.firmenumzug-hero-description-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 19.2px 20px 50.98px;
+    width: 100%;
+}
+
+.firmenumzug-hero-description {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 23.4px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    width: 100%;
+    margin: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 16px;
+        line-height: 22px;
+    }
+}
+
+.firmenumzug-hero-image-column {
+    width: 513px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 3px;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* Content Section */
+.firmenumzug-content-section {
+    padding: 86.4px 20px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 60px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 40px 15px;
+    }
+}
+
+.firmenumzug-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 19.2px 20px 45.6px;
+    gap: 20px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.firmenumzug-section-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: #0a0001;
+    width: 100%;
+    margin: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+.firmenumzug-intro-text {
+    width: 100%;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        color: #222222;
+        margin: 0;
+
+        .text-link {
+            color: #00baee;
+            text-decoration: none;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: darken(#00baee, 10%);
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+/* Services Grid */
+.firmenumzug-services-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+.firmenumzug-service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 20px 85.6px;
+    gap: 40px;
+    width: 379.95px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+.firmenumzug-service-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    width: 100%;
+    max-width: 339.95px;
+    height: 339.95px;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+        height: auto;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+        border-radius: 3px;
+    }
+}
+
+.firmenumzug-service-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    gap: 25.6px;
+    width: 100%;
+}
+
+.firmenumzug-service-title {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    color: #222222;
+    width: 100%;
+    margin: 0;
+}
+
+.firmenumzug-service-text {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    color: #222222;
+    width: 100%;
+    margin: 0;
+}
+
+/* Diskretion Section */
+.firmenumzug-discret-section {
+    position: relative;
+    width: 100%;
+    min-height: 450px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 86.4px 20px;
+    isolation: isolate;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f2f5f7;
+
+    @media (max-width: $breakpoint-tablet) {
+        min-height: 400px;
+        padding: 60px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: 350px;
+        padding: 40px 15px;
+    }
+}
+
+.firmenumzug-discret-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(16, 42, 67, 0.95) 23%, rgba(56, 190, 201, 0.75) 94%);
+    z-index: 0;
+}
+
+.firmenumzug-discret-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
+    padding: 0;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    gap: 0;
+    z-index: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+.firmenumzug-discret-text-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 0;
+    width: 570px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+    }
+}
+
+.firmenumzug-discret-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    width: 100%;
+    padding: 19.2px 20px 0;
+    margin: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+.firmenumzug-discret-text {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.9);
+    width: 100%;
+    padding: 19.275px 20px 45.6px;
+    margin: 0;
+}
+
+.firmenumzug-discret-image-column {
+    width: 570px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 3px;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* Services List Section */
+.firmenumzug-services-list-section {
+    padding: 86.4px 20px 43.2px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 60px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 40px 15px;
+    }
+}
+
+.firmenumzug-services-list-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
+    padding: 0;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    gap: 20px;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+.firmenumzug-services-list-image-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 57px 0 0;
+    width: 570px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        padding: 0;
+    }
+
+    img {
+        width: 100%;
+        max-width: 473px;
+        height: auto;
+        border-radius: 3px;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
+.firmenumzug-services-list-text-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 0;
+    width: 570px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+    }
+}
+
+.firmenumzug-services-intro {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    color: #222222;
+    width: 100%;
+    padding: 20px 20px 44px;
+    margin: 0;
+}
+
+.firmenumzug-services-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    li {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        display: flex;
+        align-items: center;
+        color: #222222;
+        padding-left: 20px;
+        position: relative;
+        margin-bottom: 0;
+
+        &::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #222222;
+            font-weight: bold;
+        }
+    }
+}
+
+/* CTA Section */
+.firmenumzug-cta-section {
+    position: relative;
+    width: 100%;
+    min-height: 630px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 86.4px 20px;
+    isolation: isolate;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    @media (max-width: $breakpoint-tablet) {
+        min-height: 500px;
+        padding: 60px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: 400px;
+        padding: 40px 15px;
+    }
+}
+
+.firmenumzug-cta-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(121.45deg, rgba(16, 42, 67, 0.95) 23%, rgba(56, 190, 201, 0.75) 94%);
+    z-index: 0;
+}
+
+.firmenumzug-cta-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
+    padding: 0;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    gap: 0;
+    z-index: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+.firmenumzug-cta-text-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    width: 570px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+    }
+}
+
+.firmenumzug-cta-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 77px;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: #ffffff;
+    width: 100%;
+    padding: 20px 20px 10px;
+    margin: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 48px;
+        line-height: 58px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 36px;
+        line-height: 44px;
+    }
+}
+
+.firmenumzug-cta-description {
+    padding: 19.2px 20px 50.98px;
+    width: 100%;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 23.4px;
+        line-height: 24px;
+        display: flex;
+        align-items: center;
+        color: #ffffff;
+        margin: 0 0 30.2px 0;
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 18px;
+            line-height: 24px;
+        }
+    }
+}
+
+.firmenumzug-cta-contact {
+    padding: 0 20px;
+    width: 100%;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 23.4px;
+        line-height: 24px;
+        display: flex;
+        align-items: center;
+        color: #ffffff;
+        margin: 0 0 1.44px 0;
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 18px;
+            line-height: 24px;
+        }
+
+        a {
+            color: #ffffff;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.firmenumzug-cta-conclusion {
+    padding: 0 20px 20px;
+    width: 100%;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 23.4px;
+        line-height: 24px;
+        display: flex;
+        align-items: center;
+        color: #ffffff;
+        margin: 0;
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 18px;
+            line-height: 24px;
+        }
+    }
+}
+
+.firmenumzug-cta-button {
+    padding: 20px;
+    width: 100%;
+}
+
+.firmenumzug-cta-image-column {
+    width: 570px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 3px;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* Contact Map Section */
+.firmenumzug-contact-map-section {
+    padding: 86.4px 20px;
+    width: 100%;
+    background: #fafafa;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 60px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 40px 15px;
+    }
+}
+
+.firmenumzug-contact-map-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
+    padding: 0;
+    width: 100%;
+    max-width: 1270px;
+    margin: 0 auto;
+    gap: 20px;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+.firmenumzug-map-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 76.2px 0 0;
+    width: 762px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        padding: 0;
+    }
+}
+
+.firmenumzug-map-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    width: 100%;
+    max-width: 645.8px;
+
+    iframe {
+        width: 100%;
+        max-width: 600px;
+        height: 450px;
+        border: 0;
+        border-radius: 3px;
+
+        @media (max-width: $breakpoint-mobile) {
+            height: 300px;
+        }
+    }
+}
+
+.firmenumzug-contact-info-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    width: 508px;
+    min-width: 1px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+    }
+}
+
+.firmenumzug-contact-details {
+    width: 100%;
+    padding: 20px 20px 25.6px;
+}
+
+.firmenumzug-contact-subtitle {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    color: #222222;
+    margin: 0 0 25.6px 0;
+}
+
+.firmenumzug-contact-address {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #222222;
+    display: flex;
+    flex-direction: column;
+    gap: 25.6px;
+
+    p {
+        margin: 0;
+
+        a {
+            color: #00baee;
+            text-decoration: none;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: darken(#00baee, 10%);
+                text-decoration: underline;
+            }
+        }
     }
 }

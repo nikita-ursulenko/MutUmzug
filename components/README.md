@@ -18,6 +18,9 @@ echo Button::render('Текст кнопки', '/kontakt/', 'primary');
 // Кнопка с ссылкой и цветом accent
 echo Button::render('Текст кнопки', '/kontakt/', 'accent');
 
+// Кнопка с ссылкой и цветом cyan
+echo Button::render('Текст кнопки', '/kontakt/', 'cyan');
+
 // Кнопка без ссылки (button element)
 echo Button::render('Текст кнопки', null, 'primary');
 
@@ -33,7 +36,7 @@ echo Button::render('Текст кнопки', '/kontakt/', 'primary', [
 
 - `$text` (string, обязательный) - Текст кнопки
 - `$href` (string|null, опциональный) - URL ссылки. Если `null`, создаётся `<button>`, иначе `<a>`
-- `$color` (string, опциональный, по умолчанию 'primary') - Цвет кнопки: 'primary', 'accent' или 'secondary'
+- `$color` (string, опциональный, по умолчанию 'primary') - Цвет кнопки: 'primary', 'accent', 'secondary' или 'cyan'
 - `$attributes` (array, опциональный) - Дополнительные HTML атрибуты
 
 ### Доступные цвета
@@ -41,6 +44,7 @@ echo Button::render('Текст кнопки', '/kontakt/', 'primary', [
 - `'primary'` - использует `$color-primary` (синий)
 - `'accent'` - использует `$color-accent` (оранжевый)
 - `'secondary'` - использует `$color-secondary` (голубой)
+- `'cyan'` - использует `$color-cyan` (#6ec1e4, светло-голубой)
 
 ---
 
@@ -118,4 +122,3 @@ return [
     ],
 ];
 ```
-

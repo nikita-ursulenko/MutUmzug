@@ -39,6 +39,23 @@ return [
         '/assets/images/about/svg/vertrauen.svg' => 'Vertrauen und Zuverlässigkeit – Transparenz und termingerechte Ausführung',
     ],
 
+    // Страница "Lagerhaus"
+    '/lagerhaus/lagerhaus2/' => [
+        '/assets/images/lagerhouse/lagerhouse2/unsere.png' => 'Lagerhauslösungen – Professionelle Einlagerung für Haushaltsgegenstände, Büromöbel und Archive',
+        '/assets/images/lagerhouse/lagerhouse2/sicherheit.png' => 'Sicherheit und Schutz – Modernes Lagerhaus mit Videoüberwachung und Zugangskontrolle',
+        '/assets/images/main/main-mission.jpg' => 'Sicherheit und Schutz Ihrer Güter – Professionelle Lagerhausdienstleistungen',
+        '/assets/images/main/main-entsorg.jpg' => 'Sauberkeit und Klimatisierung – Optimale Bedingungen für die Aufbewahrung Ihrer Güter',
+        '/assets/images/main/main-about.jpg' => 'Einfacher Zugriff – Bequemer Zugang zu Ihren eingelagerten Gütern',
+    ],
+
+    // Страница "Firmenumzug"
+    '/lagerhaus/auslandsumzug-2/' => [
+        '/assets/images/main/main-services.jpg' => 'Firmenumzug – Professionelle Planung und Durchführung Ihres Büroumzugs',
+        '/assets/images/main/main-verpack.jpg' => 'Effizienter Transport – Sorgfältiger Transport Ihrer Geschäftsausstattung',
+        '/assets/images/main/main-mission.jpg' => 'Minimierung von Ausfallzeiten – Termingerechter Firmenumzug für minimale Betriebsunterbrechungen',
+        '/assets/images/main/main-about.jpg' => 'Firmenumzugsservice – Umfassende Unterstützung für Ihren Büroumzug',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
