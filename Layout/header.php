@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../components/Button.php';
+require_once __DIR__ . '/../components/Image.php';
 ?>
 <body>
     <header class="site-header">
@@ -22,7 +23,7 @@ require_once __DIR__ . '/../components/Button.php';
                 <div class="header-main-row container">
                     <div class="site-logo">
                         <a href="/" class="logo-link">
-                            <img src="/assets/images/logo-v2.svg" alt="MUT Umzüge Logo" class="logo-img">
+                            <?php echo Image::render('/assets/images/logo-v2.svg', null, ['class' => 'logo-img']); ?>
                         </a>
                     </div>
                     <nav class="main-navigation">

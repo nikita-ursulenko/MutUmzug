@@ -1165,6 +1165,209 @@ section {
 }
 
 /* ========================================
+   About Hero Section
+   ======================================== */
+
+.about-hero-section {
+    position: relative;
+    padding: 0;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+}
+
+.about-hero-background-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-image: url("/assets/images/about/about_background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+
+    &::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        background: linear-gradient(115.17deg, rgba(16, 42, 67, 0.95) 23%, rgba(56, 190, 201, 0.75) 94%);
+        z-index: 1;
+    }
+}
+
+.about-hero-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 5rem 0;
+    z-index: 2;
+}
+
+.about-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 60%;
+    max-width: 1440px;
+    padding: 0 10.4167%;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+    }
+}
+
+.about-hero-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: $color-white;
+    margin: 0 0 2rem 0;
+    padding: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 2.5rem;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 1.8rem;
+    }
+}
+
+.about-hero-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.about-hero-phone,
+.about-hero-website {
+    font-family: $font-primary;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: $color-white;
+    margin: 0;
+}
+
+.about-hero-description {
+    font-family: $font-primary;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: $color-white;
+    max-width: 800px;
+    margin: 0;
+}
+
+/* ========================================
+   About Page Section
+   ======================================== */
+
+.about-page-section {
+    padding: 3rem 0;
+}
+
+.about-page-header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.about-page-title {
+    font-family: $font-heading;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $color-text-dark;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 2rem;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 1.5rem;
+    }
+}
+
+.about-page-intro {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: $color-text;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.about-page-main-text {
+    max-width: 100%;
+
+    p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: $color-text;
+        margin-bottom: 1.5rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.about-page-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    @media (max-width: $breakpoint-tablet) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.feature-icon {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.feature-title {
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-text-dark;
+    margin: 0;
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+.feature-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $color-text;
+    margin: 0;
+}
+
+/* ========================================
    Footer
    ======================================== */
 

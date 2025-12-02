@@ -1,0 +1,19 @@
+# Rewrite rules для чистых URL
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Если запрашивается существующий файл (CSS, JS, изображения и т.д.), отдаем напрямую
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Проверяем, есть ли страница в папке page/ как директория с index.php
+    RewriteCond %{DOCUMENT_ROOT}/page%{REQUEST_URI}/index.php -f
+    RewriteRule ^(.*)$ /page/$1/index.php [L]
+
+    # Проверяем, есть ли страница в папке page/ как PHP файл
+    RewriteCond %{DOCUMENT_ROOT}/page%{REQUEST_URI}.php -f
+    RewriteRule ^(.*)$ /page/$1.php [L]
+</IfModule>
+

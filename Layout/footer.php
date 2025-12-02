@@ -20,7 +20,7 @@
             <div class="container">
                 <div class="footer-bottom-wrapper">
                     <div class="footer-logo">
-                        <img src="/assets/images/footer_logo.svg" alt="MUT Umzüge Logo">
+                        <?php echo Image::render('/assets/images/footer_logo.svg'); ?>
                     </div>
                     <div class="footer-bottom-right">
                         <p class="footer-info">MUT Umzüge & Transport | Mainzer Straße 97 | 65189 Wiesbaden | Telefon: +49 61113702579 | Email: info@mut-umzug.de</p>

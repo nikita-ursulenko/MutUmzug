@@ -36,6 +36,7 @@ return [
 
     // Страница "Über Uns"
     '/ueber-uns/' => [
+        '/assets/images/about/about_background.jpg' => 'Über uns – MUT Umzüge & Transport Hintergrundbild',
         '/assets/images/main/main-about.jpg' => 'Über uns – Unser Team und unsere Erfahrung',
         // Добавьте здесь изображения для страницы "Über Uns"
     ],

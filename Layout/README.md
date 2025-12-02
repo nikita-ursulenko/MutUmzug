@@ -44,12 +44,15 @@ require_once __DIR__ . '/Layout/footer.php';
 ### Основные переменные:
 
 - **`$page_title`** - Заголовок страницы (title)
+
   - По умолчанию: `'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge'`
 
 - **`$page_description`** - Описание страницы (meta description)
+
   - По умолчанию: `'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen...'`
 
 - **`$page_keywords`** - Ключевые слова (meta keywords, опционально)
+
   - По умолчанию: `'Umzug, Umzugsunternehmen, Wiesbaden...'`
 
 - **`$page_lang`** - Язык страницы
@@ -130,4 +133,3 @@ require_once __DIR__ . '/Layout/header.php';
 - Все переменные должны быть заданы **до** подключения `head.php`
 - Значения автоматически экранируются для безопасности (XSS защита)
 - Используйте значения по умолчанию, если мета-теги не требуют изменения
-
