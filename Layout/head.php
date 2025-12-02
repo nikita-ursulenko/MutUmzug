@@ -1,0 +1,111 @@
+<?php
+/**
+ * Head Template
+ * 
+ * Переменные для переопределения (устанавливаются до подключения этого файла):
+ * - $page_title - Заголовок страницы (title)
+ * - $page_description - Описание страницы (meta description)
+ * - $page_keywords - Ключевые слова (meta keywords, опционально)
+ * - $page_og_title - Open Graph title (опционально)
+ * - $page_og_description - Open Graph description (опционально)
+ * - $page_og_image - Open Graph image (опционально)
+ * - $page_lang - Язык страницы (по умолчанию 'de')
+ * - $page_path - Путь текущей страницы (для определения alt-текстов изображений, опционально)
+ * - $additional_head - Дополнительный контент для head (опционально)
+ */
+
+// Загружаем компонент Image
+if (file_exists(__DIR__ . '/../components/Image.php')) {
+    require_once __DIR__ . '/../components/Image.php';
+}
+
+// Определяем текущий путь страницы для загрузки конфигурации изображений
+if (!isset($page_path)) {
+    $page_path = isset($_SERVER['REQUEST_URI']) ? parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '/';
+    // Нормализуем путь (добавляем / в конце, если нужно)
+    if ($page_path !== '/' && substr($page_path, -1) !== '/') {
+        $page_path = $page_path . '/';
+    }
+}
+
+// Загружаем конфигурацию изображений
+$imagesConfig = [];
+if (file_exists(__DIR__ . '/../config/images.php')) {
+    $imagesConfig = require __DIR__ . '/../config/images.php';
+    
+    // Объединяем конфигурацию: общие изображения + изображения текущей страницы
+    $pageImages = [];
+    
+    // Сначала добавляем общие изображения (*)
+    if (isset($imagesConfig['*'])) {
+        $pageImages = array_merge($pageImages, $imagesConfig['*']);
+    }
+    
+    // Затем добавляем изображения для текущей страницы (переопределяют общие)
+    if (isset($imagesConfig[$page_path])) {
+        $pageImages = array_merge($pageImages, $imagesConfig[$page_path]);
+    }
+    
+    // Передаем конфигурацию в компонент Image
+    if (class_exists('Image')) {
+        Image::setPageImages($pageImages);
+    }
+}
+
+// Значения по умолчанию
+$page_title = $page_title ?? 'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge';
+$page_description = $page_description ?? 'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen in Wiesbaden. Professionelle Umzüge, Möbeltransport und Umzugsservices für Privat- und Firmenkunden.';
+$page_keywords = $page_keywords ?? 'Umzug, Umzugsunternehmen, Wiesbaden, Möbeltransport, Umzugsservice';
+$page_lang = $page_lang ?? 'de';
+$page_og_title = $page_og_title ?? $page_title;
+$page_og_description = $page_og_description ?? $page_description;
+$page_og_image = $page_og_image ?? '/assets/images/logo-v2.svg';
+
+// Экранирование для безопасности
+function esc_html($text) {
+    return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+}
+?>
+<!DOCTYPE html>
+<html lang="<?php echo esc_html($page_lang); ?>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo esc_html($page_title); ?></title>
+    
+    <!-- Meta Description -->
+    <meta name="description" content="<?php echo esc_html($page_description); ?>">
+    
+    <!-- Meta Keywords (опционально) -->
+    <?php if (!empty($page_keywords)): ?>
+    <meta name="keywords" content="<?php echo esc_html($page_keywords); ?>">
+    <?php endif; ?>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?php echo esc_html($page_og_title); ?>">
+    <meta property="og:description" content="<?php echo esc_html($page_og_description); ?>">
+    <meta property="og:image" content="<?php echo esc_html($page_og_image); ?>">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo esc_html($page_og_title); ?>">
+    <meta name="twitter:description" content="<?php echo esc_html($page_og_description); ?>">
+    <meta name="twitter:image" content="<?php echo esc_html($page_og_image); ?>">
+    
+    <!-- Preconnect для шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/assets/css/styles.min.css">
+    
+    <!-- Дополнительный контент для head (если задан) -->
+    <?php if (!empty($additional_head)): ?>
+        <?php echo $additional_head; ?>
+    <?php endif; ?>
+</head>
+

@@ -1,6 +1,15 @@
 <?php
-require_once __DIR__ . '/Layout/header.php';
+// Подключаем компоненты
 require_once __DIR__ . '/components/Button.php';
+require_once __DIR__ . '/components/Image.php';
+
+// Мета-теги для этой страницы (можно переопределить)
+$page_title = 'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge';
+$page_description = 'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen in Wiesbaden. Professionelle Umzüge, Möbeltransport und Umzugsservices für Privat- und Firmenkunden.';
+
+// Подключаем head и header
+require_once __DIR__ . '/Layout/head.php';
+require_once __DIR__ . '/Layout/header.php';
 ?>
 
 <main class="main-content">
@@ -16,10 +25,10 @@ require_once __DIR__ . '/components/Button.php';
                     </div>
                     <div class="hero-ratings">
                         <div class="rating-image">
-                            <img src="/assets/images/main/svg/myhammer-bewertung.svg" alt="MyHammer Bewertung">
+                            <?php echo Image::render('/assets/images/main/svg/myhammer-bewertung.svg'); ?>
                         </div>
                         <div class="rating-image">
-                            <img src="/assets/images/main/svg/google-bewertung.svg" alt="Google Bewertung">
+                            <?php echo Image::render('/assets/images/main/svg/google-bewertung.svg'); ?>
                         </div>
                     </div>
                     <div class="hero-buttons">
@@ -39,7 +48,7 @@ require_once __DIR__ . '/components/Button.php';
             <div class="services-grid">
                 <div class="service-card">
                     <figure class="service-image">
-                        <img src="/assets/images/main/main-entsorg.jpg" alt="Umzugsservice">
+                        <?php echo Image::render('/assets/images/main/main-entsorg.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Umzugsservice</h3>
@@ -50,7 +59,7 @@ require_once __DIR__ . '/components/Button.php';
 
                 <div class="service-card">
                     <figure class="service-image">
-                        <img src="/assets/images/main/main-services.jpg" alt="Entsorgung">
+                        <?php echo Image::render('/assets/images/main/main-services.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Entsorgung</h3>
@@ -61,7 +70,7 @@ require_once __DIR__ . '/components/Button.php';
 
                 <div class="service-card">
                     <figure class="service-image">
-                        <img src="/assets/images/main/main-verpack.jpg" alt="Verpackungsservice">
+                        <?php echo Image::render('/assets/images/main/main-verpack.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Verpackungsservice</h3>
@@ -72,7 +81,7 @@ require_once __DIR__ . '/components/Button.php';
 
                 <div class="service-card">
                     <figure class="service-image">
-                        <img src="/assets/images/main/main-entrum.jpg" alt="Entrümpelung">
+                        <?php echo Image::render('/assets/images/main/main-entrum.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Entrümpelung</h3>
@@ -83,7 +92,7 @@ require_once __DIR__ . '/components/Button.php';
 
                 <div class="service-card">
                     <figure class="service-image">
-                        <img src="/assets/images/main/main-renov.jpg" alt="Renovierung">
+                        <?php echo Image::render('/assets/images/main/main-renov.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Renovierung</h3>
@@ -113,7 +122,7 @@ require_once __DIR__ . '/components/Button.php';
         <div class="container">
             <div class="about-content">
                 <div class="about-image">
-                    <img src="/assets/images/main/main-about.jpg" alt="Über uns">
+                    <?php echo Image::render('/assets/images/main/main-about.jpg'); ?>
                 </div>
                 <div class="about-text">
                     <h2 class="section-title">Über uns</h2>
@@ -130,7 +139,7 @@ require_once __DIR__ . '/components/Button.php';
             <div class="container">
                 <div class="mission-content">
                     <div class="mission-image">
-                        <img src="/assets/images/main/main-mission.jpg" alt="Unsere Mission">
+                        <?php echo Image::render('/assets/images/main/main-mission.jpg'); ?>
                     </div>
                     <div class="mission-text">
                         <h2 class="mission-title">Unsere Mission</h2>
@@ -179,17 +188,17 @@ require_once __DIR__ . '/components/Button.php';
             
             <div class="process-steps">
                 <div class="process-step">
-                    <div class="process-icon"><img src="/assets/images/main/svg/angebot.svg" alt="Angebot anfragen"></div>
+                    <div class="process-icon"><?php echo Image::render('/assets/images/main/svg/angebot.svg'); ?></div>
                     <h3 class="process-title">Angebot anfragen</h3>
                     <p class="process-description">Füllen Sie in nur 90 Sekunden unser kurzes Formular aus, um ein kostenloses Angebot zu erhalten. Ganz einfach und schnell!</p>
                 </div>
                 <div class="process-step">
-                    <div class="process-icon"><img src="/assets/images/main/svg/contact.svg" alt="Beratungsgespräch"></div>
+                    <div class="process-icon"><?php echo Image::render('/assets/images/main/svg/contact.svg'); ?></div>
                     <h3 class="process-title">Beratungsgespräch</h3>
                     <p class="process-description">Wir rufen Sie zurück und besprechen mit Ihnen alle Details für Ihren perfekten Umzug.</p>
                 </div>
                 <div class="process-step">
-                    <div class="process-icon"><img src="/assets/images/main/svg/delivery.svg" alt="Ihr Umzug"></div>
+                    <div class="process-icon"><?php echo Image::render('/assets/images/main/svg/delivery.svg'); ?></div>
                     <h3 class="process-title">Ihr Umzug</h3>
                     <p class="process-description">Sobald Sie das Angebot annehmen, kümmern wir uns um alles. Ihr Umzug wird sicher und professionell durchgeführt – darauf können Sie vertrauen.</p>
                 </div>

@@ -1,17 +1,6 @@
 <?php
 require_once __DIR__ . '/../components/Button.php';
 ?>
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/styles.min.css">
-</head>
 <body>
     <header class="site-header">
         <div class="header-top">
