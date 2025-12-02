@@ -22,14 +22,10 @@ require_once $rootDir . '/Layout/header.php';
         <div class="firmenumzug-hero-background-overlay"></div>
         <div class="firmenumzug-hero-container">
             <div class="firmenumzug-hero-content-wrapper">
-                <div class="firmenumzug-hero-text-column">
-                    <h1 class="firmenumzug-hero-title">Firmenumzug mit MUT Umzüge & Transport - Für einen reibungslosen Neustart</h1>
-                    <div class="firmenumzug-hero-description-block">
-                        <p class="firmenumzug-hero-description">Ein Firmenumzug ist ein bedeutsamer Schritt für jedes Unternehmen und erfordert eine professionelle und gut durchdachte Umsetzung. Bei MUT Umzüge & Transport stehen wir Ihnen als zuverlässiger Partner zur Seite, um Ihren Firmenumzug reibungslos und effizient zu gestalten. Unser Ziel ist es, dass Ihr Unternehmen nahtlos in den neuen Räumlichkeiten durchstarten kann.</p>
-                    </div>
-                </div>
-                <div class="firmenumzug-hero-image-column">
-                    <?php echo Image::render('/assets/images/main/main-services.jpg'); ?>
+                <h1 class="firmenumzug-hero-title">Firmenumzug mit MUT Umzüge & Transport - Für einen reibungslosen Neustart</h1>
+                <div class="firmenumzug-hero-description-block">
+                    <p class="firmenumzug-hero-description">Ein Firmenumzug ist ein bedeutsamer Schritt für jedes Unternehmen und erfordert eine professionelle und gut durchdachte Umsetzung.</p>
+                    <p class="firmenumzug-hero-description">Bei MUT Umzüge & Transport stehen wir Ihnen als zuverlässiger Partner zur Seite, um Ihren Firmenumzug reibungslos und effizient zu gestalten. Unser Ziel ist es, dass Ihr Unternehmen nahtlos in den neuen Räumlichkeiten durchstarten kann.</p>
                 </div>
             </div>
         </div>
@@ -89,9 +85,6 @@ require_once $rootDir . '/Layout/header.php';
                     <h2 class="firmenumzug-discret-title">Diskretion und Vertraulichkeit</h2>
                     <p class="firmenumzug-discret-text">Bei einem Firmenumzug ist die Vertraulichkeit Ihrer Unternehmensdaten und sensiblen Informationen von größter Bedeutung. Unsere Mitarbeiter gehen mit höchster Diskretion vor und gewährleisten einen vertrauensvollen Umgang mit Ihren geschäftlichen Angelegenheiten.</p>
                 </div>
-                <div class="firmenumzug-discret-image-column">
-                    <?php echo Image::render('/assets/images/main/main-verpack.jpg'); ?>
-                </div>
             </div>
         </div>
     </section>
@@ -137,9 +130,6 @@ require_once $rootDir . '/Layout/header.php';
                     <div class="firmenumzug-cta-button">
                         <?php echo Button::render('JETZT STARTEN', '/kontakt/', 'cyan'); ?>
                     </div>
-                </div>
-                <div class="firmenumzug-cta-image-column">
-                    <?php echo Image::render('/assets/images/main/main-about.jpg'); ?>
                 </div>
             </div>
         </div>

@@ -2820,25 +2820,26 @@ section {
 .firmenumzug-hero-section {
     position: relative;
     width: 100%;
-    min-height: 900px;
+    min-height: 60vh;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 279.35px 20px 279.36px;
+    padding: 8rem 20px;
     isolation: isolate;
+    background-image: url("/assets/images/main/main-services.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 
     @media (max-width: $breakpoint-tablet) {
-        min-height: 600px;
-        padding: 150px 20px;
+        min-height: 50vh;
+        padding: 6rem 20px;
     }
 
     @media (max-width: $breakpoint-mobile) {
-        min-height: 500px;
-        padding: 100px 20px;
+        min-height: 40vh;
+        padding: 4rem 20px;
     }
 }
 
@@ -2857,43 +2858,29 @@ section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: 1140px;
+    width: 100%;
     max-width: 1140px;
     height: auto;
     z-index: 1;
     margin: 0 auto;
+    padding: 0 20px;
 
     @media (max-width: $breakpoint-tablet) {
-        width: 100%;
-        max-width: 100%;
+        padding: 0 15px;
     }
 }
 
 .firmenumzug-hero-content-wrapper {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
     align-items: flex-start;
-    align-content: center;
     padding: 0;
     width: 100%;
+    max-width: 587px;
     gap: 0;
-}
-
-.firmenumzug-hero-text-column {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 19.3px 20px 10px;
-    width: 627px;
-    min-width: 1px;
-    flex: 1;
 
     @media (max-width: $breakpoint-tablet) {
-        width: 100%;
-        padding: 0 20px 20px;
+        max-width: 100%;
     }
 }
 
@@ -2908,16 +2895,20 @@ section {
     text-transform: uppercase;
     color: #ffffff;
     width: 100%;
-    margin: 0 0 19.2px 0;
+    max-width: 587px;
+    margin: 0;
+    padding: 19.3px 20px 10px 0;
 
     @media (max-width: $breakpoint-tablet) {
         font-size: 28px;
         line-height: 36px;
+        padding: 0 20px;
     }
 
     @media (max-width: $breakpoint-mobile) {
         font-size: 24px;
         line-height: 32px;
+        padding: 0 15px;
     }
 }
 
@@ -2925,8 +2916,20 @@ section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 19.2px 20px 50.98px;
+    padding: 19.2px 20px 50.98px 0;
     width: 100%;
+    max-width: 587px;
+    gap: 0.6px;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0 20px 40px;
+        max-width: 100%;
+        gap: 0;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0 15px 30px;
+    }
 }
 
 .firmenumzug-hero-description {
@@ -2939,7 +2942,7 @@ section {
     align-items: center;
     color: #ffffff;
     width: 100%;
-    margin: 0;
+    margin: 0 0 0.6px 0;
 
     @media (max-width: $breakpoint-tablet) {
         font-size: 18px;
@@ -2949,24 +2952,6 @@ section {
     @media (max-width: $breakpoint-mobile) {
         font-size: 16px;
         line-height: 22px;
-    }
-}
-
-.firmenumzug-hero-image-column {
-    width: 513px;
-    min-width: 1px;
-    flex: 1;
-
-    @media (max-width: $breakpoint-tablet) {
-        width: 100%;
-        margin-top: 20px;
-    }
-
-    img {
-        width: 100%;
-        height: auto;
-        border-radius: 3px;
-        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
     }
 }
 
@@ -3135,13 +3120,14 @@ section {
 .firmenumzug-discret-section {
     position: relative;
     width: 100%;
-    min-height: 450px;
+    min-height: 460px;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     padding: 86.4px 20px;
     isolation: isolate;
+    background-image: url("/assets/images/main/main-verpack.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -3172,20 +3158,16 @@ section {
     position: relative;
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
     padding: 0;
     width: 100%;
     max-width: 1140px;
     margin: 0 auto;
-    gap: 0;
     z-index: 1;
 
     @media (max-width: $breakpoint-tablet) {
-        flex-direction: column;
-        gap: 30px;
+        justify-content: center;
     }
 }
 
@@ -3193,12 +3175,10 @@ section {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     padding: 0;
     gap: 0;
-    width: 570px;
-    min-width: 1px;
-    flex: 1;
+    width: 50%;
 
     @media (max-width: $breakpoint-tablet) {
         width: 100%;
@@ -3216,7 +3196,7 @@ section {
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.9);
     width: 100%;
-    padding: 19.2px 20px 0;
+    padding: 19.2px 20px 0 0;
     margin: 0;
 
     @media (max-width: $breakpoint-mobile) {
@@ -3235,25 +3215,8 @@ section {
     align-items: center;
     color: rgba(255, 255, 255, 0.9);
     width: 100%;
-    padding: 19.275px 20px 45.6px;
+    padding: 19.275px 20px 45.6px 0;
     margin: 0;
-}
-
-.firmenumzug-discret-image-column {
-    width: 570px;
-    min-width: 1px;
-    flex: 1;
-
-    @media (max-width: $breakpoint-tablet) {
-        width: 100%;
-    }
-
-    img {
-        width: 100%;
-        height: auto;
-        border-radius: 3px;
-        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
-    }
 }
 
 /* Services List Section */
@@ -3380,24 +3343,25 @@ section {
 .firmenumzug-cta-section {
     position: relative;
     width: 100%;
-    min-height: 630px;
+    min-height: 900px;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     padding: 86.4px 20px;
     isolation: isolate;
+    background-image: url("/assets/images/main/main-about.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 
     @media (max-width: $breakpoint-tablet) {
-        min-height: 500px;
+        min-height: 600px;
         padding: 60px 20px;
     }
 
     @media (max-width: $breakpoint-mobile) {
-        min-height: 400px;
+        min-height: 500px;
         padding: 40px 15px;
     }
 }
@@ -3416,20 +3380,16 @@ section {
     position: relative;
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
     padding: 0;
     width: 100%;
     max-width: 1140px;
     margin: 0 auto;
-    gap: 0;
     z-index: 1;
 
     @media (max-width: $breakpoint-tablet) {
-        flex-direction: column;
-        gap: 30px;
+        justify-content: center;
     }
 }
 
@@ -3437,11 +3397,9 @@ section {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     padding: 0;
-    width: 570px;
-    min-width: 1px;
-    flex: 1;
+    width: 50%;
 
     @media (max-width: $breakpoint-tablet) {
         width: 100%;
@@ -3459,7 +3417,7 @@ section {
     text-transform: uppercase;
     color: #ffffff;
     width: 100%;
-    padding: 20px 20px 10px;
+    padding: 20px 20px 10px 0;
     margin: 0;
 
     @media (max-width: $breakpoint-tablet) {
@@ -3474,7 +3432,7 @@ section {
 }
 
 .firmenumzug-cta-description {
-    padding: 19.2px 20px 50.98px;
+    padding: 19.2px 20px 50.98px 0;
     width: 100%;
 
     p {
@@ -3496,7 +3454,7 @@ section {
 }
 
 .firmenumzug-cta-contact {
-    padding: 0 20px;
+    padding: 0 20px 0 0;
     width: 100%;
 
     p {
@@ -3527,7 +3485,7 @@ section {
 }
 
 .firmenumzug-cta-conclusion {
-    padding: 0 20px 20px;
+    padding: 0 20px 20px 0;
     width: 100%;
 
     p {
@@ -3549,25 +3507,8 @@ section {
 }
 
 .firmenumzug-cta-button {
-    padding: 20px;
+    padding: 20px 20px 20px 0;
     width: 100%;
-}
-
-.firmenumzug-cta-image-column {
-    width: 570px;
-    min-width: 1px;
-    flex: 1;
-
-    @media (max-width: $breakpoint-tablet) {
-        width: 100%;
-    }
-
-    img {
-        width: 100%;
-        height: auto;
-        border-radius: 3px;
-        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
-    }
 }
 
 /* Contact Map Section */
