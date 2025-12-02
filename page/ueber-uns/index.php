@@ -56,33 +56,33 @@ require_once $rootDir . '/Layout/header.php';
 
                 <div class="about-page-features">
                     <div class="feature-item">
-                        <div class="feature-icon"><?php echo Image::render('/assets/images/about/svg/experience.svg'); ?><h4 class="feature-title"><strong>Langjährige Erfahrung:</strong></h4></div>
+                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/experience.svg'); ?><h4 class="feature-title"><strong>Langjährige Erfahrung:</strong></h4></div>
                         
                         <p class="feature-description">Mit einer tief verwurzelten Erfahrung in der Umzugs- und Transportbranche sind wir stolz darauf, auf jahrzehntelange Expertise zurückblicken zu können. Diese Erfahrung ermöglicht es uns, selbst die komplexesten Projekte mit Leichtigkeit zu bewältigen.</p>
                     </div>
 
                     <div class="feature-item">
-                        <div class="feature-icon"><?php echo Image::render('/assets/images/about/svg/abordare.svg'); ?><h4 class="feature-title"><strong>Kundenzentrierter Ansatz:</strong></h4></div>
+                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/abordare.svg'); ?><h4 class="feature-title"><strong>Kundenzentrierter Ansatz:</strong></h4></div>
                         <p class="feature-description">Wir verrichten unser Arbeit so, das es für unsere Kunden angenehm und unkompliziert bleibt. Bei Fragen stehen wir Ihnen immer zur Verfügung</p>
                     </div>
 
                     <div class="feature-item">
-                        <div class="feature-icon"><?php echo Image::render('/assets/images/about/svg/service.svg'); ?><h4 class="feature-title"><strong>Vollständiger Service:</strong></h4></div>
+                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/service.svg'); ?><h4 class="feature-title"><strong>Vollständiger Service:</strong></h4></div>
                         <p class="feature-description">Von der Planung bis zur Lieferung bieten wir umfassende Dienstleistungen, die alle Aspekte Ihres Projekts abdecken. Unser Full-Service-Ansatz sorgt für Komfort und Effizienz, unabhängig von der Größe oder Komplexität des Auftrags.</p>
                     </div>
 
                     <div class="feature-item">
-                        <div class="feature-icon"><?php echo Image::render('/assets/images/about/svg/fursoge.svg'); ?><h4 class="feature-title"><strong>Fürsorge und Sorgfalt:</strong></h4></div>
+                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/fursoge.svg'); ?><h4 class="feature-title"><strong>Fürsorge und Sorgfalt:</strong></h4></div>
                         <p class="feature-description">Jeder Auftrag wird von uns mit größter Sorgfalt und Verantwortungsbewusstsein ausgeführt. Wir achten auf jedes Detail, um höchste Qualität und Sicherheit in allen Prozessen zu gewährleisten.</p>
                     </div>
 
                     <div class="feature-item">
-                        <div class="feature-icon"><?php echo Image::render('/assets/images/about/svg/inovation.svg'); ?><h4 class="feature-title"><strong>Innovation und Nachhaltigkeit:</strong></h4></div>
+                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/inovation.svg'); ?><h4 class="feature-title"><strong>Innovation und Nachhaltigkeit:</strong></h4></div>
                         <p class="feature-description">Wir investieren kontinuierlich in moderne Technologie und umweltfreundliche Praktiken, um sicherzustellen, dass wir stets auf dem neuesten Stand sind und gleichzeitig unsere Verantwortung für die Umwelt wahrnehmen.</p>
                     </div>
 
                     <div class="feature-item">
-                        <div class="feature-icon"><?php echo Image::render('/assets/images/about/svg/vertrauen.svg'); ?><h4 class="feature-title"><strong>Vertrauen und Zuverlässigkeit:</strong></h4></div>
+                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/vertrauen.svg'); ?><h4 class="feature-title"><strong>Vertrauen und Zuverlässigkeit:</strong></h4></div>
                         <p class="feature-description">Auf uns ist Verlass: Wir halten Zusagen ein, arbeiten transparent und stehen für eine verlässliche Kommunikation sowie termingerechte Ausführung.</p>
                     </div>
                 </div>

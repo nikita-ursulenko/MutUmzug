@@ -25,15 +25,15 @@ require_once __DIR__ . '/Layout/header.php';
                     </div>
                     <div class="hero-ratings">
                         <div class="rating-image">
-                            <?php echo Image::render('/assets/images/main/svg/myhammer-bewertung.svg'); ?>
+                            <?= Image::render('/assets/images/main/svg/myhammer-bewertung.svg'); ?>
                         </div>
                         <div class="rating-image">
-                            <?php echo Image::render('/assets/images/main/svg/google-bewertung.svg'); ?>
+                            <?= Image::render('/assets/images/main/svg/google-bewertung.svg'); ?>
                         </div>
                     </div>
                     <div class="hero-buttons">
-                        <?php echo Button::render('JETZT UMZUG PLANEN', '/kontakt/', 'accent'); ?>
-                        <?php echo Button::render('RÜCKRUF ANFORDERN', '/kontakt/', 'primary'); ?>
+                        <?= Button::render('JETZT UMZUG PLANEN', '/kontakt/', 'accent'); ?>
+                        <?= Button::render('RÜCKRUF ANFORDERN', '/kontakt/', 'primary'); ?>
                     </div>
                 </div>
             </div>
@@ -48,56 +48,56 @@ require_once __DIR__ . '/Layout/header.php';
             <div class="services-grid">
                 <div class="service-card">
                     <figure class="service-image">
-                        <?php echo Image::render('/assets/images/main/main-entsorg.jpg'); ?>
+                        <?= Image::render('/assets/images/main/main-entsorg.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Umzugsservice</h3>
                         <p class="service-description">Unser Umzugsservice sorgt dafür, dass Ihre Möbel am neuen Ort fachgerecht ab- und wieder aufgebaut werden. Sie können sich entspannt zurücklehnen, während wir alles sicher und schnell für Sie erledigen.</p>
-                        <?php echo Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
+                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <figure class="service-image">
-                        <?php echo Image::render('/assets/images/main/main-services.jpg'); ?>
+                        <?= Image::render('/assets/images/main/main-services.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Entsorgung</h3>
                         <p class="service-description">Unser Entrümpelungsservice schafft schnell und zuverlässig Platz – Wir übernehmen die fachgerechte Sortierung, Entsorgung und den Abtransport von nicht mehr benötigten Gegenständen.</p>
-                        <?php echo Button::render('JETZT ANFRAGEN!', '/kontakt/', 'accent'); ?>
+                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'accent'); ?>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <figure class="service-image">
-                        <?php echo Image::render('/assets/images/main/main-verpack.jpg'); ?>
+                        <?= Image::render('/assets/images/main/main-verpack.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Verpackungsservice</h3>
                         <p class="service-description">Mit unserem Verpackungsservice verpacken wir Ihre Möbel und Gegenstände sicher und professionell für den Umzug. So sind all Ihre Sachen bestens geschützt, und Sie sparen Zeit und Mühe.</p>
-                        <?php echo Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
+                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <figure class="service-image">
-                        <?php echo Image::render('/assets/images/main/main-entrum.jpg'); ?>
+                        <?= Image::render('/assets/images/main/main-entrum.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Entrümpelung</h3>
                         <p class="service-description">Mit unserem Entrümpelungsservice schaffen wir schnell und zuverlässig Ordnung. Ob alte Möbel, Elektrogeräte oder sonstiger Hausrat – wir kümmern uns um die fachgerechte Sortierung und Entsorgung.</p>
-                        <?php echo Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
+                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <figure class="service-image">
-                        <?php echo Image::render('/assets/images/main/main-renov.jpg'); ?>
+                        <?= Image::render('/assets/images/main/main-renov.jpg'); ?>
                     </figure>
                     <div class="service-content">
                         <h3 class="service-title">Renovierung</h3>
                         <p class="service-description">Egal ob kleinere Ausbesserungen oder umfassende Modernisierungen – wir unterstützen Sie bei Ihrer Renovierung schnell, sauber und zuverlässig. Unser Team sorgt dafür, dass alles bereit für den nächsten Schritt ist.</p>
-                        <?php echo Button::render('JETZT ANFRAGEN!', '/kontakt/', 'accent'); ?>
+                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'accent'); ?>
                     </div>
                 </div>
             </div>
@@ -111,7 +111,7 @@ require_once __DIR__ . '/Layout/header.php';
                 <div class="cta-content">
                     <h2 class="cta-title">NEUES ZUHAUSE, LEICHT GEMACHT! ANGEBOT EINHOLEN!</h2>
                     <div class="cta-button-wrapper">
-                        <?php echo Button::render('UMZUG ANFRAGEN', '/kontakt/', 'accent'); ?>
+                        <?= Button::render('UMZUG ANFRAGEN', '/kontakt/', 'accent'); ?>
                     </div>
                 </div>
             </div>
@@ -122,13 +122,13 @@ require_once __DIR__ . '/Layout/header.php';
         <div class="container">
             <div class="about-content">
                 <div class="about-image">
-                    <?php echo Image::render('/assets/images/main/main-about.jpg'); ?>
+                    <?= Image::render('/assets/images/main/main-about.jpg'); ?>
                 </div>
                 <div class="about-text">
                     <h2 class="section-title">Über uns</h2>
                     <p>MUT Umzüge & Transport ist Ihr zuverlässiges Umzugsunternehmen Wiesbaden und Partner für stressfreie Umzüge. Mit Sitz in Wiesbaden bieten wir umfassende Umzugsservices, die auf Ihre individuellen Bedürfnisse abgestimmt sind. Egal, ob Sie innerhalb der Stadt oder überregional umziehen – wir sind darauf spezialisiert, Ihnen den Umzug so angenehm wie möglich zu gestalten.</p>
                     <p>Unser Team unterstützt Sie bei allen Aufgaben, vom sorgfältigen Möbeltransport bis hin zur Planung und Durchführung. Dank jahrelanger Erfahrung und einer persönlichen Betreuung sorgen wir dafür, dass Ihr Umzug reibungslos verläuft. Vertrauen Sie auf unsere Expertise und überlassen Sie uns die Arbeit – für einen entspannten und gut organisierten Neuanfang.</p>
-                    <?php echo Button::render('MEHR ERFAHREN', '/ueber-uns/', 'primary'); ?>
+                    <?= Button::render('MEHR ERFAHREN', '/ueber-uns/', 'primary'); ?>
                 </div>
             </div>
         </div>
@@ -139,7 +139,7 @@ require_once __DIR__ . '/Layout/header.php';
             <div class="container">
                 <div class="mission-content">
                     <div class="mission-image">
-                        <?php echo Image::render('/assets/images/main/main-mission.jpg'); ?>
+                        <?= Image::render('/assets/images/main/main-mission.jpg'); ?>
                     </div>
                     <div class="mission-text">
                         <h2 class="mission-title">Unsere Mission</h2>
@@ -148,7 +148,7 @@ require_once __DIR__ . '/Layout/header.php';
                             <p>Unsere Mission ist es, Ihnen nicht nur durch unseren umfassenden Umzugsservice die Arbeit abzunehmen, sondern auch durch eine transparente, freundliche und respektvolle Zusammenarbeit. Wir sehen uns nicht nur als Umzugsunternehmen Wiesbaden, sondern als zuverlässiger Partner, der Ihnen bei jedem Schritt zur Seite steht – damit Sie entspannt ankommen und sich im neuen Zuhause wohlfühlen können.</p>
                         </div>
                         <div class="mission-button-wrapper">
-                            <?php echo Button::render('MEHR ERFAHREN', '/kontakt/', 'accent'); ?>
+                            <?= Button::render('MEHR ERFAHREN', '/kontakt/', 'accent'); ?>
                         </div>
                     </div>
                 </div>
@@ -188,24 +188,24 @@ require_once __DIR__ . '/Layout/header.php';
             
             <div class="process-steps">
                 <div class="process-step">
-                    <div class="process-icon"><?php echo Image::render('/assets/images/main/svg/angebot.svg'); ?></div>
+                    <div class="process-icon"><?= Image::render('/assets/images/main/svg/angebot.svg'); ?></div>
                     <h3 class="process-title">Angebot anfragen</h3>
                     <p class="process-description">Füllen Sie in nur 90 Sekunden unser kurzes Formular aus, um ein kostenloses Angebot zu erhalten. Ganz einfach und schnell!</p>
                 </div>
                 <div class="process-step">
-                    <div class="process-icon"><?php echo Image::render('/assets/images/main/svg/contact.svg'); ?></div>
+                    <div class="process-icon"><?= Image::render('/assets/images/main/svg/contact.svg'); ?></div>
                     <h3 class="process-title">Beratungsgespräch</h3>
                     <p class="process-description">Wir rufen Sie zurück und besprechen mit Ihnen alle Details für Ihren perfekten Umzug.</p>
                 </div>
                 <div class="process-step">
-                    <div class="process-icon"><?php echo Image::render('/assets/images/main/svg/delivery.svg'); ?></div>
+                    <div class="process-icon"><?= Image::render('/assets/images/main/svg/delivery.svg'); ?></div>
                     <h3 class="process-title">Ihr Umzug</h3>
                     <p class="process-description">Sobald Sie das Angebot annehmen, kümmern wir uns um alles. Ihr Umzug wird sicher und professionell durchgeführt – darauf können Sie vertrauen.</p>
                 </div>
             </div>
             
             <div class="process-cta">
-                <?php echo Button::render('ANGEBOT ANFRAGEN', '/kontakt/', 'accent'); ?>
+                <?= Button::render('ANGEBOT ANFRAGEN', '/kontakt/', 'accent'); ?>
             </div>
         </div>
     </section>
@@ -214,7 +214,7 @@ require_once __DIR__ . '/Layout/header.php';
         <div class="container">
             <h2 class="section-title">Umzüge in <strong>Wiesbaden</strong></h2>
             <p class="section-description">Bei MUT Umzüge & Transport stehen Qualität, Zuverlässigkeit und Vertrauen an erster Stelle. Als Umzugsunternehmen Wiesbaden ist es uns wichtig, dass jeder Umzug mit höchster Sorgfalt und Effizienz durchgeführt wird. Unsere Werte basieren darauf, dass wir Ihnen ein positives und entspanntes Umzugserlebnis bieten. Wir legen großen Wert darauf, Ihre individuellen Wünsche zu berücksichtigen und jeden Auftrag mit Respekt zu behandeln – sei es beim Möbeltransport oder im umfassenden Umzugsservice. Transparente Kommunikation und Zuverlässigkeit prägen unsere Arbeit, sodass Sie sicher sein können, dass Ihre Besitztümer bei uns in guten Händen sind. Unser Ziel ist es, Ihr Vertrauen zu gewinnen und Ihnen die Gewissheit zu geben, dass Sie sich in allen Umzugsfragen auf uns verlassen können.</p>
-            <?php echo Button::render('MEHR ERFAHREN', '/kontakt/', 'secondary'); ?>
+            <?= Button::render('MEHR ERFAHREN', '/kontakt/', 'secondary'); ?>
         </div>
     </section>
 
@@ -301,7 +301,7 @@ require_once __DIR__ . '/Layout/header.php';
         <div class="container">
             <h2 class="section-title">JETZT UMZUG IN WIESBADEN PLANEN UND ENTSPANNT ANKOMMEN!</h2>
             <p>Sind Sie bereit für einen stressfreien Umzug mit MUT Umzüge & Transport? Vertrauen Sie auf unser erfahrenes Umzugsunternehmen Wiesbaden und lassen Sie uns Ihren Möbeltransport und Umzug ganz nach Ihren Wünschen organisieren. Kontaktieren Sie uns noch heute, um Ihr individuelles Angebot zu erhalten und Ihren Umzug oder Transport so schnell wie möglich zu planen. Starten Sie jetzt – und freuen Sie sich auf einen reibungslosen Neuanfang mit uns an Ihrer Seite!</p>
-            <?php echo Button::render('JETZT RÜCKRUF ANFORDERN', '/kontakt/', 'accent'); ?>
+            <?= Button::render('JETZT RÜCKRUF ANFORDERN', '/kontakt/', 'accent'); ?>
         </div>
     </section>
 </main>

@@ -28,14 +28,8 @@ return [
         '/assets/images/main/svg/delivery.svg' => 'Ihr Umzug – Professionelle Durchführung Ihres Umzugs',
     ],
 
-    // Страница контактов
-    '/kontakt/' => [
-        '/assets/images/main/main-about.jpg' => 'Kontakt – MUT Umzüge & Transport Wiesbaden',
-        // Добавьте здесь изображения, которые используются на странице контактов
-    ],
-
     // Страница "Über Uns"
-    '/ueber-uns/' => [
+    '/ueber-uns' => [
         '/assets/images/about/about_background.jpg' => 'Über uns – MUT Umzüge & Transport Hintergrundbild',
         '/assets/images/about/svg/experience.svg' => 'Langjährige Erfahrung – Jahrzehntelange Expertise in der Umzugsbranche',
         '/assets/images/about/svg/abordare.svg' => 'Kundenzentrierter Ansatz – Fokus auf Ihre individuellen Bedürfnisse',
