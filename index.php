@@ -154,19 +154,16 @@ require_once __DIR__ . '/components/Button.php';
             
             <div class="reviews-grid">
                 <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
                     <p class="review-text">Absolut zuverlässig und professionell!<br>Mein Umzug war stressfrei und perfekt organisiert. Das Team war pünktlich, freundlich und effizient. Ich bin begeistert von diesem Service!</p>
                     <h4 class="review-author">URBS</h4>
                 </div>
 
                 <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
                     <p class="review-text">Hervorragender Service von Anfang bis Ende!<br>Alle meine Möbel wurden sicher und ohne Schäden transportiert.<br>Die Mitarbeiter waren äußerst hilfsbereit und kompetent.<br>Ich empfehle MUT Umzüge jedem weiter!</p>
                     <h4 class="review-author">FAM. ADAMS</h4>
                 </div>
 
                 <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
                     <p class="review-text">Von der Planung bis zur Umsetzung einfach perfekt!<br>Das Team war stets pünktlich und sorgfältig im Umgang mit meinen Sachen.<br>Ich hatte keinen Grund zur Sorge.</p>
                     <h4 class="review-author">INKA</h4>
                 </div>
@@ -177,8 +174,8 @@ require_once __DIR__ . '/components/Button.php';
     <section class="process-section">
         <div class="container">
             <h2 class="section-title">Was wir tun</h2>
-            <p class="section-description">Bei MUT Umzüge & Transport bieten wir Ihnen als erfahrenes Umzugsunternehmen Wiesbaden alles, was Sie für einen reibungslosen Umzug benötigen. Unser Service reicht von der ersten Planung bis hin zum abschließenden Möbeltransport in Ihr neues Zuhause. Unser engagiertes Team übernimmt jede Phase des Umzugsprozesses – angefangen bei der Verpackung Ihrer Gegenstände bis hin zur Organisation des Transports. Ob kleiner Haushalt oder großer Firmenumzug, wir stellen sicher, dass jedes Detail berücksichtigt wird und Ihre Besitztümer sicher und wohlbehalten ankommen.</p>
-            <p>Zusätzlich zur reinen Transportleistung bieten wir Ihnen verschiedene Umzugsservices, die genau auf Ihre Bedürfnisse zugeschnitten sind. Unsere flexiblen Angebote machen uns zur idealen Umzugsfirma für jeden Umzug. Sie können sicher sein, dass MUT Umzüge & Transport Ihnen den gesamten Ablauf erleichtert, sodass Sie sich entspannt auf Ihren neuen Lebensabschnitt freuen können.</p>
+            <p class="section-description">Bei MUT Umzüge & Transport bieten wir Ihnen als erfahrenes Umzugsunternehmen Wiesbaden alles, was Sie für einen reibungslosen Umzug benötigen. Unser Service reicht von der ersten Planung bis hin zum abschließenden Möbeltransport in Ihr neues Zuhause. Unser engagiertes Team übernimmt jede Phase des Umzugsprozesses – angefangen bei der Verpackung Ihrer Gegenstände bis hin zur Organisation des Transports. Ob kleiner Haushalt oder großer Firmenumzug, wir stellen sicher, dass jedes Detail berücksichtigt wird und Ihre Besitztümer sicher und wohlbehalten ankommen. 
+            <br><br> Zusätzlich zur reinen Transportleistung bieten wir Ihnen verschiedene Umzugsservices, die genau auf Ihre Bedürfnisse zugeschnitten sind. Unsere flexiblen Angebote machen uns zur idealen Umzugsfirma für jeden Umzug. Sie können sicher sein, dass MUT Umzüge & Transport Ihnen den gesamten Ablauf erleichtert, sodass Sie sich entspannt auf Ihren neuen Lebensabschnitt freuen können. </p>
             
             <div class="process-steps">
                 <div class="process-step">
@@ -187,12 +184,12 @@ require_once __DIR__ . '/components/Button.php';
                     <p class="process-description">Füllen Sie in nur 90 Sekunden unser kurzes Formular aus, um ein kostenloses Angebot zu erhalten. Ganz einfach und schnell!</p>
                 </div>
                 <div class="process-step">
-                    <div class="process-icon">📞</div>
+                    <div class="process-icon"><img src="/assets/images/main/svg/contact.svg" alt="Beratungsgespräch"></div>
                     <h3 class="process-title">Beratungsgespräch</h3>
                     <p class="process-description">Wir rufen Sie zurück und besprechen mit Ihnen alle Details für Ihren perfekten Umzug.</p>
                 </div>
                 <div class="process-step">
-                    <div class="process-icon">🚚</div>
+                    <div class="process-icon"><img src="/assets/images/main/svg/delivery.svg" alt="Ihr Umzug"></div>
                     <h3 class="process-title">Ihr Umzug</h3>
                     <p class="process-description">Sobald Sie das Angebot annehmen, kümmern wir uns um alles. Ihr Umzug wird sicher und professionell durchgeführt – darauf können Sie vertrauen.</p>
                 </div>
@@ -219,70 +216,70 @@ require_once __DIR__ . '/components/Button.php';
             
             <div class="faq-list">
                 <details class="faq-item" open>
-                    <summary class="faq-question">Was kostet ein Umzug mit MUT Umzüge & Transport?</summary>
+                    <summary class="faq-question">Was kostet ein Umzug mit MUT Umzüge & Transport?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Die Kosten für Ihren Umzug hängen von Faktoren wie der Entfernung, dem Umfang des Möbeltransports und den benötigten Umzugsservices ab. Unser Team erstellt Ihnen gerne ein unverbindliches Angebot für Ihren Umzug mit dem Umzugsunternehmen Wiesbaden.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Bietet MUT Umzüge & Transport auch internationale Umzüge an?</summary>
+                    <summary class="faq-question">Bietet MUT Umzüge & Transport auch internationale Umzüge an?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Ja, wir organisieren internationale Umzüge und übernehmen die gesamte Planung und den sicheren Möbeltransport für Sie. Egal, ob innerhalb Europas oder Übersee – MUT Umzüge & Transport ist Ihr zuverlässiger Partner.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Welche Leistungen bietet Ihr Umzugsservice in Wiesbaden an?</summary>
+                    <summary class="faq-question">Welche Leistungen bietet Ihr Umzugsservice in Wiesbaden an?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Unser Umzugsservice Wiesbaden umfasst alles, was Sie für einen reibungslosen Umzug benötigen, von der Verpackung bis zum Möbeltransport. MUT Umzüge & Transport passt den Service individuell an Ihre Bedürfnisse an.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Kann ich den Umzug auch nur für bestimmte Möbel buchen?</summary>
+                    <summary class="faq-question">Kann ich den Umzug auch nur für bestimmte Möbel buchen?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Selbstverständlich können Sie auch nur den Möbeltransport für einzelne Stücke buchen. MUT Umzüge & Transport bietet flexible Lösungen, sodass Sie nur die Leistungen nutzen, die Sie wirklich benötigen.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Kümmert sich MUT Umzüge & Transport um den Umzug innerhalb von Frankfurt?</summary>
+                    <summary class="faq-question">Kümmert sich MUT Umzüge & Transport um den Umzug innerhalb von Frankfurt?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Ja, wir übernehmen gerne Ihren Umzug Frankfurt und sorgen für einen sicheren Möbeltransport in die neue Wohnung oder das Büro. Unsere Umzugsfirma ist auch in Frankfurt für Sie da.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Bietet MUT Umzüge & Transport auch Verpackungsmaterial und Hilfe beim Packen an?</summary>
+                    <summary class="faq-question">Bietet MUT Umzüge & Transport auch Verpackungsmaterial und Hilfe beim Packen an?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Ja, wir stellen Ihnen auf Wunsch Verpackungsmaterial zur Verfügung und helfen Ihnen beim sicheren Packen Ihrer Möbel. So bleibt Ihr Umzug mit MUT Umzüge & Transport sicher und stressfrei.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Wie lange im Voraus sollte ich meinen Umzug bei MUT Umzüge & Transport buchen?</summary>
+                    <summary class="faq-question">Wie lange im Voraus sollte ich meinen Umzug bei MUT Umzüge & Transport buchen?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Für einen reibungslosen Ablauf empfehlen wir, Ihren Umzug so früh wie möglich zu buchen. Besonders in der Hauptsaison ist unser Umzugsservice Wiesbaden schnell ausgebucht.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Kann MUT Umzüge & Transport auch meinen Umzug in Mainz übernehmen?</summary>
+                    <summary class="faq-question">Kann MUT Umzüge & Transport auch meinen Umzug in Mainz übernehmen?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Ja, wir bieten Ihnen einen umfassenden Umzug Mainz-Service und übernehmen den gesamten Möbeltransport bis zu Ihrer neuen Adresse in Mainz oder Umgebung. Vertrauen Sie auf unsere Erfahrung in der Region.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Übernimmt MUT Umzüge & Transport auch Firmenumzüge?</summary>
+                    <summary class="faq-question">Übernimmt MUT Umzüge & Transport auch Firmenumzüge?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>Ja, wir haben viel Erfahrung mit Firmenumzügen und bieten eine umfassende Unterstützung. Unser Umzugsservice sorgt dafür, dass der Möbeltransport und die Einrichtung Ihrer Büros reibungslos verlaufen.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-question">Kann ich meinen Umzug auch ins europäische Ausland buchen?</summary>
+                    <summary class="faq-question">Kann ich meinen Umzug auch ins europäische Ausland buchen?<span class="faq-indicator"></span></summary>
                     <div class="faq-answer">
                         <p>MUT Umzüge & Transport bietet einen zuverlässigen europaweiten Umzug-Service. Wir übernehmen die gesamte Organisation und den sicheren Möbeltransport, sodass Ihr Umzug innerhalb Europas stressfrei verläuft.</p>
                     </div>
@@ -295,7 +292,7 @@ require_once __DIR__ . '/components/Button.php';
         <div class="container">
             <h2 class="section-title">JETZT UMZUG IN WIESBADEN PLANEN UND ENTSPANNT ANKOMMEN!</h2>
             <p>Sind Sie bereit für einen stressfreien Umzug mit MUT Umzüge & Transport? Vertrauen Sie auf unser erfahrenes Umzugsunternehmen Wiesbaden und lassen Sie uns Ihren Möbeltransport und Umzug ganz nach Ihren Wünschen organisieren. Kontaktieren Sie uns noch heute, um Ihr individuelles Angebot zu erhalten und Ihren Umzug oder Transport so schnell wie möglich zu planen. Starten Sie jetzt – und freuen Sie sich auf einen reibungslosen Neuanfang mit uns an Ihrer Seite!</p>
-            <?php echo Button::render('JETZT RÜCKRUF ANFORDERN', '/kontakt/', 'primary'); ?>
+            <?php echo Button::render('JETZT RÜCKRUF ANFORDERN', '/kontakt/', 'accent'); ?>
         </div>
     </section>
 </main>

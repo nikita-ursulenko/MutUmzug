@@ -37,3 +37,4 @@ echo Button::render('Текст кнопки', '/kontakt/', 'primary', [
 - `'primary'` - использует `$color-primary` (синий)
 - `'accent'` - использует `$color-accent` (оранжевый)
 
+
