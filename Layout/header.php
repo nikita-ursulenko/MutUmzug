@@ -23,62 +23,62 @@ require_once __DIR__ . '/../components/Image.php';
                 <div class="header-main-row container">
                     <div class="site-logo">
                         <a href="/" class="logo-link">
-                            <?php echo Image::render('/assets/images/logo-v2.svg', null, ['class' => 'logo-img']); ?>
+                            <?= Image::render('/assets/images/logo-v2.svg', null, ['class' => 'logo-img']); ?>
                         </a>
                     </div>
                     <nav class="main-navigation">
                         <ul class="nav-menu">
-                            <li class="menu-item"><a href="/" class="menu-link">Home</a></li>
+                            <li class="menu-item"><a href="/" class="menu-link">HOME</a></li>
                             <li class="menu-item menu-has-children">
-                                <a href="#" class="menu-link">Leistungen</a>
+                                <a href="#" class="menu-link">LEISTUNGEN</a>
                                 <ul class="sub-menu">
-                                    <li><a href="/lagerhaus/lagerhaus2/">Lagerhaus</a></li>
-                                    <li><a href="/lagerhaus/auslandsumzug-2/">Firmenumzug</a></li>
-                                    <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">Europaweiter Umzug</a></li>
-                                    <li><a href="/lagerhaus/internationaler-umzug-wiesbaden/">Internationaler Umzug</a></li>
-                                    <li><a href="/lagerhaus/kuechenumzug/">Küchenumzug</a></li>
-                                    <li><a href="/lagerhaus/privatumzug/">Privatumzug</a></li>
-                                    <li><a href="/lagerhaus/seniorenumzug/">Seniorenumzug</a></li>
-                                    <li><a href="/lagerhaus/ueberseeumzug-wiesbaden/">Überseeumzug</a></li>
-                                    <li><a href="/lagerhaus/nationaler-umzug-wiesbaden/">Nationaler Umzug</a></li>
-                                    <li><a href="/lagerhaus/regionaler-und-uberregionaler-umzug/">Regionaler und überregionaler Umzug</a></li>
-                                    <li><a href="/lagerhaus/umzug/">Umzug</a></li>
+                                    <li><a href="/lagerhaus/lagerhaus2/">LAGERHAUS</a></li>
+                                    <li><a href="/lagerhaus/auslandsumzug-2/">FIRMENUMZUG</a></li>
+                                    <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">EUROPAWEITER UMZUG</a></li>
+                                    <li><a href="/lagerhaus/internationaler-umzug-wiesbaden/">INTERNATIONALER UMZUG</a></li>
+                                    <li><a href="/lagerhaus/kuechenumzug/">KÜCHENUMZUG</a></li>
+                                    <li><a href="/lagerhaus/privatumzug/">PRIVATUMZUG</a></li>
+                                    <li><a href="/lagerhaus/seniorenumzug/">SENIORENUMZUG</a></li>
+                                    <li><a href="/lagerhaus/ueberseeumzug-wiesbaden/">ÜBERSEEUMZUG</a></li>
+                                    <li><a href="/lagerhaus/nationaler-umzug-wiesbaden/">NATIONALER UMZUG</a></li>
+                                    <li><a href="/lagerhaus/regionaler-und-uberregionaler-umzug/">REGIONALER UND ÜBERREGIONALER UMZUG</a></li>
+                                    <li><a href="/lagerhaus/umzug/">UMZUG</a></li>
                                 </ul>
                             </li>
                             <li class="menu-item menu-has-children">
-                                <a href="#" class="menu-link">Einzugsgebiete</a>
+                                <a href="#" class="menu-link">EINZUGSGEBIETE</a>
                                 <ul class="sub-menu">
-                                    <li><a href="/umzugsservice-frankfurt/">Frankfurt</a></li>
-                                    <li><a href="/umzugsservice-mainz/">Mainz</a></li>
-                                    <li><a href="/umzugsservice-in-wiesbaden/">Wiesbaden</a></li>
-                                    <li><a href="/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">Möbeltransport Mainz</a></li>
-                                    <li><a href="/moebeltransport-wiesbaden/">Möbeltransport Wiesbaden</a></li>
-                                    <li><a href="/umzugsservice-offenbach/">Umzugsservice Offenbach</a></li>
-                                    <li><a href="/umzugsservice-oestrich-winkel/">Umzugsservice Oestrich-Winkel</a></li>
-                                    <li><a href="/umzugsservice-rudesheim/">Umzugsservice Rüdesheim</a></li>
-                                    <li><a href="/umzugsservice-schlangenbad/">Umzugsservice Schlangenbad</a></li>
-                                    <li><a href="/umzugsservice-mainz-2/">Umzugsservice Mainz</a></li>
-                                    <li><a href="/umzuege-in-wiesbaden-2-2/umzugsservice-idstein/">Umzugsservice Idstein</a></li>
-                                    <li><a href="/umzugsservice-gros-gerau/">Umzugsservice Groß-Gerau</a></li>
-                                    <li><a href="/eschborn/">Eschborn</a></li>
-                                    <li><a href="/florsheim/">Flörsheim</a></li>
-                                    <li><a href="/ginsheim-gustavsburg/">Ginsheim-Gustavsburg</a></li>
-                                    <li><a href="/kelkheim/">Kelkheim</a></li>
-                                    <li><a href="/kelsterbach/">Kelsterbach</a></li>
-                                    <li><a href="/morfelden-waldorf/">Mörfelden-Waldorf</a></li>
-                                    <li><a href="/raunheim/">Raunheim</a></li>
-                                    <li><a href="/russelsheim/">Rüsselsheim</a></li>
-                                    <li><a href="/trebur/">Trebur</a></li>
+                                    <li><a href="/umzugsservice-frankfurt/">FRANKFURT</a></li>
+                                    <li><a href="/umzugsservice-mainz/">MAINZ</a></li>
+                                    <li><a href="/umzugsservice-in-wiesbaden/">WIESBADEN</a></li>
+                                    <li><a href="/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
+                                    <li><a href="/moebeltransport-wiesbaden/">MÖBELTRANSPORT WIESBADEN</a></li>
+                                    <li><a href="/umzugsservice-offenbach/">UMZUGSSERVICE OFFENBACH</a></li>
+                                    <li><a href="/umzugsservice-oestrich-winkel/">UMZUGSSERVICE OESTRICH-WINKEL</a></li>
+                                    <li><a href="/umzugsservice-rudesheim/">UMZUGSSERVICE RÜDESHEIM</a></li>
+                                    <li><a href="/umzugsservice-schlangenbad/">UMZUGSSERVICE SCHLANGENBAD</a></li>
+                                    <li><a href="/umzugsservice-mainz-2/">UMZUGSSERVICE MAINZ</a></li>
+                                    <li><a href="/umzuege-in-wiesbaden-2-2/umzugsservice-idstein/">UMZUGSSERVICE IDSTEIN</a></li>
+                                    <li><a href="/umzugsservice-gros-gerau/">UMZUGSSERVICE GROSS-GERAU</a></li>
+                                    <li><a href="/eschborn/">ESCHBORN</a></li>
+                                    <li><a href="/florsheim/">FLÖRSHEIM</a></li>
+                                    <li><a href="/ginsheim-gustavsburg/">GINSHEIM-GUSTAVSBURG</a></li>
+                                    <li><a href="/kelkheim/">KELKHEIM</a></li>
+                                    <li><a href="/kelsterbach/">KELSTERBACH</a></li>
+                                    <li><a href="/morfelden-waldorf/">MÖRFELDEN-WALDORF</a></li>
+                                    <li><a href="/raunheim/">RAUNHEIM</a></li>
+                                    <li><a href="/russelsheim/">RÜSSELSHEIM</a></li>
+                                    <li><a href="/trebur/">TREBUR</a></li>
                                 </ul>
                             </li>
-                            <li class="menu-item"><a href="/nauheim/" class="menu-link">Nauheim</a></li>
-                            <li class="menu-item"><a href="/hofheim/" class="menu-link">Hofheim</a></li>
-                            <li class="menu-item"><a href="/ueber-uns/" class="menu-link">Über Uns</a></li>
-                            <li class="menu-item"><a href="/kontakt/" class="menu-link">Kontakt</a></li>
+                            <li class="menu-item"><a href="/nauheim/" class="menu-link">NAUHEIM</a></li>
+                            <li class="menu-item"><a href="/hofheim/" class="menu-link">HOFHEIM</a></li>
+                            <li class="menu-item"><a href="/ueber-uns/" class="menu-link">ÜBER UNS</a></li>
+                            <li class="menu-item"><a href="/kontakt/" class="menu-link">KONTAKT</a></li>
                         </ul>
                     </nav>
                     <div class="header-button">
-                        <?php echo Button::render('Kontakt', '/kontakt/', 'accent'); ?>
+                        <?= Button::render('KONTAKT', '/kontakt/', 'accent'); ?>
                     </div>
                     <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
                         <span></span>
@@ -88,53 +88,53 @@ require_once __DIR__ . '/../components/Image.php';
                 </div>
                 <nav class="main-navigation-mobile">
                     <ul class="nav-menu">
-                        <li class="menu-item"><a href="/" class="menu-link">Home</a></li>
+                        <li class="menu-item"><a href="/" class="menu-link">HOME</a></li>
                         <li class="menu-item menu-has-children">
-                            <a href="#" class="menu-link">Leistungen</a>
+                            <a href="#" class="menu-link">LEISTUNGEN</a>
                             <ul class="sub-menu">
-                                <li><a href="/lagerhaus/lagerhaus2/">Lagerhaus</a></li>
-                                <li><a href="/lagerhaus/auslandsumzug-2/">Firmenumzug</a></li>
-                                <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">Europaweiter Umzug</a></li>
-                                <li><a href="/lagerhaus/internationaler-umzug-wiesbaden/">Internationaler Umzug</a></li>
-                                <li><a href="/kuechenumzug/">Küchenumzug</a></li>
-                                <li><a href="/privatumzug/">Privatumzug</a></li>
-                                <li><a href="/seniorenumzug/">Seniorenumzug</a></li>
-                                <li><a href="/ueberseeumzug-wiesbaden/">Überseeumzug</a></li>
-                                <li><a href="/nationaler-umzug-wiesbaden/">Nationaler Umzug</a></li>
-                                <li><a href="/regionaler-und-uberregionaler-umzug/">Regionaler und überregionaler Umzug</a></li>
-                                <li><a href="/umzug/">Umzug</a></li>
+                                <li><a href="/lagerhaus/lagerhaus2/">LAGERHAUS</a></li>
+                                <li><a href="/lagerhaus/auslandsumzug-2/">FIRMENUMZUG</a></li>
+                                <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">EUROPAWEITER UMZUG</a></li>
+                                <li><a href="/lagerhaus/internationaler-umzug-wiesbaden/">INTERNATIONALER UMZUG</a></li>
+                                <li><a href="/lagerhaus/kuechenumzug/">KÜCHENUMZUG</a></li>
+                                <li><a href="/lagerhaus/privatumzug/">PRIVATUMZUG</a></li>
+                                <li><a href="/lagerhaus/seniorenumzug/">SENIORENUMZUG</a></li>
+                                <li><a href="/lagerhaus/ueberseeumzug-wiesbaden/">ÜBERSEEUMZUG</a></li>
+                                <li><a href="/lagerhaus/nationaler-umzug-wiesbaden/">NATIONALER UMZUG</a></li>
+                                <li><a href="/lagerhaus/regionaler-und-uberregionaler-umzug/">REGIONALER UND ÜBERREGIONALER UMZUG</a></li>
+                                <li><a href="/lagerhaus/umzug/">UMZUG</a></li>
                             </ul>
                         </li>
                         <li class="menu-item menu-has-children">
-                            <a href="#" class="menu-link">Einzugsgebiete</a>
+                            <a href="#" class="menu-link">EINZUGSGEBIETE</a>
                             <ul class="sub-menu">
-                                <li><a href="/umzugsservice-frankfurt/">Frankfurt</a></li>
-                                <li><a href="/umzugsservice-mainz/">Mainz</a></li>
-                                <li><a href="/umzugsservice-in-wiesbaden/">Wiesbaden</a></li>
-                                <li><a href="/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">Möbeltransport Mainz</a></li>
-                                <li><a href="/moebeltransport-wiesbaden/">Möbeltransport Wiesbaden</a></li>
-                                <li><a href="/umzugsservice-offenbach/">Umzugsservice Offenbach</a></li>
-                                <li><a href="/umzugsservice-oestrich-winkel/">Umzugsservice Oestrich-Winkel</a></li>
-                                <li><a href="/umzugsservice-rudesheim/">Umzugsservice Rüdesheim</a></li>
-                                <li><a href="/umzugsservice-schlangenbad/">Umzugsservice Schlangenbad</a></li>
-                                <li><a href="/umzugsservice-mainz-2/">Umzugsservice Mainz</a></li>
-                                <li><a href="/umzuege-in-wiesbaden-2-2/umzugsservice-idstein/">Umzugsservice Idstein</a></li>
-                                <li><a href="/umzugsservice-gros-gerau/">Umzugsservice Groß-Gerau</a></li>
-                                <li><a href="/eschborn/">Eschborn</a></li>
-                                <li><a href="/florsheim/">Flörsheim</a></li>
-                                <li><a href="/ginsheim-gustavsburg/">Ginsheim-Gustavsburg</a></li>
-                                <li><a href="/kelkheim/">Kelkheim</a></li>
-                                <li><a href="/kelsterbach/">Kelsterbach</a></li>
-                                <li><a href="/morfelden-waldorf/">Mörfelden-Waldorf</a></li>
-                                <li><a href="/raunheim/">Raunheim</a></li>
-                                <li><a href="/russelsheim/">Rüsselsheim</a></li>
-                                <li><a href="/trebur/">Trebur</a></li>
+                                <li><a href="/umzugsservice-frankfurt/">FRANKFURT</a></li>
+                                <li><a href="/umzugsservice-mainz/">MAINZ</a></li>
+                                <li><a href="/umzugsservice-in-wiesbaden/">WIESBADEN</a></li>
+                                <li><a href="/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
+                                <li><a href="/moebeltransport-wiesbaden/">MÖBELTRANSPORT WIESBADEN</a></li>
+                                <li><a href="/umzugsservice-offenbach/">UMZUGSSERVICE OFFENBACH</a></li>
+                                <li><a href="/umzugsservice-oestrich-winkel/">UMZUGSSERVICE OESTRICH-WINKEL</a></li>
+                                <li><a href="/umzugsservice-rudesheim/">UMZUGSSERVICE RÜDESHEIM</a></li>
+                                <li><a href="/umzugsservice-schlangenbad/">UMZUGSSERVICE SCHLANGENBAD</a></li>
+                                <li><a href="/umzugsservice-mainz-2/">UMZUGSSERVICE MAINZ</a></li>
+                                <li><a href="/umzuege-in-wiesbaden-2-2/umzugsservice-idstein/">UMZUGSSERVICE IDSTEIN</a></li>
+                                <li><a href="/umzugsservice-gros-gerau/">UMZUGSSERVICE GROSS-GERAU</a></li>
+                                <li><a href="/eschborn/">ESCHBORN</a></li>
+                                <li><a href="/florsheim/">FLÖRSHEIM</a></li>
+                                <li><a href="/ginsheim-gustavsburg/">GINSHEIM-GUSTAVSBURG</a></li>
+                                <li><a href="/kelkheim/">KELKHEIM</a></li>
+                                <li><a href="/kelsterbach/">KELSTERBACH</a></li>
+                                <li><a href="/morfelden-waldorf/">MÖRFELDEN-WALDORF</a></li>
+                                <li><a href="/raunheim/">RAUNHEIM</a></li>
+                                <li><a href="/russelsheim/">RÜSSELSHEIM</a></li>
+                                <li><a href="/trebur/">TREBUR</a></li>
                             </ul>
                         </li>
-                        <li class="menu-item"><a href="/nauheim/" class="menu-link">Nauheim</a></li>
-                        <li class="menu-item"><a href="/hofheim/" class="menu-link">Hofheim</a></li>
-                        <li class="menu-item"><a href="/ueber-uns/" class="menu-link">Über Uns</a></li>
-                        <li class="menu-item"><a href="/kontakt/" class="menu-link">Kontakt</a></li>
+                        <li class="menu-item"><a href="/nauheim/" class="menu-link">NAUHEIM</a></li>
+                        <li class="menu-item"><a href="/hofheim/" class="menu-link">HOFHEIM</a></li>
+                        <li class="menu-item"><a href="/ueber-uns/" class="menu-link">ÜBER UNS</a></li>
+                        <li class="menu-item"><a href="/kontakt/" class="menu-link">KONTAKT</a></li>
                     </ul>
                 </nav>
             </div>

@@ -45,9 +45,10 @@ return [
     '/lagerhaus/lagerhaus2/' => [
         '/assets/images/lagerhouse/lagerhouse2/unsere.png' => 'Lagerhauslösungen – Professionelle Einlagerung für Haushaltsgegenstände, Büromöbel und Archive',
         '/assets/images/lagerhouse/lagerhouse2/sicherheit.png' => 'Sicherheit und Schutz – Modernes Lagerhaus mit Videoüberwachung und Zugangskontrolle',
-        '/assets/images/main/main-mission.jpg' => 'Sicherheit und Schutz Ihrer Güter – Professionelle Lagerhausdienstleistungen',
-        '/assets/images/main/main-entsorg.jpg' => 'Sauberkeit und Klimatisierung – Optimale Bedingungen für die Aufbewahrung Ihrer Güter',
-        '/assets/images/main/main-about.jpg' => 'Einfacher Zugriff – Bequemer Zugang zu Ihren eingelagerten Gütern',
+        '/assets/images/lagerhouse/lagerhouse2/verpackung.png' => 'Verpackung und Schutz – Sorgfältige Verpackung Ihrer Gegenstände mit hochwertigem Verpackungsmaterial',
+        '/assets/images/lagerhouse/lagerhouse2/schutz.jpg' => 'Sicherheit und Schutz Ihrer Güter – Professionelle Lagerhausdienstleistungen mit modernen Sicherheitssystemen',
+        '/assets/images/lagerhouse/lagerhouse2/sauberkeit.jpg' => 'Sauberkeit und Klimatisierung – Optimale Bedingungen für die Aufbewahrung Ihrer Güter',
+        '/assets/images/lagerhouse/lagerhouse2/gruter.jpg' => 'Einfacher Zugriff – Bequemer Zugang zu Ihren eingelagerten Gütern',
     ],
 
     // Страница "Firmenumzug"
@@ -83,10 +84,20 @@ return [
         '/assets/images/main/svg/google-bewertung.svg' => 'Google Bewertung – Bewertungen für unseren Internationalen Umzugsservice',
     ],
 
+    // Страница "Küchenumzug"
+    '/lagerhaus/kuechenumzug/' => [
+        '/assets/images/lagerhouse/kuechenumzug/planificare.jpg' => 'Sorgfältige Planung für Ihren Küchenumzug – Professionelle Umzugsplanung für Ihre Küche',
+        '/assets/images/lagerhouse/kuechenumzug/relocare.jpg' => 'Professionelle Demontage und Verpackung – Fachgerechte Demontage und sorgfältige Verpackung Ihrer Küche',
+        '/assets/images/lagerhouse/kuechenumzug/transport.jpg' => 'Transport mit modernen Fahrzeugen – Sicherer Transport Ihrer Küche mit modernen Fahrzeugen',
+        '/assets/images/lagerhouse/kuechenumzug/montaj.jpg' => 'Fachgerechter Aufbau Ihrer Küche – Professioneller Aufbau Ihrer Küche am neuen Standort',
+        '/assets/images/lagerhouse/kuechenumzug/demontage.jpg' => 'Küchenumzug leicht gemacht – Professioneller Küchenumzugsservice für sicheren und effizienten Transport',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
         '/assets/images/footer_logo.svg' => 'MUT Umzüge & Transport Logo',
+        '/assets/images/main/svg/arrow-right.svg' => 'Pfeil nach rechts – Weiter',
     ],
 ];
 

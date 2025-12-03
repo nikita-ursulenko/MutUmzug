@@ -157,7 +157,10 @@ class AlternatingSection
             ? $image_column . $text_column 
             : $text_column . $image_column;
 
-        $html = '<section class="' . htmlspecialchars($options['section_class']) . '">';
+        // Поддержка inline стилей для секции
+        $section_style = !empty($options['section_style']) ? ' style="' . htmlspecialchars($options['section_style']) . '"' : '';
+
+        $html = '<section class="' . htmlspecialchars($options['section_class']) . '"' . $section_style . '>';
         $html .= '<div class="container">';
         $html .= '<div class="' . htmlspecialchars($options['wrapper_class']) . '">';
         $html .= $columns_html;

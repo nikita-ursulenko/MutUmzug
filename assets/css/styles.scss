@@ -354,7 +354,7 @@ ul {
         display: block;
         padding: 10px 20px;
         color: $color-text;
-
+        white-space: nowrap;
         &:hover {
             background-color: $color-submenu-border;
             color: $color-primary;
@@ -3342,7 +3342,6 @@ section {
 .firmenumzug-cta-section {
     position: relative;
     width: 100%;
-    min-height: 900px;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -3355,12 +3354,10 @@ section {
     background-repeat: no-repeat;
 
     @media (max-width: $breakpoint-tablet) {
-        min-height: 600px;
         padding: 60px 20px;
     }
 
     @media (max-width: $breakpoint-mobile) {
-        min-height: 500px;
         padding: 40px 15px;
     }
 }
@@ -3379,30 +3376,48 @@ section {
     position: relative;
     display: flex;
     flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
     padding: 0;
     width: 100%;
     max-width: 1140px;
     margin: 0 auto;
     z-index: 1;
-
-    @media (max-width: $breakpoint-tablet) {
-        justify-content: center;
-    }
+    row-gap: 0;
 }
 
-.firmenumzug-cta-text-column {
+.firmenumzug-cta-content-column {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
     padding: 0;
-    width: 50%;
+    flex: 1;
+    min-width: 1px;
 
     @media (max-width: $breakpoint-tablet) {
         width: 100%;
+        flex: none;
     }
+}
+
+.firmenumzug-cta-image-column {
+    flex: 1;
+    min-width: 1px;
+
+    @media (max-width: $breakpoint-tablet) {
+        display: none;
+    }
+}
+
+.firmenumzug-cta-title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 20px 10px;
+    width: 100%;
 }
 
 .firmenumzug-cta-title {
@@ -3416,7 +3431,6 @@ section {
     text-transform: uppercase;
     color: #ffffff;
     width: 100%;
-    padding: 20px 20px 10px 0;
     margin: 0;
 
     @media (max-width: $breakpoint-tablet) {
@@ -3430,8 +3444,16 @@ section {
     }
 }
 
+.firmenumzug-cta-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 19.2px 20px 50.98px;
+    width: 100%;
+    gap: 30.2px;
+}
+
 .firmenumzug-cta-description {
-    padding: 19.2px 20px 50.98px 0;
     width: 100%;
 
     p {
@@ -3443,7 +3465,7 @@ section {
         display: flex;
         align-items: center;
         color: #ffffff;
-        margin: 0 0 30.2px 0;
+        margin: 0 0 0.6px 0;
 
         @media (max-width: $breakpoint-mobile) {
             font-size: 18px;
@@ -3453,7 +3475,6 @@ section {
 }
 
 .firmenumzug-cta-contact {
-    padding: 0 20px 0 0;
     width: 100%;
 
     p {
@@ -3484,7 +3505,6 @@ section {
 }
 
 .firmenumzug-cta-conclusion {
-    padding: 0 20px 20px 0;
     width: 100%;
 
     p {
@@ -3496,7 +3516,7 @@ section {
         display: flex;
         align-items: center;
         color: #ffffff;
-        margin: 0;
+        margin: 0 0 0.6px 0;
 
         @media (max-width: $breakpoint-mobile) {
             font-size: 18px;
@@ -3505,9 +3525,47 @@ section {
     }
 }
 
-.firmenumzug-cta-button {
-    padding: 20px 20px 20px 0;
+.firmenumzug-cta-button-wrapper {
+    padding: 20px;
     width: 100%;
+}
+
+.firmenumzug-cta-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 15.8px 30.8px;
+    gap: 12.16px;
+    background: #64a6bd;
+    border: 1px solid #589ab1;
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: #589ab1;
+        box-shadow: 5px 5px 25px rgba(0, 0, 0, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .firmenumzug-cta-button-text {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 18px;
+        display: flex;
+        align-items: center;
+        color: #ffffff;
+    }
+
+    img {
+        width: 21px;
+        height: 21px;
+        flex-shrink: 0;
+    }
 }
 
 /* Contact Map Section */
@@ -3549,10 +3607,8 @@ section {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 0 76.2px 0 0;
-    width: 762px;
-    min-width: 1px;
-    flex: 1;
+    padding: 0 50px 0 0;
+    flex: 2;
 
     @media (max-width: $breakpoint-tablet) {
         width: 100%;
@@ -3564,13 +3620,10 @@ section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 20px;
     width: 100%;
-    max-width: 645.8px;
 
     iframe {
         width: 100%;
-        max-width: 600px;
         height: 450px;
         border: 0;
         border-radius: 3px;
@@ -3584,21 +3637,44 @@ section {
 .firmenumzug-contact-info-column {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-start;
     padding: 0;
-    width: 508px;
-    min-width: 1px;
     flex: 1;
+    align-self: center;
 
     @media (max-width: $breakpoint-tablet) {
         width: 100%;
     }
 }
 
+.firmenumzug-contact-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-transform: uppercase;
+    color: #222222;
+    margin: 0 0 20px 0;
+    padding: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 28px;
+        line-height: 34px;
+    }
+}
+
+.firmenumzug-contact-title-line {
+    display: block;
+}
+
 .firmenumzug-contact-details {
     width: 100%;
-    padding: 20px 20px 25.6px;
+    padding: 0;
 }
 
 .firmenumzug-contact-subtitle {
@@ -3610,7 +3686,7 @@ section {
     display: flex;
     align-items: center;
     color: #222222;
-    margin: 0 0 25.6px 0;
+    margin: 0 0 16px 0;
 }
 
 .firmenumzug-contact-address {
@@ -3622,7 +3698,7 @@ section {
     color: #222222;
     display: flex;
     flex-direction: column;
-    gap: 25.6px;
+    gap: 8px;
 
     p {
         margin: 0;
@@ -3637,6 +3713,17 @@ section {
                 text-decoration: underline;
             }
         }
+    }
+}
+
+.firmenumzug-address-link {
+    color: #00baee !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: darken(#00baee, 10%) !important;
+        text-decoration: underline;
     }
 }
 

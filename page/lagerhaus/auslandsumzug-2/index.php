@@ -114,22 +114,30 @@ require_once $rootDir . '/Layout/header.php';
         <div class="firmenumzug-cta-overlay"></div>
         <div class="container">
             <div class="firmenumzug-cta-wrapper">
-                <div class="firmenumzug-cta-text-column">
-                    <h2 class="firmenumzug-cta-title">ANFRAGE</h2>
-                    <div class="firmenumzug-cta-description">
-                        <p>Wenn Sie einen Firmenumzug planen und einen professionellen Partner suchen, der Sie bei jedem Schritt unterstützt, dann zögern Sie nicht, uns zu kontaktieren. Unser erfahrenes Team steht Ihnen gerne zur Verfügung, um Ihre Fragen zu beantworten und Ihnen ein individuelles Angebot für Ihren Firmenumzug zu erstellen.</p>
+                <div class="firmenumzug-cta-content-column">
+                    <div class="firmenumzug-cta-title-wrapper">
+                        <h1 class="firmenumzug-cta-title">ANFRAGE</h1>
                     </div>
-                    <div class="firmenumzug-cta-contact">
-                        <p>Rufen Sie uns an unter: <a href="tel:+4961113702579">+49 61113702579</a></p>
-                        <p>E-Mail: <a href="mailto:info@mut-umzug.de">info@mut-umzug.de</a></p>
-                    </div>
-                    <div class="firmenumzug-cta-conclusion">
-                        <p>Verlassen Sie sich auf MUT Umzüge & Transport für einen erfolgreichen Firmenumzug. Wir freuen uns darauf, Ihr Unternehmen bei diesem wichtigen Schritt zu begleiten und Ihnen den bestmöglichen Service zu bieten.</p>
-                    </div>
-                    <div class="firmenumzug-cta-button">
-                        <?= Button::render('JETZT STARTEN', '/kontakt/', 'cyan'); ?>
+                    <div class="firmenumzug-cta-content-wrapper">
+                        <div class="firmenumzug-cta-description">
+                            <p>Wenn Sie einen Firmenumzug planen und einen professionellen Partner suchen, der Sie bei jedem Schritt unterstützt, dann zögern Sie nicht, uns zu kontaktieren. Unser erfahrenes Team steht Ihnen gerne zur Verfügung, um Ihre Fragen zu beantworten und Ihnen ein individuelles Angebot für Ihren Firmenumzug zu erstellen.</p>
+                        </div>
+                        <div class="firmenumzug-cta-contact">
+                            <p>Rufen Sie uns an unter: <a href="tel:+4961113702579">+49 61113702579</a></p>
+                            <p>E-Mail: <a href="mailto:info@mut-umzug.de">info@mut-umzug.de</a></p>
+                        </div>
+                        <div class="firmenumzug-cta-conclusion">
+                            <p>Verlassen Sie sich auf MUT Umzüge & Transport für einen erfolgreichen Firmenumzug. Wir freuen uns darauf, Ihr Unternehmen bei diesem wichtigen Schritt zu begleiten und Ihnen den bestmöglichen Service zu bieten.</p>
+                        </div>
+                        <div class="firmenumzug-cta-button-wrapper">
+                            <a href="/kontakt/" class="firmenumzug-cta-button">
+                                <span class="firmenumzug-cta-button-text">JETZT STARTEN</span>
+                                <?= Image::render('/assets/images/main/svg/arrow-right.svg'); ?>
+                            </a>
+                        </div>
                     </div>
                 </div>
+                <div class="firmenumzug-cta-image-column"></div>
             </div>
         </div>
     </section>
@@ -140,19 +148,28 @@ require_once $rootDir . '/Layout/header.php';
             <div class="firmenumzug-contact-map-wrapper">
                 <div class="firmenumzug-map-column">
                     <div class="firmenumzug-map-container">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2548.1234567890!2d8.2473!3d50.0824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDA0JzU2LjYiTiA4wrAxNCc1MC4zIkU!5e0!3m2!1sde!2sde!4v1234567890123!5m2!1sde!2sde" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2548.1234567890!2d8.2473!3d50.0824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDA0JzU2LjYiTiA4wrAxNCc1MC4zIkU!5e0!3m2!1sde!2sde!4v1234567890123!5m2!1sde!2sde"
+                             width="100%" 
+                             height="450" 
+                             style="border:0;" 
+                             allowfullscreen="" 
+                             loading="lazy" 
+                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
                 <div class="firmenumzug-contact-info-column">
-                    <h2 class="firmenumzug-section-title">MUT UMZUG & TRANSPORTE</h2>
+                    <h2 class="firmenumzug-contact-title">
+                        <span class="firmenumzug-contact-title-line">MUT UMZUG &</span>
+                        <span class="firmenumzug-contact-title-line">TRANSPORTE</span>
+                    </h2>
                     <div class="firmenumzug-contact-details">
-                        <p class="firmenumzug-contact-subtitle"><strong>Hier finden Sie uns</strong></p>
+                        <p class="firmenumzug-contact-subtitle">Hier finden Sie uns</p>
                         <div class="firmenumzug-contact-address">
-                            <p>MUT Umzüge & Transport<br>
-                            Mainzer Straße 97<br>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Mainzer+Straße+97,+65189+Wiesbaden" target="_blank" rel="noopener noreferrer">65189 Wiesbaden</a></p>
-                            <p>Telefon: <a href="tel:+4961113702579">+49 61113702579</a><br>
-                            Email: <a href="mailto:Info@mut-umzug.de">Info@mut-umzug.de</a></p>
+                            <p>MUT Umzüge & Transport</p>
+                            <p>Mainzer Straße 97</p>
+                            <p><a href="https://www.google.com/maps/search/?api=1&query=Mainzer+Straße+97,+65189+Wiesbaden" target="_blank" rel="noopener noreferrer" class="firmenumzug-address-link">65189 Wiesbaden</a></p>
+                            <p>Telefon: <a href="tel:+4961113702579">+49 61113702579</a></p>
+                            <p>Email: <a href="mailto:Info@mut-umzug.de">Info@mut-umzug.de</a></p>
                         </div>
                     </div>
                 </div>
