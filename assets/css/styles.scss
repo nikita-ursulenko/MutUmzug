@@ -2838,7 +2838,7 @@ section {
     align-items: center;
     padding: 8rem 20px;
     isolation: isolate;
-    background-image: url("/assets/images/main/main-services.jpg");
+    background-image: url("/assets/images/lagerhouse/auslandsumzug-2/hero.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -2967,18 +2967,6 @@ section {
 }
 
 /* Content Section */
-.firmenumzug-content-section {
-    padding: 86.4px 20px;
-    width: 100%;
-
-    @media (max-width: $breakpoint-tablet) {
-        padding: 60px 20px;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        padding: 40px 15px;
-    }
-}
 
 .firmenumzug-intro {
     display: flex;
@@ -3138,7 +3126,7 @@ section {
     align-items: center;
     padding: 86.4px 20px;
     isolation: isolate;
-    background-image: url("/assets/images/main/main-verpack.jpg");
+    background-image: url("/assets/images/lagerhouse/auslandsumzug-2/background_diskretion.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -3361,7 +3349,7 @@ section {
     align-items: center;
     padding: 86.4px 20px;
     isolation: isolate;
-    background-image: url("/assets/images/main/main-about.jpg");
+    background-image: url("/assets/images/lagerhouse/auslandsumzug-2/anfrage.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -3665,7 +3653,7 @@ section {
     flex-direction: column;
     align-items: center;
     padding: 60px 20px;
-    background-image: url("/assets/images/main/main-services.jpg");
+    background-image: url("/assets/images/lagerhouse/umzugsservice-frankfurt-2/hero.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -3743,30 +3731,21 @@ section {
     padding: 0;
     width: 100%;
     max-width: 892px;
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    color: #222222;
+    margin: 0;
 
-    p {
-        font-family: $font-primary;
-        font-style: normal;
-        font-weight: 400;
-        font-size: 16px;
-        line-height: 24px;
-        display: flex;
-        align-items: center;
-        text-align: center;
-        color: #222222;
-        margin: 0 0 25.6px 0;
+    a.text-link {
+        color: #00baee;
+        text-decoration: none;
 
-        &:last-child {
-            margin-bottom: 0;
-        }
-
-        a.text-link {
-            color: #00baee;
-            text-decoration: none;
-
-            &:hover {
-                text-decoration: underline;
-            }
+        &:hover {
+            text-decoration: underline;
         }
     }
 }

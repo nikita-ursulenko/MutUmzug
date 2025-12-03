@@ -45,7 +45,7 @@ require_once $rootDir . '/Layout/header.php';
             <div class="firmenumzug-services-grid">
                 <div class="firmenumzug-service-card">
                     <div class="firmenumzug-service-image">
-                        <?php echo Image::render('/assets/images/main/main-services.jpg'); ?>
+                        <?= Image::render('/assets/images/lagerhouse/auslandsumzug-2/transport1.jpg'); ?>
                     </div>
                     <div class="firmenumzug-service-content">
                         <h3 class="firmenumzug-service-title">Professionelle Planung für Ihren Firmenumzug</h3>
@@ -55,7 +55,7 @@ require_once $rootDir . '/Layout/header.php';
 
                 <div class="firmenumzug-service-card">
                     <div class="firmenumzug-service-image">
-                        <?php echo Image::render('/assets/images/main/main-verpack.jpg'); ?>
+                        <?= Image::render('/assets/images/lagerhouse/auslandsumzug-2/transport2.jpg'); ?>
                     </div>
                     <div class="firmenumzug-service-content">
                         <h3 class="firmenumzug-service-title">Effizienter Transport Ihrer Geschäftsausstattung</h3>
@@ -65,7 +65,7 @@ require_once $rootDir . '/Layout/header.php';
 
                 <div class="firmenumzug-service-card">
                     <div class="firmenumzug-service-image">
-                        <?php echo Image::render('/assets/images/main/main-mission.jpg'); ?>
+                        <?= Image::render('/assets/images/lagerhouse/auslandsumzug-2/transport3.jpg'); ?>
                     </div>
                     <div class="firmenumzug-service-content">
                         <h3 class="firmenumzug-service-title">Minimierung von Ausfallzeiten</h3>
@@ -94,7 +94,7 @@ require_once $rootDir . '/Layout/header.php';
         <div class="container">
             <div class="firmenumzug-services-list-wrapper">
                 <div class="firmenumzug-services-list-image-column">
-                    <?php echo Image::render('/assets/images/main/main-verpack.jpg'); ?>
+                    <?= Image::render('/assets/images/lagerhouse/auslandsumzug-2/transport2.jpg'); ?>
                 </div>
                 <div class="firmenumzug-services-list-text-column">
                     <h2 class="firmenumzug-section-title">Umfassender Firmenumzugsservice</h2>
@@ -128,7 +128,7 @@ require_once $rootDir . '/Layout/header.php';
                         <p>Verlassen Sie sich auf MUT Umzüge & Transport für einen erfolgreichen Firmenumzug. Wir freuen uns darauf, Ihr Unternehmen bei diesem wichtigen Schritt zu begleiten und Ihnen den bestmöglichen Service zu bieten.</p>
                     </div>
                     <div class="firmenumzug-cta-button">
-                        <?php echo Button::render('JETZT STARTEN', '/kontakt/', 'cyan'); ?>
+                        <?= Button::render('JETZT STARTEN', '/kontakt/', 'cyan'); ?>
                     </div>
                 </div>
             </div>

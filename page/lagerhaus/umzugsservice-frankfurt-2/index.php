@@ -28,19 +28,19 @@ require_once $rootDir . '/Layout/header.php';
                 <div class="europa-umzug-hero-text-column">
                     <h1 class="europa-umzug-hero-title">Europa Umzug Wiesbaden – Ihr zuverlässiger Partner bei MUT Umzüge & Transport</h1>
                     <div class="europa-umzug-hero-description">
-                        <p>Plănuiți o <a href="#" class="text-link">mutare în Europa din Wiesbaden</a>? MUT Umzüge & Transport bietet Ihnen einen professionellen Europäischen Umzugsservice für Ihren Umzug in die EU-Länder. Egal, ob Umzug Europa oder ein spezieller EU-Umzug, wir sorgen für einen reibungslosen Ablauf.</p>
+                        <p>Planen Sie einen Europa Umzug Wiesbaden? MUT Umzüge & Transport bietet Ihnen einen professionellen Europäischen Umzugsservice für Ihren Umzug in die EU-Länder. Egal, ob Umzug Europa oder ein spezieller EU-Umzug, wir sorgen für einen reibungslosen Ablauf.</p>
                     </div>
                     <div class="europa-umzug-hero-ratings">
                         <div class="europa-umzug-hero-rating">
-                            <?php echo Image::render('/assets/images/main/svg/myhammer-bewertung.svg'); ?>
+                            <?= Image::render('/assets/images/main/svg/myhammer-bewertung.svg'); ?>
                         </div>
                         <div class="europa-umzug-hero-rating">
-                            <?php echo Image::render('/assets/images/main/svg/google-bewertung.svg'); ?>
+                            <?= Image::render('/assets/images/main/svg/google-bewertung.svg'); ?>
                         </div>
                     </div>
                     <div class="europa-umzug-hero-buttons">
-                        <?php echo Button::render('Angebot anfragen', '/kontakt/', 'primary'); ?>
-                        <?php echo Button::render('Rückruf anfordern', '/kontakt/', 'primary'); ?>
+                        <?= Button::render('Angebot anfragen', '/kontakt/', 'primary'); ?>
+                        <?= Button::render('Rückruf anfordern', '/kontakt/', 'primary'); ?>
                     </div>
                 </div>
             </div>
@@ -52,19 +52,19 @@ require_once $rootDir . '/Layout/header.php';
         <div class="container">
             <div class="europa-umzug-about-wrapper">
                 <div class="europa-umzug-about-image-column">
-                    <?php echo Image::render('/assets/images/main/main-about.jpg'); ?>
+                    <?= Image::render('/assets/images/lagerhouse/umzugsservice-frankfurt-2/total.jpg'); ?>
                 </div>
                 <div class="europa-umzug-about-text-column">
-                    <h2 class="europa-umzug-section-title">Totul despre relocarea Wiesbaden în Europa</h2>
+                    <h2 class="europa-umzug-section-title">Alles über den Europa Umzug Wiesbaden</h2>
                     <div class="europa-umzug-about-text">
-                        <p>Un <a href="#" class="text-link">Europa Umzug</a> din <a href="#" class="text-link">Wiesbaden</a> este o întreprindere complexă care necesită o planificare atentă. MUT Removals & Transport se ocupă de întregul proces de mutare pentru dumneavoastră, fie că este vorba de o <a href="#" class="text-link">mutare în Europa</a> sau în UE. Oferim un serviciu personalizat de mutare europeană, perfect potrivit atât pentru persoane fizice, cât și pentru companii.</p>
-                        <p>Echipa noastră vă asigură că mutarea dumneavoastră într-o țară din UE este rapidă, sigură și fără stres. Ne ocupăm de tot – de la planificare și organizare până la transportul în siguranță al mobilei și bunurilor dumneavoastră personale. Garantăm livrarea la timp și gestionarea profesională a fiecărui detaliu. Aveți încredere în anii noștri de experiență și lăsați-vă convinși de serviciul nostru complet, adaptat nevoilor dumneavoastră specifice. Vă sprijinim la fiecare pas în călătoria dumneavoastră către noua locuință sau birou într-o altă țară europeană.</p>
+                        <p>Ein <a href="#" class="text-link">Europa Umzug Wiesbaden</a> ist eine komplexe Aufgabe, die gut geplant sein will. MUT Umzüge & Transport übernimmt für Sie den gesamten Umzugsprozess, egal ob es sich um einen <a href="#" class="text-link">Umzug Europa</a> oder einen EU-Umzug handelt. Wir bieten Ihnen einen maßgeschneiderten Europäischen Umzugsservice, der sowohl für Privatkunden als auch für Unternehmen perfekt geeignet ist.</p>
+                        <p>Unser Team sorgt dafür, dass Ihr Umzug in die EU-Länder schnell, sicher und stressfrei vonstattengeht. Wir kümmern uns um alles – von der Planung und Organisation bis hin zum sicheren Transport Ihrer Möbel und persönlichen Gegenstände. Dabei garantieren wir eine pünktliche Lieferung und professionelle Handhabung jedes Details. Vertrauen Sie auf unsere langjährige Erfahrung und lassen Sie sich von unserem umfassenden Service überzeugen, der auf Ihre speziellen Bedürfnisse zugeschnitten ist. Wir unterstützen Sie bei jedem Schritt auf Ihrem Weg in Ihr neues Zuhause oder Büro im europäischen Ausland.</p>
                     </div>
                     <ul class="europa-umzug-features-list">
-                        <li>Soluții individuale pentru fiecare mutare – locală și internațională.</li>
-                        <li>Transport în siguranță de mobilier, electronice și obiecte sensibile.</li>
-                        <li>Profesioniști în mutări cu experiență, care își cunosc meseria.</li>
-                        <li>Flexibilitate pentru solicitări cu preaviz scurt și cerințe speciale.</li>
+                        <li>Individuelle Lösungen für jeden Umzug – lokal und international.</li>
+                        <li>Sicherer Transport von Möbeln, Elektronik und empfindlichen Gegenständen.</li>
+                        <li>Erfahrene Umzugsprofis, die ihre Arbeit beherrschen.</li>
+                        <li>Flexibilität bei kurzfristigen Anfragen und besonderen Anforderungen.</li>
                     </ul>
                 </div>
             </div>
@@ -76,14 +76,14 @@ require_once $rootDir . '/Layout/header.php';
         <div class="container">
             <div class="europa-umzug-how-wrapper">
                 <div class="europa-umzug-how-text-column">
-                    <h2 class="europa-umzug-section-title">Așa funcționează relocarea noastră europeană în Wiesbaden</h2>
+                    <h2 class="europa-umzug-section-title">So funktioniert unser Europa Umzug Wiesbaden</h2>
                     <div class="europa-umzug-how-text">
-                        <p>Mutarea în Europa din Wiesbaden cu MUT Removals & Transport este simplă și fără stres. Oferim un serviciu complet de mutare europeană, adaptat nevoilor dumneavoastră individuale. Fie că este vorba de o mutare în Europa sau de o mutare în UE, echipa noastră experimentată vă va însoți de la început până la sfârșit.</p>
-                        <p>Începem cu o consultație detaliată pentru a înțelege dorințele și cerințele dumneavoastră. Împreună, dezvoltăm un plan care acoperă fiecare etapă a mutării dumneavoastră – de la ambalarea în siguranță a mobilei până la transportul acesteia la noua dumneavoastră casă sau birou într-o țară a UE. Pe parcursul întregului proces, prioritizăm fiabilitatea și transparența. Mutătorii noștri profesioniști se asigură că bunurile dumneavoastră ajung în siguranță și la timp la destinație. Datorită anilor noștri de experiență în mutări în țările UE, puteți avea încredere în noi pentru a gestiona orice provocare și a asigura un proces fără probleme.</p>
+                        <p>Ein Europa Umzug Wiesbaden mit MUT Umzüge & Transport ist einfach und stressfrei. Wir bieten Ihnen einen kompletten Europäischen Umzugsservice, der auf Ihre individuellen Bedürfnisse abgestimmt ist. Egal, ob es sich um einen Umzug Europa oder einen EU-Umzug handelt, unser erfahrenes Team begleitet Sie von Anfang bis Ende.</p>
+                        <p>Zunächst beginnen wir mit einer ausführlichen Beratung, bei der wir Ihre Wünsche und Anforderungen genau aufnehmen. Gemeinsam erarbeiten wir einen Plan, der alle Schritte Ihres Umzugs berücksichtigt – vom sicheren Packen Ihrer Möbel bis hin zum Transport in Ihr neues Zuhause oder Büro in einem EU-Land. Während des gesamten Prozesses setzen wir auf Zuverlässigkeit und Transparenz. Unsere Umzugsprofis sorgen dafür, dass Ihre Habseligkeiten sicher und termingerecht am Zielort ankommen. Dank unserer jahrelangen Erfahrung im Bereich Umzug in die EU-Länder können Sie sich darauf verlassen, dass wir jede Herausforderung meistern und für einen reibungslosen Ablauf sorgen.</p>
                     </div>
                 </div>
                 <div class="europa-umzug-how-image-column">
-                    <?php echo Image::render('/assets/images/main/main-services.jpg'); ?>
+                    <?= Image::render('/assets/images/lagerhouse/umzugsservice-frankfurt-2/function.png'); ?>
                 </div>
             </div>
         </div>
@@ -94,13 +94,13 @@ require_once $rootDir . '/Layout/header.php';
         <div class="container">
             <div class="europa-umzug-perfect-wrapper">
                 <div class="europa-umzug-perfect-image-column">
-                    <?php echo Image::render('/assets/images/main/main-verpack.jpg'); ?>
+                    <?= Image::render('/assets/images/lagerhouse/umzugsservice-frankfurt-2/mutarea.png'); ?>
                 </div>
                 <div class="europa-umzug-perfect-text-column">
-                    <h2 class="europa-umzug-section-title">Mutarea la Wiesbaden, Europa: Perfect adaptate nevoilor clienților privați și companiilor</h2>
+                    <h2 class="europa-umzug-section-title">Europa Umzug Wiesbaden: Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen</h2>
                     <div class="europa-umzug-perfect-text">
-                        <p>O mutare europeană din Wiesbaden cu MUT Removals & Transport este ideal adaptată nevoilor atât ale persoanelor fizice, cât și ale companiilor. Indiferent dacă vă mutați într-o locuință nouă în UE ca persoană fizică sau planificați o relocare în UE ca și companie - echipa noastră vă oferă un serviciu de mutări europene flexibil și fiabil, care îndeplinește toate cerințele.</p>
-                        <p>Pentru clienții privați, facem mutarea fără stres și adaptată nevoilor dumneavoastră, ocupându-ne de tot – de la ambalarea în siguranță până la transportul mobilei dumneavoastră în țările UE. Și companiile beneficiază de serviciile noastre profesionale: asigurăm o relocare rapidă și lină în Europa, astfel încât afacerea dumneavoastră să poată continua fără întreruperi inutile. Cu MUT Moving & Transport, mutarea dumneavoastră într-o țară a UE devine un proces simplu pe care vă puteți baza. Expertiza noastră garantează că mutarea dumneavoastră se desfășoară conform planului și nu lasă nimic de dorit.</p>
+                        <p>Ein Europa Umzug Wiesbaden mit MUT Umzüge & Transport ist ideal auf die Bedürfnisse sowohl von Privatkunden als auch von Unternehmen abgestimmt. Ob Sie als Privatperson in ein neues Zuhause innerhalb der EU ziehen oder als Unternehmen einen EU-Umzug planen – unser Team bietet Ihnen einen flexiblen und zuverlässigen Europäischen Umzugsservice, der alle Anforderungen erfüllt.</p>
+                        <p>Für Privatkunden gestalten wir den Umzug stressfrei und individuell, indem wir uns um alles kümmern – vom sicheren Verpacken bis hin zum Transport Ihrer Möbel in EU-Länder. Auch Unternehmen profitieren von unserem professionellen Service: Wir sorgen für einen schnellen und reibungslosen Umzug Europa, damit Ihr Geschäft ohne unnötige Unterbrechungen weiterlaufen kann. Mit MUT Umzüge & Transport wird Ihr Umzug in die EU-Länder zu einer unkomplizierten Angelegenheit, bei der Sie sich auf uns verlassen können. Unsere Expertise sorgt dafür, dass Ihr Umzug jederzeit nach Plan verläuft und keine Wünsche offenbleiben.</p>
                     </div>
                 </div>
             </div>
@@ -112,14 +112,14 @@ require_once $rootDir . '/Layout/header.php';
         <div class="container">
             <div class="europa-umzug-benefits-wrapper">
                 <div class="europa-umzug-benefits-text-column">
-                    <h2 class="europa-umzug-section-title">Descoperiți principalele avantaje ale serviciilor de mutări europene oferite de MUT Removals & Transport în Wiesbaden.</h2>
+                    <h2 class="europa-umzug-section-title">Entdecken Sie die Top Vorteile von MUT Umzüge & Transport's europa Umzug Wiesbaden</h2>
                     <div class="europa-umzug-benefits-text">
-                        <p>O mutare în întreaga Europă din Wiesbaden cu MUT Removals & Transport oferă numeroase avantaje care fac mutarea dumneavoastră simplă și fără stres. Cel mai mare avantaj este vasta noastră experiență în relocări europene și în UE. Oferim un serviciu de mutări europene adaptat nevoilor dumneavoastră specifice, fie că este vorba de o mutare privată sau corporativă.</p>
-                        <p>Un alt avantaj este planificarea noastră meticuloasă. De la contactul inițial până la livrarea finală, garantăm un proces fără probleme. Experții noștri se ocupă de fiecare detaliu - de la ambalarea în siguranță a mobilei până la transportul fiabil în interiorul UE. Datorită rețelei și resurselor noastre extinse, asigurăm un transport punctual și sigur, indiferent dacă este vorba de o mutare mică sau mare. Aveți încredere în MUT Removals & Transport pentru o relocare profesională și fără stres în interiorul UE.</p>
+                        <p>Ein Europaweiter Umzug Wiesbaden mit MUT Umzüge & Transport bietet zahlreiche Vorteile, die Ihren Umzug sowohl einfach als auch stressfrei gestalten. Der größte Vorteil ist unsere umfassende Erfahrung im Bereich Umzug Europa und EU-Umzug. Wir bieten Ihnen einen Europäischen Umzugsservice, der auf Ihre speziellen Bedürfnisse zugeschnitten ist, sei es für einen Privatkundenumzug oder einen Unternehmensumzug.</p>
+                        <p>Ein weiterer Vorteil ist unsere präzise Planung. Vom ersten Kontakt bis zur letzten Lieferung garantieren wir einen reibungslosen Ablauf. Unsere Experten kümmern sich um jedes Detail – vom sicheren Verpacken Ihrer Möbel bis hin zum zuverlässigen Transport in EU-Länder. Dank unseres umfangreichen Netzwerks und unserer Ressourcen sorgen wir für pünktliche und sichere Transporte, ganz gleich, ob es sich um einen kleinen oder großen Umzug handelt. Vertrauen Sie MUT Umzüge & Transport, um Ihren Umzug in die EU-Länder professionell und stressfrei durchzuführen.</p>
                     </div>
                 </div>
                 <div class="europa-umzug-benefits-image-column">
-                    <?php echo Image::render('/assets/images/main/main-mission.jpg'); ?>
+                    <?= Image::render('/assets/images/lagerhouse/umzugsservice-frankfurt-2/box.png'); ?>
                 </div>
             </div>
         </div>
@@ -128,27 +128,27 @@ require_once $rootDir . '/Layout/header.php';
     <!-- Advantages Section -->
     <?php
     echo Advantages::render(
-        'Avantajele serviciilor noastre',
+        'Vorteile unserer Leistungen',
         null,
         [
             [
                 'icon' => '/assets/images/main/svg/delivery.svg',
-                'title' => 'Transport profesional',
-                'text' => 'Echipa noastră se asigură că mobila dumneavoastră ajunge în siguranță și fără deteriorări. Cu anii noștri de experiență, garantăm cea mai mare grijă.'
+                'title' => 'Fachgerechter Transport',
+                'text' => 'Unser Team sorgt dafür, dass Ihre Möbel sicher und unbeschädigt ankommen. Mit unserer langjährigen Erfahrung garantieren wir höchste Sorgfalt.'
             ],
             [
                 'icon' => '/assets/images/main/svg/contact.svg',
-                'title' => 'Asigurare inclusă',
-                'text' => 'Puteți sta liniștiți – vă asigurăm bunurile pe toată durata mutării. În caz de orice problemă, sunteți protejați legal.'
+                'title' => 'Versicherungsschutz inklusive',
+                'text' => 'Sie können beruhigt sein – wir versichern Ihre Habseligkeiten während des gesamten Umzugs. Sollte etwas passieren, sind Sie gesetzlich abgesichert.'
             ],
             [
                 'icon' => '/assets/images/main/svg/angebot.svg',
-                'title' => 'Mutare fără taxe',
-                'text' => 'Soldații NATO și americani beneficiază de servicii de relocare scutite de taxe prin intermediul formularelor de TVA – pentru costuri de relocare mai mici.'
+                'title' => 'Steuerfrei Umziehen',
+                'text' => 'NATO- und US-Soldaten profitieren von steuerfreien Umzugsservices durch VAT Forms – für weniger Umzugskosten.'
             ]
         ],
         [
-            'text' => 'Solicitați o ofertă',
+            'text' => 'Angebot anfragen',
             'href' => '/kontakt/',
             'color' => 'primary'
         ],
@@ -166,16 +166,16 @@ require_once $rootDir . '/Layout/header.php';
         null, // No description
         [
             [
-                'text' => 'Absolut de încredere și profesioniști! Mutarea mea a fost fără stres și perfect organizată. Echipa a fost punctuală, prietenoasă și eficientă. Sunt încântat de acest serviciu!',
-                'author' => 'URBS',
+                'text' => 'Absolut zuverlässig und professionell! Mein Umzug war stressfrei und perfekt organisiert. Das Team war pünktlich, freundlich und effizient. Ich bin begeistert von diesem Service!',
+                'author' => 'Urbs',
             ],
             [
-                'text' => 'Serviciu excelent de la început până la sfârșit! Toată mobila mea a fost transportată în siguranță și fără daune. Personalul a fost extrem de amabil și competent. Recomand cu căldură firma de mutări MUT tuturor!',
-                'author' => 'FAMILIA ADAMS'
+                'text' => 'Hervorragender Service von Anfang bis Ende! Alle meine Möbel wurden sicher und ohne Schäden transportiert. Die Mitarbeiter waren äußerst hilfsbereit und kompetent. Ich empfehle MUT Umzüge jedem weiter!',
+                'author' => 'Fam. Adams'
             ],
             [
-                'text' => 'De la planificare până la execuție, pur și simplu perfect! Echipa a fost întotdeauna punctuală și mi-a gestionat bunurile cu grijă. Nu am avut absolut niciun motiv de îngrijorare.',
-                'author' => 'INCAȘI'
+                'text' => 'Von der Planung bis zur Umsetzung einfach perfekt! Das Team war stets pünktlich und sorgfältig im Umgang mit meinen Sachen. Ich hatte keinen Grund zur Sorge.',
+                'author' => 'Inka'
             ]
         ],
         [
@@ -192,49 +192,49 @@ require_once $rootDir . '/Layout/header.php';
     <!-- FAQ Section -->
     <?php
     echo FAQ::render(
-        'Întrebări frecvente despre relocările la nivel european de la MUT Removals & Transport',
+        'FAQ zum Europaweiter Umzug von MUT Umzüge & Transport',
         null,
         [
             [
-                'question' => 'Ce este o relocare la nivel european în Wiesbaden și cum funcționează?',
-                'answer' => 'O mutare în întreaga Europă din Wiesbaden implică transportul mobilei și bunurilor dumneavoastră din Wiesbaden într-o altă țară din Europa. Noi, cei de la MUT Removals & Transport, asigurăm planificarea și executarea profesională a mutării dumneavoastră, fie că este vorba de o mutare în interiorul Europei sau de o mutare în întreaga UE.',
+                'question' => 'Was ist ein Europaweiter Umzug Wiesbaden und wie läuft er ab?',
+                'answer' => 'Ein Europaweiter Umzug Wiesbaden umfasst den Transport Ihrer Möbel und Besitztümer von Wiesbaden in ein anderes Land innerhalb Europas. Wir von MUT Umzüge & Transport sorgen für eine professionelle Planung und Durchführung Ihres Umzugs, sei es ein Umzug Europa oder ein EU-Umzug.',
                 'open' => true
             ],
             [
-                'question' => 'Oferiți și servicii de relocare în țările UE?',
-                'answer' => 'Da, oferim servicii complete de relocare în toate țările membre ale Uniunii Europene. Echipamentul nostru este pregătit pentru a gestiona orice mutare în UE.'
+                'question' => 'Bieten Sie auch einen Umzug in die EU-Länder an?',
+                'answer' => 'Ja, MUT Umzüge & Transport spezialisiert sich auf den Umzug in die EU-Länder. Mit unserem Europäischen Umzugsservice garantieren wir einen sicheren und pünktlichen Transport Ihrer Sachen, egal wohin innerhalb der EU.'
             ],
             [
-                'question' => 'Ce țări acoperiți cu serviciul dumneavoastră de mutări europene?',
-                'answer' => 'Acoperim toate țările din Europa, inclusiv toate țările membre ale UE și alte destinații europene importante.'
+                'question' => 'Welche Länder decken Sie mit Ihrem Europäischen Umzugsservice ab?',
+                'answer' => 'Unser Europäischer Umzugsservice umfasst alle EU-Länder sowie viele europäische Länder außerhalb der EU. Wir kümmern uns um Ihren Umzug Europa, egal, ob Sie nach Frankreich, Spanien oder in ein anderes EU-Land ziehen.'
             ],
             [
-                'question' => 'Cât costă o mutare în Wiesbaden, în întreaga Europă?',
-                'answer' => 'Costurile depind de mai mulți factori, inclusiv distanța, volumul bunurilor și serviciile suplimentare solicitate. Oferim oferte personalizate pentru fiecare mutare.'
+                'question' => 'Was kostet ein Europaweiter Umzug Wiesbaden?',
+                'answer' => 'Die Kosten für einen Europaweiten Umzug Wiesbaden hängen von verschiedenen Faktoren ab, wie dem Zielort, der Menge der zu transportierenden Güter und den speziellen Anforderungen. Kontaktieren Sie uns für ein individuelles Angebot, das auf Ihren EU-Umzug zugeschnitten ist.'
             ],
             [
-                'question' => 'Cât durează mutarea în Europa?',
-                'answer' => 'Durata depinde de destinație și complexitatea mutării. În general, mutările în Europa pot dura de la câteva zile până la câteva săptămâni, în funcție de distanță și volum.'
+                'question' => 'Wie lange dauert ein Umzug Europa?',
+                'answer' => 'Die Dauer eines Umzugs Europa variiert je nach Entfernung und Umfang. Für einen EU-Umzug können Sie mit einer Dauer von wenigen Tagen bis zu einer Woche rechnen. Wir von MUT Umzüge & Transport stellen sicher, dass alles pünktlich und sicher ankommt.'
             ],
             [
-                'question' => 'Pot să depozitez mobila într-un depozit din Wiesbaden în timpul mutării mele în Europa?',
-                'answer' => 'Da, oferim servicii de depozitare temporară pentru bunurile dumneavoastră în timpul mutării.'
+                'question' => 'Kann ich während des Europaweiten Umzugs Wiesbaden meine Möbel in einem Lager aufbewahren?',
+                'answer' => 'Ja, wir bieten Ihnen auch die Möglichkeit, Ihre Möbel während des Umzugs in einem sicheren Lager aufzubewahren. Dies ist besonders praktisch, wenn Ihr Zielort noch nicht bereit ist. Wir kümmern uns um den sicheren Transport in die EU-Länder und die Lagerung.'
             ],
             [
-                'question' => 'Ce pregătiri trebuie să fac pentru mutarea mea în interiorul UE?',
-                'answer' => 'Echipa noastră vă va ghida prin toate pregătirile necesare, inclusiv documentația și autorizațiile necesare pentru mutarea în UE.'
+                'question' => 'Welche Vorbereitungen muss ich für meinen EU-Umzug treffen?',
+                'answer' => 'Vor Ihrem EU-Umzug sollten Sie Ihre Sachen sorgfältig verpacken und uns alle notwendigen Informationen zum Zielort bereitstellen. Wir von MUT Umzüge & Transport unterstützen Sie bei der Planung und Durchführung, um einen reibungslosen Ablauf zu gewährleisten.'
             ],
             [
-                'question' => 'Pot folosi MUT Removals & Transport și pentru mutări mai mici?',
-                'answer' => 'Da, oferim servicii pentru mutări de toate dimensiunile, de la mutări mici până la relocări complete.'
+                'question' => 'Kann ich auch kleinere Umzüge mit MUT Umzüge & Transport durchführen?',
+                'answer' => 'Ja, auch kleinere Umzüge Europa bieten wir Ihnen an. Wir passen unseren Europäischen Umzugsservice an die Größe Ihres Umzugs an, um sicherzustellen, dass alles schnell und kostengünstig erledigt wird.'
             ],
             [
-                'question' => 'Ce polițe de asigurare sunt incluse în relocarea la nivel european din Wiesbaden?',
-                'answer' => 'Toate mutările noastre includ asigurare de bază pentru bunurile transportate, cu opțiuni pentru acoperire extinsă disponibilă.'
+                'question' => 'Welche Versicherungen sind beim Europaweiten Umzug Wiesbaden enthalten?',
+                'answer' => 'Bei einem Europaweiten Umzug Wiesbaden bieten wir Ihnen verschiedene Versicherungsoptionen an, um Ihre Möbel und Güter während des Transports abzusichern. Unsere Versicherung deckt sowohl den Umzug in die EU-Länder als auch den gesamten EU-Umzug ab.'
             ],
             [
-                'question' => 'Cum pot rezerva serviciul de mutări europene de la MUT Removals & Transport?',
-                'answer' => 'Puteți rezerva serviciul nostru prin completarea formularului de contact sau prin apelarea directă. Echipamentul nostru vă va contacta rapid pentru a discuta detaliile mutării dumneavoastră.'
+                'question' => 'Wie kann ich den Europäischen Umzugsservice von MUT Umzüge & Transport buchen?',
+                'answer' => 'Die Buchung eines Europäischen Umzugsservice bei MUT Umzüge & Transport ist ganz einfach. Kontaktieren Sie uns über unser Kontaktformular oder telefonisch, und wir erstellen Ihnen ein individuelles Angebot für Ihren Europaweiten Umzug Wiesbaden.'
             ]
         ],
         [
@@ -246,14 +246,14 @@ require_once $rootDir . '/Layout/header.php';
     <!-- Final CTA Section -->
     <section class="europa-umzug-final-cta-section">
         <div class="container">
-            <h2 class="europa-umzug-final-cta-title">Planificați-vă acum mutarea în Wiesbaden, în întreaga Europă – contactați-ne astăzi!</h2>
+            <h2 class="europa-umzug-final-cta-title">Jetzt Ihren Europaweiten Umzug Wiesbaden planen – Kontaktieren Sie uns noch heute!</h2>
             <div class="europa-umzug-final-cta-content">
-                <p>Ești pregătit pentru mutarea ta din Wiesbaden într-o altă țară europeană? Hai să planificăm împreună mutarea ta într-o țară a UE sau orice altă mutare în Europa! MUT Removals & Transport îți oferă un serviciu de mutări europene fiabil și profesional, care ia în considerare dorințele și cerințele tale.</p>
-                <p>Nu ezitați și solicitați o ofertă personalizată astăzi. Echipa noastră este gata să vă facă mutarea cât mai ușoară și fără stres posibil. Contactați-ne acum și beneficiați de expertiza și experiența noastră în relocări în UE!</p>
-                <p>Sunați-ne sau completați formularul nostru de contact – mutarea dumneavoastră într-o țară din UE vă așteaptă!</p>
+                <p>Sind Sie bereit für Ihren Europaweiten Umzug Wiesbaden? Lassen Sie uns gemeinsam Ihren Umzug in die EU-Länder oder einen anderen Umzug Europa planen! MUT Umzüge & Transport bietet Ihnen einen zuverlässigen, professionellen Europäischen Umzugsservice, der Ihre Wünsche und Anforderungen berücksichtigt.</p>
+                <p>Zögern Sie nicht und sichern Sie sich noch heute ein individuelles Angebot. Unser Team steht bereit, um Ihnen den Umzug so einfach und stressfrei wie möglich zu machen. Kontaktieren Sie uns jetzt und profitieren Sie von unserem Expertenwissen und unserer Erfahrung im EU-Umzug!</p>
+                <p>Rufen Sie uns an oder füllen Sie unser Kontaktformular aus – Ihr Umzug in die EU-Länder wartet!</p>
             </div>
             <div class="europa-umzug-final-cta-button">
-                <?php echo Button::render('Solicitați un apel invers acum', '/kontakt/', 'primary'); ?>
+                <?= Button::render('Jetzt Rückruf anfordern', '/kontakt/', 'primary'); ?>
             </div>
         </div>
     </section>

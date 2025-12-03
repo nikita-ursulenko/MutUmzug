@@ -35,14 +35,14 @@ require_once __DIR__ . '/../components/Image.php';
                                     <li><a href="/lagerhaus/lagerhaus2/">Lagerhaus</a></li>
                                     <li><a href="/lagerhaus/auslandsumzug-2/">Firmenumzug</a></li>
                                     <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">Europaweiter Umzug</a></li>
-                                    <li><a href="/internationaler-umzug-wiesbaden/">Internationaler Umzug</a></li>
-                                    <li><a href="/kuechenumzug/">Küchenumzug</a></li>
-                                    <li><a href="/privatumzug/">Privatumzug</a></li>
-                                    <li><a href="/seniorenumzug/">Seniorenumzug</a></li>
-                                    <li><a href="/ueberseeumzug-wiesbaden/">Überseeumzug</a></li>
-                                    <li><a href="/nationaler-umzug-wiesbaden/">Nationaler Umzug</a></li>
-                                    <li><a href="/regionaler-und-uberregionaler-umzug/">Regionaler und überregionaler Umzug</a></li>
-                                    <li><a href="/umzug/">Umzug</a></li>
+                                    <li><a href="/lagerhaus/internationaler-umzug-wiesbaden/">Internationaler Umzug</a></li>
+                                    <li><a href="/lagerhaus/kuechenumzug/">Küchenumzug</a></li>
+                                    <li><a href="/lagerhaus/privatumzug/">Privatumzug</a></li>
+                                    <li><a href="/lagerhaus/seniorenumzug/">Seniorenumzug</a></li>
+                                    <li><a href="/lagerhaus/ueberseeumzug-wiesbaden/">Überseeumzug</a></li>
+                                    <li><a href="/lagerhaus/nationaler-umzug-wiesbaden/">Nationaler Umzug</a></li>
+                                    <li><a href="/lagerhaus/regionaler-und-uberregionaler-umzug/">Regionaler und überregionaler Umzug</a></li>
+                                    <li><a href="/lagerhaus/umzug/">Umzug</a></li>
                                 </ul>
                             </li>
                             <li class="menu-item menu-has-children">
@@ -95,7 +95,7 @@ require_once __DIR__ . '/../components/Image.php';
                                 <li><a href="/lagerhaus/lagerhaus2/">Lagerhaus</a></li>
                                 <li><a href="/lagerhaus/auslandsumzug-2/">Firmenumzug</a></li>
                                 <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">Europaweiter Umzug</a></li>
-                                <li><a href="/internationaler-umzug-wiesbaden/">Internationaler Umzug</a></li>
+                                <li><a href="/lagerhaus/internationaler-umzug-wiesbaden/">Internationaler Umzug</a></li>
                                 <li><a href="/kuechenumzug/">Küchenumzug</a></li>
                                 <li><a href="/privatumzug/">Privatumzug</a></li>
                                 <li><a href="/seniorenumzug/">Seniorenumzug</a></li>

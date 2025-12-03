@@ -9,6 +9,9 @@
  * Использование:
  * - Полный путь к изображению используется как ключ
  * - Значение - это alt-текст для изображения
+ * 
+ * ВАЖНО: Добавлять только изображения, которые используются через Image::render()
+ * НЕ добавлять изображения, используемые как CSS background-image!
  */
 
 return [
@@ -30,7 +33,6 @@ return [
 
     // Страница "Über Uns"
     '/ueber-uns' => [
-        '/assets/images/about/about_background.jpg' => 'Über uns – MUT Umzüge & Transport Hintergrundbild',
         '/assets/images/about/svg/experience.svg' => 'Langjährige Erfahrung – Jahrzehntelange Expertise in der Umzugsbranche',
         '/assets/images/about/svg/abordare.svg' => 'Kundenzentrierter Ansatz – Fokus auf Ihre individuellen Bedürfnisse',
         '/assets/images/about/svg/service.svg' => 'Vollständiger Service – Von der Planung bis zur Lieferung',
@@ -50,23 +52,35 @@ return [
 
     // Страница "Firmenumzug"
     '/lagerhaus/auslandsumzug-2/' => [
-        '/assets/images/main/main-services.jpg' => 'Firmenumzug – Professionelle Planung und Durchführung Ihres Büroumzugs',
-        '/assets/images/main/main-verpack.jpg' => 'Effizienter Transport – Sorgfältiger Transport Ihrer Geschäftsausstattung',
-        '/assets/images/main/main-mission.jpg' => 'Minimierung von Ausfallzeiten – Termingerechter Firmenumzug für minimale Betriebsunterbrechungen',
-        '/assets/images/main/main-about.jpg' => 'Firmenumzugsservice – Umfassende Unterstützung für Ihren Büroumzug',
+        '/assets/images/lagerhouse/auslandsumzug-2/transport1.jpg' => 'Firmenumzug – Professionelle Planung und Durchführung Ihres Büroumzugs',
+        '/assets/images/lagerhouse/auslandsumzug-2/transport2.jpg' => 'Umfassender Firmenumzugsservice – Professionelle Umzugsleistungen für Ihr Unternehmen',
+        '/assets/images/lagerhouse/auslandsumzug-2/transport3.jpg' => 'Minimierung von Ausfallzeiten – Termingerechter Firmenumzug für minimale Betriebsunterbrechungen',
     ],
 
     // Страница "Europaweiter Umzug"
     '/lagerhaus/umzugsservice-frankfurt-2/' => [
-        '/assets/images/main/main-services.jpg' => 'Europa Umzug Wiesbaden – Professioneller Europaweiter Umzugsservice',
-        '/assets/images/main/main-about.jpg' => 'Europa Umzug Wiesbaden – Alles über unseren Europäischen Umzugsservice',
-        '/assets/images/main/main-verpack.jpg' => 'Europa Umzug – Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen',
-        '/assets/images/main/main-mission.jpg' => 'Europa Umzug – Top Vorteile unseres Europäischen Umzugsservices',
+        '/assets/images/lagerhouse/umzugsservice-frankfurt-2/total.jpg' => 'Europa Umzug Wiesbaden – Alles über unseren Europäischen Umzugsservice',
+        '/assets/images/lagerhouse/umzugsservice-frankfurt-2/function.png' => 'Europa Umzug Wiesbaden – Professioneller Europaweiter Umzugsservice',
+        '/assets/images/lagerhouse/umzugsservice-frankfurt-2/mutarea.png' => 'Europa Umzug – Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen',
+        '/assets/images/lagerhouse/umzugsservice-frankfurt-2/box.png' => 'Europa Umzug – Top Vorteile unseres Europäischen Umzugsservices',
         '/assets/images/main/svg/delivery.svg' => 'Fachgerechter Transport – Professioneller Transport für Europa Umzüge',
         '/assets/images/main/svg/contact.svg' => 'Versicherungsschutz – Versicherungsschutz für Europa Umzüge',
         '/assets/images/main/svg/angebot.svg' => 'Steuerfrei Umziehen – Steuerfreie Umzugsservices für NATO-Soldaten',
         '/assets/images/main/svg/myhammer-bewertung.svg' => 'MyHammer Bewertung – Bewertungen für unseren Europa Umzugsservice',
         '/assets/images/main/svg/google-bewertung.svg' => 'Google Bewertung – Bewertungen für unseren Europa Umzugsservice',
+    ],
+
+    // Страница "Internationaler Umzug Wiesbaden"
+    '/lagerhaus/internationaler-umzug-wiesbaden/' => [
+        '/assets/images/lagerhouse/internationaler-umzug-wiesbaden/international.png' => 'Internationaler Umzug Wiesbaden – Individuelle Lösungen für internationale Umzüge',
+        '/assets/images/lagerhouse/internationaler-umzug-wiesbaden/box.png' => 'Internationaler Umzug – Sicherer und zuverlässiger Umzugsservice für internationale Umzüge ab Wiesbaden',
+        '/assets/images/lagerhouse/internationaler-umzug-wiesbaden/relocare.jpg' => 'Internationaler Umzug – Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen',
+        '/assets/images/lagerhouse/internationaler-umzug-wiesbaden/function.png' => 'Internationaler Umzug – Umzugsunternehmen spezialisiert auf internationale Umzüge ab Wiesbaden',
+        '/assets/images/main/svg/delivery.svg' => 'Fachgerechter Transport – Professioneller Transport für internationale Umzüge',
+        '/assets/images/main/svg/contact.svg' => 'Versicherungsschutz – Versicherungsschutz für internationale Umzüge',
+        '/assets/images/main/svg/angebot.svg' => 'Steuerfrei Umziehen – Steuerfreie Umzugsservices für NATO-Soldaten',
+        '/assets/images/main/svg/myhammer-bewertung.svg' => 'MyHammer Bewertung – Bewertungen für unseren Internationalen Umzugsservice',
+        '/assets/images/main/svg/google-bewertung.svg' => 'Google Bewertung – Bewertungen für unseren Internationalen Umzugsservice',
     ],
 
     // Общие изображения (используются на всех страницах)
