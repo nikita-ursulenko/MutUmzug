@@ -9,6 +9,7 @@ require_once $rootDir . '/components/ProcessSteps.php';
 require_once $rootDir . '/components/Advantages.php';
 require_once $rootDir . '/components/Reviews.php';
 require_once $rootDir . '/components/FAQ.php';
+require_once $rootDir . '/components/AlternatingSection.php';
 
 // Мета-теги для этой страницы
 $page_title = 'Internationaler Umzug Wiesbaden – MUT Umzüge & Transport';
@@ -48,86 +49,90 @@ require_once $rootDir . '/Layout/header.php';
     </section>
 
     <!-- About Section -->
-    <section class="europa-umzug-about-section">
-        <div class="container">
-            <div class="europa-umzug-about-wrapper">
-                <div class="europa-umzug-about-image-column">
-                    <?= Image::render('/assets/images/lagerhouse/internationaler-umzug-wiesbaden/international.png'); ?>
-                </div>
-                <div class="europa-umzug-about-text-column">
-                    <h2 class="europa-umzug-section-title">Alles über den Internationalen Umzug</h2>
-                    <div class="europa-umzug-about-text">
-                        <p>Ein Internationaler Umzug ist eine große Herausforderung, die sorgfältige Planung und Organisation erfordert. Wenn Sie sich auf einen Umzug ins Ausland vorbereiten, ist es wichtig, einen zuverlässigen Partner wie MUT Umzüge & Transport aus Wiesbaden an Ihrer Seite zu haben. Mit unserer langjährigen Erfahrung im Bereich Auslandstransport garantieren wir Ihnen einen reibungslosen und sicheren Umzug international.</p>
-                        <p>Ganz gleich, ob Sie privat oder als Unternehmen umziehen – wir bieten Ihnen maßgeschneiderte Lösungen für Ihren internationalen Umzug. Unser Team kümmert sich um alle Aspekte, von der Planung bis hin zum sicheren Transport Ihrer Möbel und Habseligkeiten. Als professionelle Spedition international kennen wir uns bestens mit den Anforderungen und Vorschriften verschiedener Länder aus. Vertrauen Sie auf unsere Expertise, um Ihre internationalen Umzugspläne stressfrei umzusetzen. Wir bieten Ihnen den besten Service, damit Ihr Umzug ins Ausland so einfach wie möglich wird.</p>
-                    </div>
-                    <ul class="europa-umzug-features-list">
-                        <li>Individuelle Lösungen für jeden Umzug – lokal und international.</li>
-                        <li>Sicherer Transport von Möbeln, Elektronik und empfindlichen Gegenständen.</li>
-                        <li>Erfahrene Umzugsprofis, die ihre Arbeit beherrschen.</li>
-                        <li>Flexibilität bei kurzfristigen Anfragen und besonderen Anforderungen.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AlternatingSection::render(
+        'Alles über den Internationalen Umzug',
+        [
+            'Ein Internationaler Umzug ist eine große Herausforderung, die sorgfältige Planung und Organisation erfordert. Wenn Sie sich auf einen Umzug ins Ausland vorbereiten, ist es wichtig, einen zuverlässigen Partner wie MUT Umzüge & Transport aus Wiesbaden an Ihrer Seite zu haben. Mit unserer langjährigen Erfahrung im Bereich Auslandstransport garantieren wir Ihnen einen reibungslosen und sicheren Umzug international.',
+            'Ganz gleich, ob Sie privat oder als Unternehmen umziehen – wir bieten Ihnen maßgeschneiderte Lösungen für Ihren internationalen Umzug. Unser Team kümmert sich um alle Aspekte, von der Planung bis hin zum sicheren Transport Ihrer Möbel und Habseligkeiten. Als professionelle Spedition international kennen wir uns bestens mit den Anforderungen und Vorschriften verschiedener Länder aus. Vertrauen Sie auf unsere Expertise, um Ihre internationalen Umzugspläne stressfrei umzusetzen. Wir bieten Ihnen den besten Service, damit Ihr Umzug ins Ausland so einfach wie möglich wird.'
+        ],
+        '/assets/images/lagerhouse/internationaler-umzug-wiesbaden/international.png',
+        'left',
+        [
+            'section_class' => 'europa-umzug-about-section',
+            'wrapper_class' => 'europa-umzug-about-wrapper',
+            'image_column_class' => 'europa-umzug-about-image-column',
+            'text_column_class' => 'europa-umzug-about-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-about-text',
+            'list' => [
+                'Individuelle Lösungen für jeden Umzug – lokal und international.',
+                'Sicherer Transport von Möbeln, Elektronik und empfindlichen Gegenständen.',
+                'Erfahrene Umzugsprofis, die ihre Arbeit beherrschen.',
+                'Flexibilität bei kurzfristigen Anfragen und besonderen Anforderungen.'
+            ],
+            'list_class' => 'europa-umzug-features-list'
+        ]
+    ); ?>
 
     <!-- How It Works Section -->
-    <section class="europa-umzug-how-section">
-        <div class="container">
-            <div class="europa-umzug-how-wrapper">
-                <div class="europa-umzug-how-text-column">
-                    <h2 class="europa-umzug-section-title">So funktioniert unser Internationaler Umzug</h2>
-                    <div class="europa-umzug-how-text">
-                        <p>Ein Internationaler Umzug erfordert eine sorgfältige Planung und präzise Ausführung. MUT Umzüge & Transport aus Wiesbaden begleitet Sie durch den gesamten Prozess, um sicherzustellen, dass Ihr Umzug ins Ausland stressfrei und effizient verläuft. Zunächst beginnen wir mit einer umfassenden Beratung, bei der wir Ihre individuellen Bedürfnisse besprechen und den besten Ablauf für Ihren Auslandstransport planen.</p>
-                        <p>Unser Team kümmert sich um alles – vom sicheren Verpacken Ihrer Möbel bis hin zur Auswahl der richtigen Transportmittel. Wir stellen sicher, dass alle erforderlichen Zollformalitäten und gesetzlichen Bestimmungen beachtet werden, damit Ihr Umzug international reibungslos abläuft. Dank unserer Erfahrung als Spedition international wissen wir genau, wie wir Ihren Umzug so schnell und kostengünstig wie möglich gestalten können. Vertrauen Sie auf MUT Umzüge & Transport, um Ihren internationalen Umzug problemlos und sicher zu gestalten.</p>
-                    </div>
-                </div>
-                <div class="europa-umzug-how-image-column">
-                    <?= Image::render('/assets/images/lagerhouse/internationaler-umzug-wiesbaden/box.png'); ?>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AlternatingSection::render(
+        'So funktioniert unser Internationaler Umzug',
+        [
+            'Ein Internationaler Umzug erfordert eine sorgfältige Planung und präzise Ausführung. MUT Umzüge & Transport aus Wiesbaden begleitet Sie durch den gesamten Prozess, um sicherzustellen, dass Ihr Umzug ins Ausland stressfrei und effizient verläuft. Zunächst beginnen wir mit einer umfassenden Beratung, bei der wir Ihre individuellen Bedürfnisse besprechen und den besten Ablauf für Ihren Auslandstransport planen.',
+            'Unser Team kümmert sich um alles – vom sicheren Verpacken Ihrer Möbel bis hin zur Auswahl der richtigen Transportmittel. Wir stellen sicher, dass alle erforderlichen Zollformalitäten und gesetzlichen Bestimmungen beachtet werden, damit Ihr Umzug international reibungslos abläuft. Dank unserer Erfahrung als Spedition international wissen wir genau, wie wir Ihren Umzug so schnell und kostengünstig wie möglich gestalten können. Vertrauen Sie auf MUT Umzüge & Transport, um Ihren internationalen Umzug problemlos und sicher zu gestalten.'
+        ],
+        '/assets/images/lagerhouse/internationaler-umzug-wiesbaden/box.png',
+        'right',
+        [
+            'section_class' => 'europa-umzug-how-section',
+            'wrapper_class' => 'europa-umzug-how-wrapper',
+            'image_column_class' => 'europa-umzug-how-image-column',
+            'text_column_class' => 'europa-umzug-how-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-how-text'
+        ]
+    ); ?>
 
     <!-- Perfect For Section -->
-    <section class="europa-umzug-perfect-section">
-        <div class="container">
-            <div class="europa-umzug-perfect-wrapper">
-                <div class="europa-umzug-perfect-image-column">
-                    <?= Image::render('/assets/images/lagerhouse/internationaler-umzug-wiesbaden/relocare.jpg'); ?>
-                </div>
-                <div class="europa-umzug-perfect-text-column">
-                    <h2 class="europa-umzug-section-title">Internationaler Umzug: Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen</h2>
-                    <div class="europa-umzug-perfect-text">
-                        <p>Ein Internationaler Umzug ist für Privatpersonen und Unternehmen eine bedeutende Veränderung, die sorgfältig geplant werden muss. MUT Umzüge & Transport aus Wiesbaden bietet Ihnen maßgeschneiderte Lösungen, die genau auf Ihre Bedürfnisse abgestimmt sind. Ob Umzug ins Ausland für die Familie oder der Auslandstransport für Ihr Unternehmen – wir sorgen dafür, dass alles reibungslos verläuft.</p>
-                        <p>Für Privatkunden bieten wir einen persönlichen Service, der sich um alle Details kümmert, damit Ihr Umzug ins Ausland so einfach wie möglich wird. Wir helfen beim Verpacken, Organisieren und Transportieren Ihrer Möbel und persönlichen Gegenstände. Unternehmen hingegen profitieren von unserer Erfahrung im Umzug international, um ihre Büroausstattung und Unternehmensgüter sicher und termingerecht an den neuen Standort zu bringen. Als erfahrene Spedition international bieten wir flexible und effiziente Lösungen für beide Zielgruppen, die höchste Qualität und Zuverlässigkeit garantieren.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AlternatingSection::render(
+        'Internationaler Umzug: Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen',
+        [
+            'Ein Internationaler Umzug ist für Privatpersonen und Unternehmen eine bedeutende Veränderung, die sorgfältig geplant werden muss. MUT Umzüge & Transport aus Wiesbaden bietet Ihnen maßgeschneiderte Lösungen, die genau auf Ihre Bedürfnisse abgestimmt sind. Ob Umzug ins Ausland für die Familie oder der Auslandstransport für Ihr Unternehmen – wir sorgen dafür, dass alles reibungslos verläuft.',
+            'Für Privatkunden bieten wir einen persönlichen Service, der sich um alle Details kümmert, damit Ihr Umzug ins Ausland so einfach wie möglich wird. Wir helfen beim Verpacken, Organisieren und Transportieren Ihrer Möbel und persönlichen Gegenstände. Unternehmen hingegen profitieren von unserer Erfahrung im Umzug international, um ihre Büroausstattung und Unternehmensgüter sicher und termingerecht an den neuen Standort zu bringen. Als erfahrene Spedition international bieten wir flexible und effiziente Lösungen für beide Zielgruppen, die höchste Qualität und Zuverlässigkeit garantieren.'
+        ],
+        '/assets/images/lagerhouse/internationaler-umzug-wiesbaden/relocare.jpg',
+        'left',
+        [
+            'section_class' => 'europa-umzug-perfect-section',
+            'wrapper_class' => 'europa-umzug-perfect-wrapper',
+            'image_column_class' => 'europa-umzug-perfect-image-column',
+            'text_column_class' => 'europa-umzug-perfect-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-perfect-text'
+        ]
+    ); ?>
 
     <!-- Benefits Section -->
-    <section class="europa-umzug-benefits-section">
-        <div class="container">
-            <div class="europa-umzug-benefits-wrapper">
-                <div class="europa-umzug-benefits-text-column">
-                    <h2 class="europa-umzug-section-title">Entdecken Sie die Top Vorteile von MUT Umzüge & Transport's Internationalem Umzug</h2>
-                    <div class="europa-umzug-benefits-text">
-                        <p>Ein Internationaler Umzug mit MUT Umzüge & Transport aus Wiesbaden bietet zahlreiche Vorteile, die Ihren Umzug ins Ausland deutlich erleichtern. Als erfahrene Spedition international bieten wir Ihnen nicht nur einen sicheren und effizienten Auslandstransport, sondern auch eine maßgeschneiderte Beratung und Unterstützung von Anfang bis Ende.</p>
-                        <p>Zu den größten Vorteilen zählt, dass wir den gesamten Umzugsprozess für Sie übernehmen – von der Planung bis zum sicheren Transport Ihrer Möbel und Güter. Wir kümmern uns um alle Formalitäten, einschließlich Zollbestimmungen, und gewährleisten einen reibungslosen Ablauf. Unsere langjährige Erfahrung im Umzug international bedeutet, dass wir mit allen Anforderungen für internationale Umzüge vertraut sind und mögliche Herausforderungen frühzeitig erkennen. Als Experten im Umzug ins Ausland garantieren wir Ihnen einen stressfreien Umzug mit zuverlässigem Service und individueller Betreuung. Vertrauen Sie MUT Umzüge & Transport, um Ihr internationales Umzugsprojekt zu einem vollen Erfolg zu machen.</p>
-                    </div>
-                </div>
-                <div class="europa-umzug-benefits-image-column">
-                    <?= Image::render('/assets/images/lagerhouse/internationaler-umzug-wiesbaden/function.png'); ?>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AlternatingSection::render(
+        'Entdecken Sie die Top Vorteile von MUT Umzüge & Transport\'s Internationalem Umzug',
+        [
+            'Ein Internationaler Umzug mit MUT Umzüge & Transport aus Wiesbaden bietet zahlreiche Vorteile, die Ihren Umzug ins Ausland deutlich erleichtern. Als erfahrene Spedition international bieten wir Ihnen nicht nur einen sicheren und effizienten Auslandstransport, sondern auch eine maßgeschneiderte Beratung und Unterstützung von Anfang bis Ende.',
+            'Zu den größten Vorteilen zählt, dass wir den gesamten Umzugsprozess für Sie übernehmen – von der Planung bis zum sicheren Transport Ihrer Möbel und Güter. Wir kümmern uns um alle Formalitäten, einschließlich Zollbestimmungen, und gewährleisten einen reibungslosen Ablauf. Unsere langjährige Erfahrung im Umzug international bedeutet, dass wir mit allen Anforderungen für internationale Umzüge vertraut sind und mögliche Herausforderungen frühzeitig erkennen. Als Experten im Umzug ins Ausland garantieren wir Ihnen einen stressfreien Umzug mit zuverlässigem Service und individueller Betreuung. Vertrauen Sie MUT Umzüge & Transport, um Ihr internationales Umzugsprojekt zu einem vollen Erfolg zu machen.'
+        ],
+        '/assets/images/lagerhouse/internationaler-umzug-wiesbaden/function.png',
+        'right',
+        [
+            'section_class' => 'europa-umzug-benefits-section',
+            'wrapper_class' => 'europa-umzug-benefits-wrapper',
+            'image_column_class' => 'europa-umzug-benefits-image-column',
+            'text_column_class' => 'europa-umzug-benefits-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-benefits-text'
+        ]
+    ); ?>
 
     <!-- Advantages Section -->
-    <?php
-    echo Advantages::render(
+    <?= Advantages::render(
         'Vorteile unserer Leistungen',
         null,
         [
@@ -160,8 +165,7 @@ require_once $rootDir . '/Layout/header.php';
     ?>
 
     <!-- Reviews Section -->
-    <?php
-    echo Reviews::render(
+    <?= Reviews::render(
         null, // No title
         null, // No description
         [
@@ -190,8 +194,7 @@ require_once $rootDir . '/Layout/header.php';
     ?>
 
     <!-- FAQ Section -->
-    <?php
-    echo FAQ::render(
+    <?= FAQ::render(
         'FAQ zum Internationaler Umzug von MUT Umzüge & Transport',
         null,
         [

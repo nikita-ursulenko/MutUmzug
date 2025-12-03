@@ -5,6 +5,7 @@ $rootDir = dirname(dirname(dirname(__DIR__)));
 // Подключаем компоненты
 require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
+require_once $rootDir . '/components/HeroSection.php';
 
 // Мета-теги для этой страницы
 $page_title = 'Firmenumzug - MUT Umzüge & Transport Wiesbaden';
@@ -18,18 +19,16 @@ require_once $rootDir . '/Layout/header.php';
 
 <main class="main-content">
     <!-- Hero Section -->
-    <section class="firmenumzug-hero-section">
-        <div class="firmenumzug-hero-background-overlay"></div>
-        <div class="firmenumzug-hero-container">
-            <div class="firmenumzug-hero-content-wrapper">
-                <h1 class="firmenumzug-hero-title">Firmenumzug mit MUT Umzüge & Transport - Für einen reibungslosen Neustart</h1>
-                <div class="firmenumzug-hero-description-block">
-                    <p class="firmenumzug-hero-description">Ein Firmenumzug ist ein bedeutsamer Schritt für jedes Unternehmen und erfordert eine professionelle und gut durchdachte Umsetzung.</p>
-                    <p class="firmenumzug-hero-description">Bei MUT Umzüge & Transport stehen wir Ihnen als zuverlässiger Partner zur Seite, um Ihren Firmenumzug reibungslos und effizient zu gestalten. Unser Ziel ist es, dass Ihr Unternehmen nahtlos in den neuen Räumlichkeiten durchstarten kann.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= HeroSection::render(
+        'Firmenumzug mit MUT Umzüge & Transport - Für einen reibungslosen Neustart',
+        [
+            'Ein Firmenumzug ist ein bedeutsamer Schritt für jedes Unternehmen und erfordert eine professionelle und gut durchdachte Umsetzung.',
+            'Bei MUT Umzüge & Transport stehen wir Ihnen als zuverlässiger Partner zur Seite, um Ihren Firmenumzug reibungslos und effizient zu gestalten. Unser Ziel ist es, dass Ihr Unternehmen nahtlos in den neuen Räumlichkeiten durchstarten kann.'
+        ],
+        [
+            'background_image' => '/assets/images/lagerhouse/auslandsumzug-2/hero.jpg'
+        ]
+    ); ?>
 
     <!-- Main Content Section -->
     <section class="firmenumzug-content-section">

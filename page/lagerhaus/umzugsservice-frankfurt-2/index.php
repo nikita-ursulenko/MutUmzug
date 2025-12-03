@@ -9,6 +9,7 @@ require_once $rootDir . '/components/ProcessSteps.php';
 require_once $rootDir . '/components/Advantages.php';
 require_once $rootDir . '/components/Reviews.php';
 require_once $rootDir . '/components/FAQ.php';
+require_once $rootDir . '/components/AlternatingSection.php';
 
 // Мета-теги для этой страницы
 $page_title = 'Europa Umzug Wiesbaden – MUT Umzüge & Transport';
@@ -48,86 +49,90 @@ require_once $rootDir . '/Layout/header.php';
     </section>
 
     <!-- About Section -->
-    <section class="europa-umzug-about-section">
-        <div class="container">
-            <div class="europa-umzug-about-wrapper">
-                <div class="europa-umzug-about-image-column">
-                    <?= Image::render('/assets/images/lagerhouse/umzugsservice-frankfurt-2/total.jpg'); ?>
-                </div>
-                <div class="europa-umzug-about-text-column">
-                    <h2 class="europa-umzug-section-title">Alles über den Europa Umzug Wiesbaden</h2>
-                    <div class="europa-umzug-about-text">
-                        <p>Ein <a href="#" class="text-link">Europa Umzug Wiesbaden</a> ist eine komplexe Aufgabe, die gut geplant sein will. MUT Umzüge & Transport übernimmt für Sie den gesamten Umzugsprozess, egal ob es sich um einen <a href="#" class="text-link">Umzug Europa</a> oder einen EU-Umzug handelt. Wir bieten Ihnen einen maßgeschneiderten Europäischen Umzugsservice, der sowohl für Privatkunden als auch für Unternehmen perfekt geeignet ist.</p>
-                        <p>Unser Team sorgt dafür, dass Ihr Umzug in die EU-Länder schnell, sicher und stressfrei vonstattengeht. Wir kümmern uns um alles – von der Planung und Organisation bis hin zum sicheren Transport Ihrer Möbel und persönlichen Gegenstände. Dabei garantieren wir eine pünktliche Lieferung und professionelle Handhabung jedes Details. Vertrauen Sie auf unsere langjährige Erfahrung und lassen Sie sich von unserem umfassenden Service überzeugen, der auf Ihre speziellen Bedürfnisse zugeschnitten ist. Wir unterstützen Sie bei jedem Schritt auf Ihrem Weg in Ihr neues Zuhause oder Büro im europäischen Ausland.</p>
-                    </div>
-                    <ul class="europa-umzug-features-list">
-                        <li>Individuelle Lösungen für jeden Umzug – lokal und international.</li>
-                        <li>Sicherer Transport von Möbeln, Elektronik und empfindlichen Gegenständen.</li>
-                        <li>Erfahrene Umzugsprofis, die ihre Arbeit beherrschen.</li>
-                        <li>Flexibilität bei kurzfristigen Anfragen und besonderen Anforderungen.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AlternatingSection::render(
+        'Alles über den Europa Umzug Wiesbaden',
+        [
+            'Ein <a href="#" class="text-link">Europa Umzug Wiesbaden</a> ist eine komplexe Aufgabe, die gut geplant sein will. MUT Umzüge & Transport übernimmt für Sie den gesamten Umzugsprozess, egal ob es sich um einen <a href="#" class="text-link">Umzug Europa</a> oder einen EU-Umzug handelt. Wir bieten Ihnen einen maßgeschneiderten Europäischen Umzugsservice, der sowohl für Privatkunden als auch für Unternehmen perfekt geeignet ist.',
+            'Unser Team sorgt dafür, dass Ihr Umzug in die EU-Länder schnell, sicher und stressfrei vonstattengeht. Wir kümmern uns um alles – von der Planung und Organisation bis hin zum sicheren Transport Ihrer Möbel und persönlichen Gegenstände. Dabei garantieren wir eine pünktliche Lieferung und professionelle Handhabung jedes Details. Vertrauen Sie auf unsere langjährige Erfahrung und lassen Sie sich von unserem umfassenden Service überzeugen, der auf Ihre speziellen Bedürfnisse zugeschnitten ist. Wir unterstützen Sie bei jedem Schritt auf Ihrem Weg in Ihr neues Zuhause oder Büro im europäischen Ausland.'
+        ],
+        '/assets/images/lagerhouse/umzugsservice-frankfurt-2/total.jpg',
+        'left',
+        [
+            'section_class' => 'europa-umzug-about-section',
+            'wrapper_class' => 'europa-umzug-about-wrapper',
+            'image_column_class' => 'europa-umzug-about-image-column',
+            'text_column_class' => 'europa-umzug-about-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-about-text',
+            'list' => [
+                'Individuelle Lösungen für jeden Umzug – lokal und international.',
+                'Sicherer Transport von Möbeln, Elektronik und empfindlichen Gegenständen.',
+                'Erfahrene Umzugsprofis, die ihre Arbeit beherrschen.',
+                'Flexibilität bei kurzfristigen Anfragen und besonderen Anforderungen.'
+            ],
+            'list_class' => 'europa-umzug-features-list'
+        ]
+    ); ?>
 
     <!-- How It Works Section -->
-    <section class="europa-umzug-how-section">
-        <div class="container">
-            <div class="europa-umzug-how-wrapper">
-                <div class="europa-umzug-how-text-column">
-                    <h2 class="europa-umzug-section-title">So funktioniert unser Europa Umzug Wiesbaden</h2>
-                    <div class="europa-umzug-how-text">
-                        <p>Ein Europa Umzug Wiesbaden mit MUT Umzüge & Transport ist einfach und stressfrei. Wir bieten Ihnen einen kompletten Europäischen Umzugsservice, der auf Ihre individuellen Bedürfnisse abgestimmt ist. Egal, ob es sich um einen Umzug Europa oder einen EU-Umzug handelt, unser erfahrenes Team begleitet Sie von Anfang bis Ende.</p>
-                        <p>Zunächst beginnen wir mit einer ausführlichen Beratung, bei der wir Ihre Wünsche und Anforderungen genau aufnehmen. Gemeinsam erarbeiten wir einen Plan, der alle Schritte Ihres Umzugs berücksichtigt – vom sicheren Packen Ihrer Möbel bis hin zum Transport in Ihr neues Zuhause oder Büro in einem EU-Land. Während des gesamten Prozesses setzen wir auf Zuverlässigkeit und Transparenz. Unsere Umzugsprofis sorgen dafür, dass Ihre Habseligkeiten sicher und termingerecht am Zielort ankommen. Dank unserer jahrelangen Erfahrung im Bereich Umzug in die EU-Länder können Sie sich darauf verlassen, dass wir jede Herausforderung meistern und für einen reibungslosen Ablauf sorgen.</p>
-                    </div>
-                </div>
-                <div class="europa-umzug-how-image-column">
-                    <?= Image::render('/assets/images/lagerhouse/umzugsservice-frankfurt-2/function.png'); ?>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AlternatingSection::render(
+        'So funktioniert unser Europa Umzug Wiesbaden',
+        [
+            'Ein Europa Umzug Wiesbaden mit MUT Umzüge & Transport ist einfach und stressfrei. Wir bieten Ihnen einen kompletten Europäischen Umzugsservice, der auf Ihre individuellen Bedürfnisse abgestimmt ist. Egal, ob es sich um einen Umzug Europa oder einen EU-Umzug handelt, unser erfahrenes Team begleitet Sie von Anfang bis Ende.',
+            'Zunächst beginnen wir mit einer ausführlichen Beratung, bei der wir Ihre Wünsche und Anforderungen genau aufnehmen. Gemeinsam erarbeiten wir einen Plan, der alle Schritte Ihres Umzugs berücksichtigt – vom sicheren Packen Ihrer Möbel bis hin zum Transport in Ihr neues Zuhause oder Büro in einem EU-Land. Während des gesamten Prozesses setzen wir auf Zuverlässigkeit und Transparenz. Unsere Umzugsprofis sorgen dafür, dass Ihre Habseligkeiten sicher und termingerecht am Zielort ankommen. Dank unserer jahrelangen Erfahrung im Bereich Umzug in die EU-Länder können Sie sich darauf verlassen, dass wir jede Herausforderung meistern und für einen reibungslosen Ablauf sorgen.'
+        ],
+        '/assets/images/lagerhouse/umzugsservice-frankfurt-2/function.png',
+        'right',
+        [
+            'section_class' => 'europa-umzug-how-section',
+            'wrapper_class' => 'europa-umzug-how-wrapper',
+            'image_column_class' => 'europa-umzug-how-image-column',
+            'text_column_class' => 'europa-umzug-how-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-how-text'
+        ]
+    ); ?>
 
     <!-- Perfect For Section -->
-    <section class="europa-umzug-perfect-section">
-        <div class="container">
-            <div class="europa-umzug-perfect-wrapper">
-                <div class="europa-umzug-perfect-image-column">
-                    <?= Image::render('/assets/images/lagerhouse/umzugsservice-frankfurt-2/mutarea.png'); ?>
-                </div>
-                <div class="europa-umzug-perfect-text-column">
-                    <h2 class="europa-umzug-section-title">Europa Umzug Wiesbaden: Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen</h2>
-                    <div class="europa-umzug-perfect-text">
-                        <p>Ein Europa Umzug Wiesbaden mit MUT Umzüge & Transport ist ideal auf die Bedürfnisse sowohl von Privatkunden als auch von Unternehmen abgestimmt. Ob Sie als Privatperson in ein neues Zuhause innerhalb der EU ziehen oder als Unternehmen einen EU-Umzug planen – unser Team bietet Ihnen einen flexiblen und zuverlässigen Europäischen Umzugsservice, der alle Anforderungen erfüllt.</p>
-                        <p>Für Privatkunden gestalten wir den Umzug stressfrei und individuell, indem wir uns um alles kümmern – vom sicheren Verpacken bis hin zum Transport Ihrer Möbel in EU-Länder. Auch Unternehmen profitieren von unserem professionellen Service: Wir sorgen für einen schnellen und reibungslosen Umzug Europa, damit Ihr Geschäft ohne unnötige Unterbrechungen weiterlaufen kann. Mit MUT Umzüge & Transport wird Ihr Umzug in die EU-Länder zu einer unkomplizierten Angelegenheit, bei der Sie sich auf uns verlassen können. Unsere Expertise sorgt dafür, dass Ihr Umzug jederzeit nach Plan verläuft und keine Wünsche offenbleiben.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AlternatingSection::render(
+        'Europa Umzug Wiesbaden: Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen',
+        [
+            'Ein Europa Umzug Wiesbaden mit MUT Umzüge & Transport ist ideal auf die Bedürfnisse sowohl von Privatkunden als auch von Unternehmen abgestimmt. Ob Sie als Privatperson in ein neues Zuhause innerhalb der EU ziehen oder als Unternehmen einen EU-Umzug planen – unser Team bietet Ihnen einen flexiblen und zuverlässigen Europäischen Umzugsservice, der alle Anforderungen erfüllt.',
+            'Für Privatkunden gestalten wir den Umzug stressfrei und individuell, indem wir uns um alles kümmern – vom sicheren Verpacken bis hin zum Transport Ihrer Möbel in EU-Länder. Auch Unternehmen profitieren von unserem professionellen Service: Wir sorgen für einen schnellen und reibungslosen Umzug Europa, damit Ihr Geschäft ohne unnötige Unterbrechungen weiterlaufen kann. Mit MUT Umzüge & Transport wird Ihr Umzug in die EU-Länder zu einer unkomplizierten Angelegenheit, bei der Sie sich auf uns verlassen können. Unsere Expertise sorgt dafür, dass Ihr Umzug jederzeit nach Plan verläuft und keine Wünsche offenbleiben.'
+        ],
+        '/assets/images/lagerhouse/umzugsservice-frankfurt-2/mutarea.png',
+        'left',
+        [
+            'section_class' => 'europa-umzug-perfect-section',
+            'wrapper_class' => 'europa-umzug-perfect-wrapper',
+            'image_column_class' => 'europa-umzug-perfect-image-column',
+            'text_column_class' => 'europa-umzug-perfect-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-perfect-text'
+        ]
+    ); ?>
 
     <!-- Benefits Section -->
-    <section class="europa-umzug-benefits-section">
-        <div class="container">
-            <div class="europa-umzug-benefits-wrapper">
-                <div class="europa-umzug-benefits-text-column">
-                    <h2 class="europa-umzug-section-title">Entdecken Sie die Top Vorteile von MUT Umzüge & Transport's europa Umzug Wiesbaden</h2>
-                    <div class="europa-umzug-benefits-text">
-                        <p>Ein Europaweiter Umzug Wiesbaden mit MUT Umzüge & Transport bietet zahlreiche Vorteile, die Ihren Umzug sowohl einfach als auch stressfrei gestalten. Der größte Vorteil ist unsere umfassende Erfahrung im Bereich Umzug Europa und EU-Umzug. Wir bieten Ihnen einen Europäischen Umzugsservice, der auf Ihre speziellen Bedürfnisse zugeschnitten ist, sei es für einen Privatkundenumzug oder einen Unternehmensumzug.</p>
-                        <p>Ein weiterer Vorteil ist unsere präzise Planung. Vom ersten Kontakt bis zur letzten Lieferung garantieren wir einen reibungslosen Ablauf. Unsere Experten kümmern sich um jedes Detail – vom sicheren Verpacken Ihrer Möbel bis hin zum zuverlässigen Transport in EU-Länder. Dank unseres umfangreichen Netzwerks und unserer Ressourcen sorgen wir für pünktliche und sichere Transporte, ganz gleich, ob es sich um einen kleinen oder großen Umzug handelt. Vertrauen Sie MUT Umzüge & Transport, um Ihren Umzug in die EU-Länder professionell und stressfrei durchzuführen.</p>
-                    </div>
-                </div>
-                <div class="europa-umzug-benefits-image-column">
-                    <?= Image::render('/assets/images/lagerhouse/umzugsservice-frankfurt-2/box.png'); ?>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AlternatingSection::render(
+        'Entdecken Sie die Top Vorteile von MUT Umzüge & Transport\'s europa Umzug Wiesbaden',
+        [
+            'Ein Europaweiter Umzug Wiesbaden mit MUT Umzüge & Transport bietet zahlreiche Vorteile, die Ihren Umzug sowohl einfach als auch stressfrei gestalten. Der größte Vorteil ist unsere umfassende Erfahrung im Bereich Umzug Europa und EU-Umzug. Wir bieten Ihnen einen Europäischen Umzugsservice, der auf Ihre speziellen Bedürfnisse zugeschnitten ist, sei es für einen Privatkundenumzug oder einen Unternehmensumzug.',
+            'Ein weiterer Vorteil ist unsere präzise Planung. Vom ersten Kontakt bis zur letzten Lieferung garantieren wir einen reibungslosen Ablauf. Unsere Experten kümmern sich um jedes Detail – vom sicheren Verpacken Ihrer Möbel bis hin zum zuverlässigen Transport in EU-Länder. Dank unseres umfangreichen Netzwerks und unserer Ressourcen sorgen wir für pünktliche und sichere Transporte, ganz gleich, ob es sich um einen kleinen oder großen Umzug handelt. Vertrauen Sie MUT Umzüge & Transport, um Ihren Umzug in die EU-Länder professionell und stressfrei durchzuführen.'
+        ],
+        '/assets/images/lagerhouse/umzugsservice-frankfurt-2/box.png',
+        'right',
+        [
+            'section_class' => 'europa-umzug-benefits-section',
+            'wrapper_class' => 'europa-umzug-benefits-wrapper',
+            'image_column_class' => 'europa-umzug-benefits-image-column',
+            'text_column_class' => 'europa-umzug-benefits-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-benefits-text'
+        ]
+    ); ?>
 
     <!-- Advantages Section -->
-    <?php
-    echo Advantages::render(
+    <?= Advantages::render(
         'Vorteile unserer Leistungen',
         null,
         [
@@ -160,8 +165,7 @@ require_once $rootDir . '/Layout/header.php';
     ?>
 
     <!-- Reviews Section -->
-    <?php
-    echo Reviews::render(
+    <?= Reviews::render(
         null, // No title
         null, // No description
         [
@@ -190,8 +194,7 @@ require_once $rootDir . '/Layout/header.php';
     ?>
 
     <!-- FAQ Section -->
-    <?php
-    echo FAQ::render(
+    <?= FAQ::render(
         'FAQ zum Europaweiter Umzug von MUT Umzüge & Transport',
         null,
         [
