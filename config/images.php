@@ -98,6 +98,8 @@ return [
         '/assets/images/lagerhouse/privatumzug/consult.jpg' => 'Beratung und Planung – Professionelle Umzugsberatung und detaillierte Umzugsplanung',
         '/assets/images/lagerhouse/privatumzug/ambalare.jpg' => 'Sichere Verpackung und Transport – Professionelle Verpackung Ihrer Möbel und persönlichen Gegenstände',
         '/assets/images/lagerhouse/privatumzug/echipe.jpg' => 'Modernste Ausstattung und Fahrzeuge – Moderne Umzugsfahrzeuge mit fortschrittlicher Technologie',
+        '/assets/images/lagerhouse/privatumzug/respect.jpg' => 'Zuverlässige Termineinhaltung – Pünktlichkeit und Zuverlässigkeit bei Ihrem Privatumzug',
+        '/assets/images/lagerhouse/privatumzug/logistic.jpg' => 'Kundenzufriedenheit steht an erster Stelle – Unser Engagement für exzellenten Service und Kundenbetreuung',
     ],
 
     // Общие изображения (используются на всех страницах)
@@ -105,6 +107,7 @@ return [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
         '/assets/images/footer_logo.svg' => 'MUT Umzüge & Transport Logo',
         '/assets/images/main/svg/arrow-right.svg' => 'Pfeil nach rechts – Weiter',
+        '/assets/images/main/svg/phone.svg' => 'Telefon – Rufen Sie uns an für Informationen',
     ],
 ];
 

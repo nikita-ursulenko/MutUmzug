@@ -6,6 +6,7 @@ $rootDir = dirname(dirname(dirname(__DIR__)));
 require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/HeroSection.php';
+require_once $rootDir . '/components/AlternatingSection.php';
 
 // Мета-теги для этой страницы
 $page_title = 'Privatumzug - MUT Umzüge & Transport Wiesbaden';
@@ -77,6 +78,61 @@ require_once $rootDir . '/Layout/header.php';
                         <h3 class="firmenumzug-service-title">Modernste Ausstattung und Fahrzeuge</h3>
                         <p class="firmenumzug-service-text">Unsere Umzugsfahrzeuge sind mit fortschrittlicher Technologie und Sicherheitseinrichtungen ausgestattet, um einen reibungslosen Transport Ihrer Güter zu gewährleisten.</p>
                         <p class="firmenumzug-service-text">Unser Fuhrpark wird regelmäßig gewartet und erfüllt höchste Standards, damit Ihre Gegenstände sicher an Ihrem neuen Wohnort ankommen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reliable Appointment Keeping Section -->
+    <?= AlternatingSection::render(
+        'ZUVERLÄSSIGE TERMINEINHALTUNG',
+        [
+            'Wir wissen, dass Zeit eine wertvolle Ressource ist, daher halten wir uns strikt an die vereinbarten Termine.',
+            'Sie können sich darauf verlassen, dass wir pünktlich sind und Ihren Privatumzug gemäß Ihrem Zeitplan durchführen.'
+        ],
+        '/assets/images/lagerhouse/privatumzug/respect.jpg',
+        'left',
+        [
+            'section_class' => 'europa-umzug-how-section',
+            'wrapper_class' => 'europa-umzug-how-wrapper',
+            'image_column_class' => 'europa-umzug-how-image-column',
+            'text_column_class' => 'europa-umzug-how-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-how-text'
+        ]
+    ); ?>
+
+    <!-- Customer Satisfaction Section -->
+    <?= AlternatingSection::render(
+        'KUNDENZUFRIEDENHEIT STEHT AN ERSTER STELLE',
+        [
+            'Die Zufriedenheit unserer Kunden ist unser größter Ansporn. Wir sind stolz darauf, dass viele unserer Kunden uns weiterempfehlen und unsere Dienstleistungen schätzen.',
+            'Unser engagiertes Team arbeitet hart daran, Ihre Erwartungen zu übertreffen und Ihnen ein unvergessliches Umzugserlebnis zu bieten.'
+        ],
+        '/assets/images/lagerhouse/privatumzug/logistic.jpg',
+        'left',
+        [
+            'section_class' => 'europa-umzug-perfect-section',
+            'wrapper_class' => 'europa-umzug-perfect-wrapper',
+            'image_column_class' => 'europa-umzug-perfect-image-column',
+            'text_column_class' => 'europa-umzug-perfect-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-perfect-text'
+        ]
+    ); ?>
+
+    <!-- Call to Action Section -->
+    <section class="privatumzug-cta-section">
+        <div class="container">
+            <div class="privatumzug-cta-wrapper">
+                <div class="privatumzug-cta-content">
+                    <h2 class="privatumzug-cta-title">RUFEN SIE JETZT FÜR INFORMATIONEN AN</h2>
+                    <div class="privatumzug-cta-phone">
+                        <div class="privatumzug-cta-phone-icon">
+                            <?= Image::render('/assets/images/main/svg/phone.svg'); ?>
+                        </div>
+                        <a href="tel:+4961113702579" class="privatumzug-cta-phone-number">TEL: +49 61113702579</a>
                     </div>
                 </div>
             </div>
