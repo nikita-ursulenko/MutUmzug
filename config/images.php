@@ -56,6 +56,19 @@ return [
         '/assets/images/main/main-about.jpg' => 'Firmenumzugsservice – Umfassende Unterstützung für Ihren Büroumzug',
     ],
 
+    // Страница "Europaweiter Umzug"
+    '/lagerhaus/umzugsservice-frankfurt-2/' => [
+        '/assets/images/main/main-services.jpg' => 'Europa Umzug Wiesbaden – Professioneller Europaweiter Umzugsservice',
+        '/assets/images/main/main-about.jpg' => 'Europa Umzug Wiesbaden – Alles über unseren Europäischen Umzugsservice',
+        '/assets/images/main/main-verpack.jpg' => 'Europa Umzug – Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen',
+        '/assets/images/main/main-mission.jpg' => 'Europa Umzug – Top Vorteile unseres Europäischen Umzugsservices',
+        '/assets/images/main/svg/delivery.svg' => 'Fachgerechter Transport – Professioneller Transport für Europa Umzüge',
+        '/assets/images/main/svg/contact.svg' => 'Versicherungsschutz – Versicherungsschutz für Europa Umzüge',
+        '/assets/images/main/svg/angebot.svg' => 'Steuerfrei Umziehen – Steuerfreie Umzugsservices für NATO-Soldaten',
+        '/assets/images/main/svg/myhammer-bewertung.svg' => 'MyHammer Bewertung – Bewertungen für unseren Europa Umzugsservice',
+        '/assets/images/main/svg/google-bewertung.svg' => 'Google Bewertung – Bewertungen für unseren Europa Umzugsservice',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',

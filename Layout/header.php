@@ -34,7 +34,7 @@ require_once __DIR__ . '/../components/Image.php';
                                 <ul class="sub-menu">
                                     <li><a href="/lagerhaus/lagerhaus2/">Lagerhaus</a></li>
                                     <li><a href="/lagerhaus/auslandsumzug-2/">Firmenumzug</a></li>
-                                    <li><a href="/umzugsservice-frankfurt-2/">Europaweiter Umzug</a></li>
+                                    <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">Europaweiter Umzug</a></li>
                                     <li><a href="/internationaler-umzug-wiesbaden/">Internationaler Umzug</a></li>
                                     <li><a href="/kuechenumzug/">Küchenumzug</a></li>
                                     <li><a href="/privatumzug/">Privatumzug</a></li>
@@ -94,7 +94,7 @@ require_once __DIR__ . '/../components/Image.php';
                             <ul class="sub-menu">
                                 <li><a href="/lagerhaus/lagerhaus2/">Lagerhaus</a></li>
                                 <li><a href="/lagerhaus/auslandsumzug-2/">Firmenumzug</a></li>
-                                <li><a href="/umzugsservice-frankfurt-2/">Europaweiter Umzug</a></li>
+                                <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">Europaweiter Umzug</a></li>
                                 <li><a href="/internationaler-umzug-wiesbaden/">Internationaler Umzug</a></li>
                                 <li><a href="/kuechenumzug/">Küchenumzug</a></li>
                                 <li><a href="/privatumzug/">Privatumzug</a></li>

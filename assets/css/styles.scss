@@ -989,6 +989,7 @@ section {
 .review-author {
     font-size: 18px;
     font-weight: 700;
+    text-align: start;
 }
 
 /* ========================================
@@ -1018,6 +1019,12 @@ section {
     justify-content: center;
     font-size: 48px;
     margin-bottom: 20px;
+
+    img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+    }
 }
 
 .process-title {
@@ -1117,6 +1124,10 @@ section {
     border-radius: 25px;
     opacity: 1;
     transform: translate(-50%, -50%) scaleY(1);
+}
+
+.faq-question:hover {
+    color: $color-primary;
 }
 
 .faq-question:hover .faq-indicator::before,
@@ -3639,4 +3650,575 @@ section {
             }
         }
     }
+}
+
+/* ========================================
+   Europa Umzug Page Styles
+   ======================================== */
+
+/* Hero Section */
+.europa-umzug-hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    background-image: url("/assets/images/main/main-services.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    @media (max-width: $breakpoint-tablet) {
+        min-height: 500px;
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: 400px;
+        padding: 30px 15px;
+    }
+}
+
+.europa-umzug-hero-container {
+    position: relative;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    z-index: 1;
+}
+
+.europa-umzug-hero-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 60px 0;
+    width: 100%;
+    gap: 20px;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        padding: 40px 0;
+    }
+}
+
+.europa-umzug-hero-text-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 20px;
+    width: 100%;
+    max-width: 912px;
+    margin: 0 auto;
+}
+
+.europa-umzug-hero-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 55px;
+    line-height: 66px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: uppercase;
+    color: #000000;
+    width: 100%;
+    margin: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 42px;
+        line-height: 50px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 32px;
+        line-height: 40px;
+    }
+}
+
+.europa-umzug-hero-description {
+    padding: 0;
+    width: 100%;
+    max-width: 892px;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: #222222;
+        margin: 0 0 25.6px 0;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        a.text-link {
+            color: #00baee;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.europa-umzug-hero-ratings {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0;
+    width: 100%;
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+.europa-umzug-hero-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.europa-umzug-hero-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0;
+    width: 100%;
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+    }
+}
+
+/* About Section */
+.europa-umzug-about-section {
+    padding: 60px 20px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 15px;
+    }
+}
+
+.europa-umzug-about-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+.europa-umzug-about-image-column {
+    width: 100%;
+    max-width: 530px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
+.europa-umzug-about-text-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 25px;
+    width: 100%;
+    max-width: 550px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+    }
+}
+
+.europa-umzug-section-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: #0a0001;
+    width: 100%;
+    margin: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+.europa-umzug-about-text {
+    width: 100%;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        color: #222222;
+        margin: 0 0 20px 0;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        a.text-link {
+            color: #00baee;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.europa-umzug-features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    li {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        color: #222222;
+        padding: 0 0 0 30px;
+        position: relative;
+
+        &::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0170b9;
+            font-weight: bold;
+        }
+    }
+}
+/* How It Works, Perfect For, Benefits Sections */
+.europa-umzug-how-section,
+.europa-umzug-perfect-section {
+    padding: 60px 20px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 15px;
+    }
+}
+
+.europa-umzug-how-section {
+    background-color: #f5f5f5;
+}
+
+.europa-umzug-how-wrapper,
+.europa-umzug-perfect-wrapper,
+.europa-umzug-benefits-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+.europa-umzug-how-wrapper {
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column-reverse;
+    }
+}
+
+.europa-umzug-how-text-column,
+.europa-umzug-perfect-text-column,
+.europa-umzug-benefits-text-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 20px;
+    width: 100%;
+    max-width: 550px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+    }
+}
+
+.europa-umzug-how-text,
+.europa-umzug-perfect-text,
+.europa-umzug-benefits-text {
+    width: 100%;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        color: #222222;
+        margin: 0 0 20px 0;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.europa-umzug-how-image-column,
+.europa-umzug-perfect-image-column,
+.europa-umzug-benefits-image-column {
+    width: 100%;
+    max-width: 530px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
+.europa-umzug-benefits-section {
+    padding: 60px 20px;
+    width: 100%;
+    background-color: #f5f5f5;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 15px;
+    }
+}
+
+/* ========================================
+   Advantages Component (Reusable)
+   ======================================== */
+
+.advantages-section {
+    padding: 60px 20px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 15px;
+    }
+}
+
+.advantages-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: uppercase;
+    color: #0a0001;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto 60px;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+        margin-bottom: 40px;
+    }
+}
+
+.advantages-description {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #222222;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto 40px;
+    text-align: center;
+
+    @media (max-width: $breakpoint-mobile) {
+        margin-bottom: 30px;
+    }
+}
+
+/* Advantages Section (Europa Umzug specific styles) */
+.europa-umzug-advantages-section {
+    padding: 60px 20px;
+    width: 100%;
+    background-color: #f2f5f7;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 15px;
+    }
+}
+
+.europa-umzug-advantages-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: uppercase;
+    color: #0a0001;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto 60px;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+        margin-bottom: 40px;
+    }
+}
+
+/* Reviews Section */
+
+/* FAQ Section */
+/* Final CTA Section */
+.europa-umzug-final-cta-section {
+    padding: 60px 20px;
+    width: 100%;
+    background-color: #f2f5f7;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 15px;
+    }
+}
+
+.europa-umzug-final-cta-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: uppercase;
+    color: #0a0001;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto 40px;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+        margin-bottom: 30px;
+    }
+}
+
+.europa-umzug-final-cta-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    gap: 25.6px;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto 40px;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: #222222;
+        margin: 0;
+    }
+}
+
+.europa-umzug-final-cta-button {
+    text-align: center;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
 }
