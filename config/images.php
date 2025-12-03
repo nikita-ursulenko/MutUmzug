@@ -100,6 +100,7 @@ return [
         '/assets/images/lagerhouse/privatumzug/echipe.jpg' => 'Modernste Ausstattung und Fahrzeuge – Moderne Umzugsfahrzeuge mit fortschrittlicher Technologie',
         '/assets/images/lagerhouse/privatumzug/respect.jpg' => 'Zuverlässige Termineinhaltung – Pünktlichkeit und Zuverlässigkeit bei Ihrem Privatumzug',
         '/assets/images/lagerhouse/privatumzug/logistic.jpg' => 'Kundenzufriedenheit steht an erster Stelle – Unser Engagement für exzellenten Service und Kundenbetreuung',
+        '/assets/images/lagerhouse/privatumzug/relax.jpg' => 'Entspannt ankommen – Stressfreies Umzugserlebnis mit professioneller Unterstützung',
     ],
 
     // Общие изображения (используются на всех страницах)

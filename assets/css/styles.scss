@@ -1475,7 +1475,6 @@ section {
 }
 
 .footer-contact-right {
-    flex: 0 0 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3119,6 +3118,173 @@ section {
     }
 }
 
+// Relax Section для Privatumzug
+.privatumzug-relax-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 15px;
+    }
+}
+
+.privatumzug-relax-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.privatumzug-relax-text-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    width: 70%;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        align-items: flex-start;
+        order: 2; // Текст снизу на мобильных
+    }
+}
+
+.privatumzug-relax-title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 19.4px 20px 0;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0px;
+        padding-top: 20px;
+    }
+}
+
+.privatumzug-relax-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0;
+    width: 100%;
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    text-transform: uppercase;
+    color: #0a0001;
+    margin: 0;
+    text-align: left;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+.privatumzug-relax-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 19.44px 20px 45.6px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0px;
+    }
+}
+
+.privatumzug-relax-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+    gap: 25.04px;
+    width: 100%;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        display: flex;
+        align-items: center;
+        color: #222222;
+        margin: 0;
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 15px;
+            line-height: 22px;
+        }
+    }
+}
+
+.privatumzug-relax-image-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 0 0 57.0875px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0;
+        align-items: center;
+        order: 1; // Изображение сверху на планшете
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        order: 1; // Изображение сверху на мобильных
+    }
+}
+
+.privatumzug-relax-image-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0;
+        max-width: 100%;
+    }
+
+    img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+        border-radius: 3px;
+        display: block;
+    }
+}
+
 /* Content Section */
 
 .firmenumzug-intro {
@@ -3721,6 +3887,46 @@ section {
     }
 }
 
+// Специфичные стили для CTA секции на странице Privatumzug (черный текст)
+.privatumzug-cta-section {
+    background-image: url("/assets/images/lagerhouse/privatumzug/fly.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    .firmenumzug-cta-overlay {
+        background: rgba(244, 245, 249, 0.76); // #F4F5F9C2 (C2 в hex = 194/255 ≈ 0.76)
+    }
+
+    .firmenumzug-cta-title {
+        color: #000000;
+    }
+
+    .firmenumzug-cta-description p,
+    .firmenumzug-cta-contact p,
+    .firmenumzug-cta-conclusion p {
+        color: #000000;
+    }
+
+    .firmenumzug-cta-contact p a {
+        color: #000000;
+
+        &:hover {
+            color: #333333;
+        }
+    }
+
+    .firmenumzug-cta-button {
+        .firmenumzug-cta-button-text {
+            color: #000000;
+        }
+
+        img {
+            filter: brightness(0); // Делаем SVG иконку черной
+        }
+    }
+}
+
 /* Contact Map Section */
 .firmenumzug-contact-map-section {
     padding: 86.4px 20px;
@@ -4056,6 +4262,11 @@ section {
         flex-direction: column;
         gap: 30px;
     }
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 20px;
+    }
 }
 
 .europa-umzug-about-image-column {
@@ -4065,6 +4276,11 @@ section {
 
     @media (max-width: $breakpoint-tablet) {
         max-width: 100%;
+        order: 1; // Изображение сверху на планшете
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        order: 1; // Изображение сверху на мобильных
     }
 
     img {
@@ -4087,6 +4303,11 @@ section {
 
     @media (max-width: $breakpoint-tablet) {
         max-width: 100%;
+        order: 2; // Текст снизу на планшете
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        order: 2; // Текст снизу на мобильных
     }
 }
 
@@ -4200,11 +4421,20 @@ section {
         flex-direction: column;
         gap: 30px;
     }
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 20px;
+    }
 }
 
 .europa-umzug-how-wrapper {
     @media (max-width: $breakpoint-tablet) {
-        flex-direction: column-reverse;
+        flex-direction: column;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
     }
 }
 
@@ -4222,6 +4452,11 @@ section {
 
     @media (max-width: $breakpoint-tablet) {
         max-width: 100%;
+        order: 2; // Текст снизу на планшете
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        order: 2; // Текст снизу на мобильных
     }
 }
 
@@ -4254,6 +4489,11 @@ section {
 
     @media (max-width: $breakpoint-tablet) {
         max-width: 100%;
+        order: 1; // Изображение сверху на планшете
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        order: 1; // Изображение сверху на мобильных
     }
 
     img {
