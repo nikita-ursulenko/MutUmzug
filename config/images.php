@@ -93,6 +93,13 @@ return [
         '/assets/images/lagerhouse/kuechenumzug/demontage.jpg' => 'Küchenumzug leicht gemacht – Professioneller Küchenumzugsservice für sicheren und effizienten Transport',
     ],
 
+    // Страница "Privatumzug"
+    '/lagerhaus/privatumzug/' => [
+        '/assets/images/lagerhouse/privatumzug/consult.jpg' => 'Beratung und Planung – Professionelle Umzugsberatung und detaillierte Umzugsplanung',
+        '/assets/images/lagerhouse/privatumzug/ambalare.jpg' => 'Sichere Verpackung und Transport – Professionelle Verpackung Ihrer Möbel und persönlichen Gegenstände',
+        '/assets/images/lagerhouse/privatumzug/echipe.jpg' => 'Modernste Ausstattung und Fahrzeuge – Moderne Umzugsfahrzeuge mit fortschrittlicher Technologie',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',

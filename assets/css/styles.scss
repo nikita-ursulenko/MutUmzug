@@ -246,7 +246,7 @@ ul {
 }
 
 .header-main {
-    padding: 20px 0 0 0;
+    padding: 20px 0;
     border-bottom: 1px solid $color-border;
 }
 
@@ -262,7 +262,7 @@ ul {
 }
 
 .logo-img {
-    max-width: 195px;
+    max-width: 250px;
     height: auto;
 }
 
@@ -2964,6 +2964,11 @@ section {
         font-size: 16px;
         line-height: 22px;
     }
+}
+
+// Специфичные стили для страницы Privatumzug
+.privatumzug-hero-section .firmenumzug-hero-description {
+    opacity: 0.6;
 }
 
 /* Content Section */

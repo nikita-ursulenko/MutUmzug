@@ -166,6 +166,40 @@ require_once $rootDir . '/Layout/header.php';
         </div>
     </section>
 
+    <!-- Contact Info and Map Section -->
+    <section class="firmenumzug-contact-map-section">
+        <div class="container">
+            <div class="firmenumzug-contact-map-wrapper">
+                <div class="firmenumzug-map-column">
+                    <div class="firmenumzug-map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2548.1234567890!2d8.2473!3d50.0824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDA0JzU2LjYiTiA4wrAxNCc1MC4zIkU!5e0!3m2!1sde!2sde!4v1234567890123!5m2!1sde!2sde"
+                             width="100%" 
+                             height="450" 
+                             style="border:0;" 
+                             allowfullscreen="" 
+                             loading="lazy" 
+                             referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <div class="firmenumzug-contact-info-column">
+                    <h2 class="firmenumzug-contact-title">
+                        <span class="firmenumzug-contact-title-line">MUT UMZUG &</span>
+                        <span class="firmenumzug-contact-title-line">TRANSPORTE</span>
+                    </h2>
+                    <div class="firmenumzug-contact-details">
+                        <p class="firmenumzug-contact-subtitle">Hier finden Sie uns</p>
+                        <div class="firmenumzug-contact-address">
+                            <p>MUT Umzüge & Transport</p>
+                            <p>Mainzer Straße 97</p>
+                            <p><a href="https://www.google.com/maps/search/?api=1&query=Mainzer+Straße+97,+65189+Wiesbaden" target="_blank" rel="noopener noreferrer" class="firmenumzug-address-link">65189 Wiesbaden</a></p>
+                            <p>Telefon: <a href="tel:+4961113702579">+49 61113702579</a></p>
+                            <p>Email: <a href="mailto:Info@mut-umzug.de">Info@mut-umzug.de</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     
 </main>
 
