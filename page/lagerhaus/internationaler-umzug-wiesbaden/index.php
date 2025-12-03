@@ -10,6 +10,7 @@ require_once $rootDir . '/components/Advantages.php';
 require_once $rootDir . '/components/Reviews.php';
 require_once $rootDir . '/components/FAQ.php';
 require_once $rootDir . '/components/AlternatingSection.php';
+require_once $rootDir . '/components/HeroSectionWhite.php';
 
 // Мета-теги для этой страницы
 $page_title = 'Internationaler Umzug Wiesbaden – MUT Umzüge & Transport';
@@ -23,30 +24,21 @@ require_once $rootDir . '/Layout/header.php';
 
 <main class="main-content">
     <!-- Hero Section -->
-    <section class="europa-umzug-hero-section">
-        <div class="europa-umzug-hero-container">
-            <div class="europa-umzug-hero-content">
-                <div class="europa-umzug-hero-text-column">
-                    <h1 class="europa-umzug-hero-title">Internationaler Umzug Wiesbaden mit MUT Umzüge & Transport</h1>
-                    <div class="europa-umzug-hero-description">
-                        <p>Planen Sie einen Internationalen Umzug? <a href="/" class="text-link">MUT Umzüge & Transport</a> aus <a href="#" class="text-link">Wiesbaden</a> hilft Ihnen, Ihren Umzug ins Ausland stressfrei zu gestalten. Verlassen Sie sich auf unsere Erfahrung im Auslandstransport und lassen Sie uns Ihren Umzug international sicher und zuverlässig durchführen – mit einer erfahrenen Spedition international an Ihrer Seite.</p>
-                    </div>
-                    <div class="europa-umzug-hero-ratings">
-                        <div class="europa-umzug-hero-rating">
-                            <?= Image::render('/assets/images/main/svg/myhammer-bewertung.svg'); ?>
-                        </div>
-                        <div class="europa-umzug-hero-rating">
-                            <?= Image::render('/assets/images/main/svg/google-bewertung.svg'); ?>
-                        </div>
-                    </div>
-                    <div class="europa-umzug-hero-buttons">
-                        <?= Button::render('Angebot anfragen', '/kontakt/', 'primary'); ?>
-                        <?= Button::render('Rückruf anfordern', '/kontakt/', 'primary'); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= HeroSectionWhite::render(
+        'Internationaler Umzug Wiesbaden mit MUT Umzüge & Transport',
+        'Planen Sie einen Internationalen Umzug? <a href="/" class="text-link">MUT Umzüge & Transport</a> aus <a href="#" class="text-link">Wiesbaden</a> hilft Ihnen, Ihren Umzug ins Ausland stressfrei zu gestalten. Verlassen Sie sich auf unsere Erfahrung im Auslandstransport und lassen Sie uns Ihren Umzug international sicher und zuverlässig durchführen – mit einer erfahrenen Spedition international an Ihrer Seite.',
+        [
+            'ratings' => [
+                '/assets/images/main/svg/myhammer-bewertung.svg',
+                '/assets/images/main/svg/google-bewertung.svg'
+            ],
+            'buttons' => [
+                ['text' => 'Angebot anfragen', 'href' => '/kontakt/', 'color' => 'primary'],
+                ['text' => 'Rückruf anfordern', 'href' => '/kontakt/', 'color' => 'primary']
+            ],
+            'allow_html' => true
+        ]
+    ); ?>
 
     <!-- About Section -->
     <?= AlternatingSection::render(
