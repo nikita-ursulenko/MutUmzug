@@ -229,6 +229,7 @@ require_once $rootDir . '/Layout/header.php';
             </div>
         </div>
     </section>
+    
 </main>
 
 <?php require_once $rootDir . '/Layout/footer.php'; ?>

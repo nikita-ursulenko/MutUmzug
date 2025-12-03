@@ -3483,6 +3483,7 @@ section {
     max-width: 1140px;
     margin: 0 auto;
     z-index: 1;
+    gap: 20px;
 
     @media (max-width: $breakpoint-tablet) {
         justify-content: center;
@@ -3535,6 +3536,57 @@ section {
     width: 100%;
     padding: 19.275px 20px 45.6px 0;
     margin: 0;
+}
+
+// Специфичные стили для Diskretion секции на странице Seniorenumzug
+.seniorenumzug-discret-section {
+    background-image: url("/assets/images/lagerhouse/seniorenumzug/manipulation.jpg") !important;
+
+    .firmenumzug-discret-wrapper {
+        gap: 40px;
+        justify-content: space-between;
+
+        @media (max-width: $breakpoint-tablet) {
+            gap: 0;
+            justify-content: center;
+        }
+    }
+
+    .seniorenumzug-discret-left-column {
+        width: calc(50% - 20px);
+        flex: 1;
+
+        @media (max-width: $breakpoint-tablet) {
+            width: 100%;
+        }
+    }
+
+    .seniorenumzug-discret-right-column {
+        width: calc(50% - 20px);
+        flex: 1;
+
+        @media (max-width: $breakpoint-tablet) {
+            display: none; // Скрываем правую колонку на планшете
+        }
+    }
+
+    .seniorenumzug-discret-left-column,
+    .seniorenumzug-discret-right-column {
+        .firmenumzug-discret-text {
+            &:not(:last-child) {
+                padding-bottom: 0;
+            }
+
+            &:last-child {
+                padding-bottom: 45.6px;
+            }
+        }
+    }
+}
+
+// Специфичные стили для CTA секции на странице Seniorenumzug
+.seniorenumzug-cta-section {
+    background-image: url("/assets/images/lagerhouse/seniorenumzug/ancheta.jpg") !important;
 }
 
 /* Services List Section */
