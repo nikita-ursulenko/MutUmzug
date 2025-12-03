@@ -103,6 +103,13 @@ return [
         '/assets/images/lagerhouse/privatumzug/relax.jpg' => 'Entspannt ankommen – Stressfreies Umzugserlebnis mit professioneller Unterstützung',
     ],
 
+    // Страница "Seniorenumzug"
+    '/lagerhaus/seniorenumzug/' => [
+        '/assets/images/lagerhouse/seniorenumzug/recolate.jpg' => 'Einfühlsamer und professioneller Seniorenumzug – Spezialisiertes Team für stressfreie Umzüge',
+        '/assets/images/lagerhouse/seniorenumzug/individual.jpg' => 'Verständnisvoll und individuell – Maßgeschneiderte Umzugsplanung für Senioren',
+        '/assets/images/lagerhouse/seniorenumzug/support.jpg' => 'Professionelle Unterstützung in jeder Phase – Begleitung während des gesamten Umzugsprozesses',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
