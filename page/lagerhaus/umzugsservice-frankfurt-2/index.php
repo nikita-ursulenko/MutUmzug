@@ -183,6 +183,7 @@ require_once $rootDir . '/Layout/header.php';
             'background_color' => '#f2f5f7',
             'show_title' => false,
             'show_description' => false,
+            'section_style' => 'padding-top: 0;',
             'grid_style' => 'margin-top: 0;'
         ]
     );

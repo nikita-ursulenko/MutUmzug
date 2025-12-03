@@ -41,12 +41,28 @@ class Reviews {
         
         // Get options
         $sectionClass = !empty($options['section_class']) ? esc_html($options['section_class']) : 'reviews-section';
-        $backgroundStyle = !empty($options['background_color']) ? ' style="background-color: ' . esc_html($options['background_color']) . ';"' : '';
+        $backgroundStyle = !empty($options['background_color']) ? 'background-color: ' . esc_html($options['background_color']) . ';' : '';
+        $sectionStyle = !empty($options['section_style']) ? esc_html($options['section_style']) : '';
         $showTitle = !isset($options['show_title']) || $options['show_title'] !== false;
         $showDescription = !isset($options['show_description']) || $options['show_description'] !== false;
         $containerClass = !empty($options['container_class']) ? esc_html($options['container_class']) : 'container';
         $gridClass = !empty($options['grid_class']) ? esc_html($options['grid_class']) : 'reviews-grid';
         $gridStyle = !empty($options['grid_style']) ? ' style="' . esc_html($options['grid_style']) . '"' : '';
+        
+        // Check if we should wrap in section or just use container
+        $useSection = !empty($options['use_section']) ? $options['use_section'] : true;
+        
+        // Build section style string
+        $sectionStyleString = '';
+        if ($useSection && ($backgroundStyle || $sectionStyle)) {
+            $sectionStyleString = ' style="' . $backgroundStyle . $sectionStyle . '"';
+        }
+        
+        // Build container style string
+        $containerStyleString = '';
+        if (!$useSection && ($backgroundStyle || $sectionStyle)) {
+            $containerStyleString = ' style="' . $backgroundStyle . $sectionStyle . '"';
+        }
         
         // Escape title and description
         $escapedTitle = $title ? esc_html($title) : '';
@@ -72,14 +88,11 @@ class Reviews {
         // Build final HTML
         $html = '';
         
-        // Check if we should wrap in section or just use container
-        $useSection = !empty($options['use_section']) ? $options['use_section'] : true;
-        
         if ($useSection) {
-            $html .= '<section class="' . $sectionClass . '"' . $backgroundStyle . '>';
+            $html .= '<section class="' . $sectionClass . '"' . $sectionStyleString . '>';
         }
         
-        $html .= '<div class="' . $containerClass . '"' . ($backgroundStyle && !$useSection ? $backgroundStyle : '') . '>';
+        $html .= '<div class="' . $containerClass . '"' . $containerStyleString . '>';
         
         if ($showTitle && $escapedTitle) {
             $html .= '<h2 class="section-title">' . $escapedTitle . '</h2>';

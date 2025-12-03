@@ -3937,11 +3937,15 @@ section {
         position: relative;
 
         &::before {
-            content: "✓";
+            content: "";
             position: absolute;
             left: 0;
-            color: #0170b9;
-            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            background-image: url("/assets/images/lagerhouse/svg/complete.svg");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
         }
     }
 }
