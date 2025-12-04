@@ -127,5 +127,12 @@ return [
         'description' => 'Professioneller Umzugsservice Mainz mit MUT Umzüge & Transport. Schnelle und stressfreie Lösungen für Privatumzug, Büroumzug und mehr. Lassen Sie sich die Umzugskosten berechnen und vergleichen Sie Umzugsunternehmen.',
         'keywords' => 'Umzugsservice Mainz, Umzug Mainz, Umzugsunternehmen Mainz, Privatumzug Mainz, Büroumzug Mainz, Umzugskosten Mainz'
     ],
+
+    // Страница "Umzugsservice in Wiesbaden" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-in-wiesbaden/' => [
+        'title' => 'Umzugsservice in Wiesbaden – MUT Umzüge & Transport',
+        'description' => 'Ihr zuverlässiger Umzugsservice in Wiesbaden. Ob Privatumzug oder Firmenumzug – MUT Umzüge & Transport bietet professionelle Umzugshilfe für jeden Bedarf. Transparente Umzugskosten und reibungsloser Ablauf.',
+        'keywords' => 'Umzugsservice Wiesbaden, Umzug Wiesbaden, Umzugsunternehmen Wiesbaden, Privatumzug Wiesbaden, Firmenumzug Wiesbaden, Umzugskosten Wiesbaden, Umzugshilfe Wiesbaden'
+    ],
 ];
 

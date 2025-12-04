@@ -155,6 +155,20 @@ return [
         '/assets/images/einzugsgebiete/umzugsservice-frankfurt/relocare-box-frankfurt.png' => 'Umzugsservice Frankfurt – Vorteile und Leistungen',
     ],
 
+    '/einzugsgebiete/umzugsservice-mainz/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-mainz/most-mainz.png' => 'Professioneller Umzugsservice in Mainz für private und gewerbliche Umzüge',
+        '/assets/images/einzugsgebiete/umzugsservice-mainz/function-mainz.png' => 'Zuverlässiger Umzugsservice in Mainz mit erfahrenem Personal und moderner Ausrüstung',
+        '/assets/images/einzugsgebiete/umzugsservice-mainz/box-mainz.png' => 'Maßgeschneiderter Umzugsservice in Mainz für Haushalte und Unternehmen',
+        '/assets/images/einzugsgebiete/umzugsservice-mainz/relocare-box-mainz.png' => 'Umzugsunternehmen für umfassenden Umzugsservice in Mainz',
+    ],
+
+    '/einzugsgebiete/umzugsservice-in-wiesbaden/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-in-wiesbaden/most-wiesbaden.png' => 'Professioneller Umzugsservice in Wiesbaden für private und geschäftliche Umzüge',
+        '/assets/images/einzugsgebiete/umzugsservice-in-wiesbaden/function-wiesbaden.png' => 'Maßgeschneiderter Umzugsservice in Wiesbaden für jeden Bedarf',
+        '/assets/images/einzugsgebiete/umzugsservice-in-wiesbaden/box-wiesbaden.png' => 'Umzugsservice in Wiesbaden mit modernem Equipment und erfahrenem Team',
+        '/assets/images/einzugsgebiete/umzugsservice-in-wiesbaden/relocare-box-wiesbaden.png' => 'Zuverlässiger Umzugsservice in Wiesbaden für Haushalte und Unternehmen',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
