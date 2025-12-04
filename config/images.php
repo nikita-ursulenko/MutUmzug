@@ -118,6 +118,14 @@ return [
         '/assets/images/lagerhouse/ueberseeumzug-wiesbaden/primary.jpg' => 'Top Vorteile von MUT Umzüge & Transport\'s Überseeumzug Wiesbaden – Professioneller Service für stressfreie Überseeumzüge',
     ],
 
+    // Страница "Nationaler Umzug"
+    '/lagerhaus/nationaler-umzug-wiesbaden/' => [
+        '/assets/images/lagerhouse/nationaler-umzug-wiesbaden/weisbaden.png' => 'Nationaler Umzug Wiesbaden – Historisches Gebäude in Wiesbaden für Ihren Inlandsumzug oder Fernumzug',
+        '/assets/images/lagerhouse/nationaler-umzug-wiesbaden/map.png' => 'Nationaler Umzug Wiesbaden – So funktioniert unser Umzugsservice Deutschland für Inlandsumzug und Fernumzug',
+        '/assets/images/lagerhouse/nationaler-umzug-wiesbaden/barlin.png' => 'Nationaler Umzug Wiesbaden – Brandenburg Gate in Berlin für Umzüge von Privatkunden und Unternehmen',
+        '/assets/images/lagerhouse/nationaler-umzug-wiesbaden/house.png' => 'Nationaler Umzug Wiesbaden – Top Vorteile unseres Umzugsservice Deutschland für stressfreie Umzüge',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',

@@ -99,5 +99,12 @@ return [
         'description' => 'Professioneller Überseeumzug aus Wiesbaden mit MUT Umzüge & Transport. Internationaler Seetransport, Übersee-Umzugsspedition und Fernumzug Übersee – sicher und zuverlässig.',
         'keywords' => 'Überseeumzug, Übersee-Umzug, Internationaler Seetransport, Fernumzug Übersee, Wiesbaden, Umzugsunternehmen'
     ],
+
+    // Страница "Nationaler Umzug"
+    '/lagerhaus/nationaler-umzug-wiesbaden/' => [
+        'title' => 'Nationaler Umzug Wiesbaden – MUT Umzüge & Transport',
+        'description' => 'Professioneller nationaler Umzug aus Wiesbaden mit MUT Umzüge & Transport. Umzugsservice Deutschland für Ihren Inlandsumzug oder Fernumzug – sicher, zuverlässig und stressfrei.',
+        'keywords' => 'Nationaler Umzug, Inlandsumzug, Fernumzug, Umzugsservice Deutschland, Wiesbaden, Umzugsunternehmen'
+    ],
 ];
 
