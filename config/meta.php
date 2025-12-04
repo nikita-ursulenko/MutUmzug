@@ -106,5 +106,26 @@ return [
         'description' => 'Professioneller nationaler Umzug aus Wiesbaden mit MUT Umzüge & Transport. Umzugsservice Deutschland für Ihren Inlandsumzug oder Fernumzug – sicher, zuverlässig und stressfrei.',
         'keywords' => 'Nationaler Umzug, Inlandsumzug, Fernumzug, Umzugsservice Deutschland, Wiesbaden, Umzugsunternehmen'
     ],
+
+    // Страница "Umzugsservice Frankfurt"
+    '/lagerhaus/umzugsservice-frankfurt/' => [
+        'title' => 'Umzugsservice Frankfurt – MUT Umzüge & Transport',
+        'description' => 'Professioneller Umzugsservice Frankfurt mit MUT Umzüge & Transport. Maßgeschneiderte Lösungen für Privat- und Gewerbeumzüge, Seniorenumzug und Umzugsplanung – zuverlässig und professionell.',
+        'keywords' => 'Umzugsservice Frankfurt, Umzug Frankfurt, Umzugsunternehmen Frankfurt, Umzugsplanung, Seniorenumzug Frankfurt'
+    ],
+
+    // Страница "Umzugsservice Frankfurt" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-frankfurt/' => [
+        'title' => 'Umzugsservice Frankfurt – MUT Umzüge & Transport',
+        'description' => 'Professioneller Umzugsservice Frankfurt mit MUT Umzüge & Transport. Maßgeschneiderte Lösungen für Privat- und Gewerbeumzüge, Seniorenumzug und Umzugsplanung – zuverlässig und professionell.',
+        'keywords' => 'Umzugsservice Frankfurt, Umzug Frankfurt, Umzugsunternehmen Frankfurt, Umzugsplanung, Seniorenumzug Frankfurt'
+    ],
+
+    // Страница "Umzugsservice Mainz" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-mainz/' => [
+        'title' => 'Umzugsservice Mainz – MUT Umzüge & Transport',
+        'description' => 'Professioneller Umzugsservice Mainz mit MUT Umzüge & Transport. Schnelle und stressfreie Lösungen für Privatumzug, Büroumzug und mehr. Lassen Sie sich die Umzugskosten berechnen und vergleichen Sie Umzugsunternehmen.',
+        'keywords' => 'Umzugsservice Mainz, Umzug Mainz, Umzugsunternehmen Mainz, Privatumzug Mainz, Büroumzug Mainz, Umzugskosten Mainz'
+    ],
 ];
 

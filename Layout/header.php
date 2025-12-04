@@ -48,27 +48,27 @@ require_once __DIR__ . '/../components/Image.php';
                             <li class="menu-item menu-has-children">
                                 <a href="#" class="menu-link">EINZUGSGEBIETE</a>
                                 <ul class="sub-menu">
-                                    <li><a href="/umzugsservice-frankfurt/">FRANKFURT</a></li>
-                                    <li><a href="/umzugsservice-mainz/">MAINZ</a></li>
-                                    <li><a href="/umzugsservice-in-wiesbaden/">WIESBADEN</a></li>
-                                    <li><a href="/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
-                                    <li><a href="/moebeltransport-wiesbaden/">MÖBELTRANSPORT WIESBADEN</a></li>
-                                    <li><a href="/umzugsservice-offenbach/">UMZUGSSERVICE OFFENBACH</a></li>
-                                    <li><a href="/umzugsservice-oestrich-winkel/">UMZUGSSERVICE OESTRICH-WINKEL</a></li>
-                                    <li><a href="/umzugsservice-rudesheim/">UMZUGSSERVICE RÜDESHEIM</a></li>
+                                    <li><a href="/einzugsgebiete/umzugsservice-frankfurt/">FRANKFURT</a></li>
+                                    <li><a href="/einzugsgebiete/umzugsservice-mainz/">MAINZ</a></li>
+                                    <li><a href="/einzugsgebiete/umzugsservice-in-wiesbaden/">WIESBADEN</a></li>
+                                    <li><a href="/einzugsgebiete/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
+                                    <li><a href="/einzugsgebiete/moebeltransport-wiesbaden/">MÖBELTRANSPORT WIESBADEN</a></li>
+                                    <li><a href="/einzugsgebiete/umzugsservice-offenbach/">UMZUGSSERVICE OFFENBACH</a></li>
+                                    <li><a href="/einzugsgebiete/umzugsservice-oestrich-winkel/">UMZUGSSERVICE OESTRICH-WINKEL</a></li>
+                                    <li><a href="/einzugsgebiete/umzugsservice-rudesheim/">UMZUGSSERVICE RÜDESHEIM</a></li>
                                     <li><a href="/umzugsservice-schlangenbad/">UMZUGSSERVICE SCHLANGENBAD</a></li>
-                                    <li><a href="/umzugsservice-mainz-2/">UMZUGSSERVICE MAINZ</a></li>
-                                    <li><a href="/umzuege-in-wiesbaden-2-2/umzugsservice-idstein/">UMZUGSSERVICE IDSTEIN</a></li>
-                                    <li><a href="/umzugsservice-gros-gerau/">UMZUGSSERVICE GROSS-GERAU</a></li>
-                                    <li><a href="/eschborn/">ESCHBORN</a></li>
-                                    <li><a href="/florsheim/">FLÖRSHEIM</a></li>
-                                    <li><a href="/ginsheim-gustavsburg/">GINSHEIM-GUSTAVSBURG</a></li>
-                                    <li><a href="/kelkheim/">KELKHEIM</a></li>
-                                    <li><a href="/kelsterbach/">KELSTERBACH</a></li>
-                                    <li><a href="/morfelden-waldorf/">MÖRFELDEN-WALDORF</a></li>
-                                    <li><a href="/raunheim/">RAUNHEIM</a></li>
-                                    <li><a href="/russelsheim/">RÜSSELSHEIM</a></li>
-                                    <li><a href="/trebur/">TREBUR</a></li>
+                                    <li><a href="/einzugsgebiete/umzugsservice-mainz-2/">UMZUGSSERVICE MAINZ</a></li>
+                                    <li><a href="/einzugsgebiete/umzuege-in-wiesbaden-2-2/umzugsservice-idstein/">UMZUGSSERVICE IDSTEIN</a></li>
+                                    <li><a href="/einzugsgebiete/umzugsservice-gros-gerau/">UMZUGSSERVICE GROSS-GERAU</a></li>
+                                    <li><a href="/einzugsgebiete/eschborn/">ESCHBORN</a></li>
+                                    <li><a href="/einzugsgebiete/florsheim/">FLÖRSHEIM</a></li>
+                                    <li><a href="/einzugsgebiete/ginsheim-gustavsburg/">GINSHEIM-GUSTAVSBURG</a></li>
+                                    <li><a href="/einzugsgebiete/kelkheim/">KELKHEIM</a></li>
+                                    <li><a href="/einzugsgebiete/kelsterbach/">KELSTERBACH</a></li>
+                                    <li><a href="/einzugsgebiete/morfelden-waldorf/">MÖRFELDEN-WALDORF</a></li>
+                                    <li><a href="/einzugsgebiete/raunheim/">RAUNHEIM</a></li>
+                                    <li><a href="/einzugsgebiete/russelsheim/">RÜSSELSHEIM</a></li>
+                                    <li><a href="/einzugsgebiete/trebur/">TREBUR</a></li>
                                 </ul>
                             </li>
                             <li class="menu-item"><a href="/nauheim/" class="menu-link">NAUHEIM</a></li>
@@ -108,27 +108,27 @@ require_once __DIR__ . '/../components/Image.php';
                         <li class="menu-item menu-has-children">
                             <a href="#" class="menu-link">EINZUGSGEBIETE</a>
                             <ul class="sub-menu">
-                                <li><a href="/umzugsservice-frankfurt/">FRANKFURT</a></li>
-                                <li><a href="/umzugsservice-mainz/">MAINZ</a></li>
-                                <li><a href="/umzugsservice-in-wiesbaden/">WIESBADEN</a></li>
-                                <li><a href="/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
-                                <li><a href="/moebeltransport-wiesbaden/">MÖBELTRANSPORT WIESBADEN</a></li>
-                                <li><a href="/umzugsservice-offenbach/">UMZUGSSERVICE OFFENBACH</a></li>
-                                <li><a href="/umzugsservice-oestrich-winkel/">UMZUGSSERVICE OESTRICH-WINKEL</a></li>
-                                <li><a href="/umzugsservice-rudesheim/">UMZUGSSERVICE RÜDESHEIM</a></li>
-                                <li><a href="/umzugsservice-schlangenbad/">UMZUGSSERVICE SCHLANGENBAD</a></li>
-                                <li><a href="/umzugsservice-mainz-2/">UMZUGSSERVICE MAINZ</a></li>
-                                <li><a href="/umzuege-in-wiesbaden-2-2/umzugsservice-idstein/">UMZUGSSERVICE IDSTEIN</a></li>
-                                <li><a href="/umzugsservice-gros-gerau/">UMZUGSSERVICE GROSS-GERAU</a></li>
-                                <li><a href="/eschborn/">ESCHBORN</a></li>
-                                <li><a href="/florsheim/">FLÖRSHEIM</a></li>
-                                <li><a href="/ginsheim-gustavsburg/">GINSHEIM-GUSTAVSBURG</a></li>
-                                <li><a href="/kelkheim/">KELKHEIM</a></li>
-                                <li><a href="/kelsterbach/">KELSTERBACH</a></li>
-                                <li><a href="/morfelden-waldorf/">MÖRFELDEN-WALDORF</a></li>
-                                <li><a href="/raunheim/">RAUNHEIM</a></li>
-                                <li><a href="/russelsheim/">RÜSSELSHEIM</a></li>
-                                <li><a href="/trebur/">TREBUR</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-frankfurt/">FRANKFURT</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-mainz/">MAINZ</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-in-wiesbaden/">WIESBADEN</a></li>
+                                <li><a href="/einzugsgebiete/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
+                                <li><a href="/einzugsgebiete/moebeltransport-wiesbaden/">MÖBELTRANSPORT WIESBADEN</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-offenbach/">UMZUGSSERVICE OFFENBACH</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-oestrich-winkel/">UMZUGSSERVICE OESTRICH-WINKEL</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-rudesheim/">UMZUGSSERVICE RÜDESHEIM</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-schlangenbad/">UMZUGSSERVICE SCHLANGENBAD</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-mainz-2/">UMZUGSSERVICE MAINZ</a></li>
+                                <li><a href="/einzugsgebiete/umzuege-in-wiesbaden-2-2/umzugsservice-idstein/">UMZUGSSERVICE IDSTEIN</a></li>
+                                <li><a href="/einzugsgebiete/umzugsservice-gros-gerau/">UMZUGSSERVICE GROSS-GERAU</a></li>
+                                <li><a href="/einzugsgebiete/eschborn/">ESCHBORN</a></li>
+                                <li><a href="/einzugsgebiete/florsheim/">FLÖRSHEIM</a></li>
+                                <li><a href="/einzugsgebiete/ginsheim-gustavsburg/">GINSHEIM-GUSTAVSBURG</a></li>
+                                <li><a href="/einzugsgebiete/kelkheim/">KELKHEIM</a></li>
+                                <li><a href="/einzugsgebiete/kelsterbach/">KELSTERBACH</a></li>
+                                <li><a href="/einzugsgebiete/morfelden-waldorf/">MÖRFELDEN-WALDORF</a></li>
+                                <li><a href="/einzugsgebiete/raunheim/">RAUNHEIM</a></li>
+                                <li><a href="/einzugsgebiete/russelsheim/">RÜSSELSHEIM</a></li>
+                                <li><a href="/einzugsgebiete/trebur/">TREBUR</a></li>
                             </ul>
                         </li>
                         <li class="menu-item"><a href="/nauheim/" class="menu-link">NAUHEIM</a></li>

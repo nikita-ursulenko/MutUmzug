@@ -144,6 +144,17 @@ return [
         '/assets/images/lagerhouse/umzug/harand.jpg' => 'Harald K. – Kunde aus Berlin',
     ],
 
+    '/lagerhaus/umzugsservice-frankfurt/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-frankfurt/most-frankfurt.png' => 'Frankfurt am Main Skyline am Abend – Panoramablick auf die Mainbrücken und die Skyline',
+    ],
+
+    '/einzugsgebiete/umzugsservice-frankfurt/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-frankfurt/most-frankfurt.png' => 'Frankfurt am Main Skyline am Abend – Panoramablick auf die Mainbrücken und die Skyline',
+        '/assets/images/einzugsgebiete/umzugsservice-frankfurt/function-most.png' => 'Umzugsservice Frankfurt – Professionelle Umzugsplanung und Organisation',
+        '/assets/images/einzugsgebiete/umzugsservice-frankfurt/box-frankfurt.png' => 'Umzugsservice Frankfurt – Professionelles Verpacken und Transport',
+        '/assets/images/einzugsgebiete/umzugsservice-frankfurt/relocare-box-frankfurt.png' => 'Umzugsservice Frankfurt – Vorteile und Leistungen',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
