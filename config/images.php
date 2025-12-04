@@ -190,6 +190,62 @@ return [
         '/assets/images/einzugsgebiete/umzugsservice-offenbach/relocare-box-offenbach.jpg' => 'Professioneller Umzugsservice in Offenbach mit modernem Equipment und erfahrenem Team',
     ],
 
+    '/einzugsgebiete/umzugsservice-oestrich-winkel/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-oestrich-winkel/most-oestrich-winkel.jpg' => 'Umzüge in Oestrich-Winkel – Professioneller Umzugsservice für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/umzugsservice-oestrich-winkel/function-oestrich-winkel.webp' => 'Umzugsunternehmen Wiesbaden – Professionelle Dienstleistungen für Umzugsservice Oestrich-Winkel',
+        '/assets/images/einzugsgebiete/umzugsservice-oestrich-winkel/box-oestrich-winkel.webp' => 'Umzugsservice Oestrich-Winkel – Zuverlässiger Service für Privat- und Gewerbeumzüge',
+        '/assets/images/einzugsgebiete/umzugsservice-oestrich-winkel/relocare-box-oestrich-winkel.jpg' => 'Professioneller Umzugsservice in Oestrich-Winkel mit modernem Equipment und erfahrenem Team',
+    ],
+
+    '/einzugsgebiete/umzugsservice-rudesheim/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-rudesheim/most-rudesheim.png' => 'Umzüge in Rüdesheim – Professioneller Umzugsservice für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/umzugsservice-rudesheim/function-rudesheim.png' => 'Umzugsunternehmen Wiesbaden – Professionelle Dienstleistungen für Umzugsservice Rüdesheim',
+        '/assets/images/einzugsgebiete/umzugsservice-rudesheim/box-rudesheim.png' => 'Umzugsservice Rüdesheim – Zuverlässiger Service für Privat- und Gewerbeumzüge',
+        '/assets/images/einzugsgebiete/umzugsservice-rudesheim/relocare-box-rudesheim.png' => 'Professioneller Umzugsservice in Rüdesheim mit modernem Equipment und erfahrenem Team',
+    ],
+
+    '/einzugsgebiete/umzugsservice-schlangenbad/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-schlangenbad/most-schlangenbad.png' => 'Umzüge in Schlangenbad – Professioneller Umzugsservice für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/umzugsservice-schlangenbad/function-schlangenbad.png' => 'Umzugsunternehmen Wiesbaden – Professionelle Dienstleistungen für Umzugsservice Schlangenbad',
+        '/assets/images/einzugsgebiete/umzugsservice-schlangenbad/box-schlangenbad.png' => 'Umzugsservice Schlangenbad – Zuverlässiger Service für Privat- und Gewerbeumzüge',
+        '/assets/images/einzugsgebiete/umzugsservice-schlangenbad/relocare-box-schlangenbad.png' => 'Professioneller Umzugsservice in Schlangenbad mit modernem Equipment und erfahrenem Team',
+    ],
+
+    '/einzugsgebiete/umzugsservice-mainz-2/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-mainz-2/most-mainz-2.png' => 'Sicherer und effizienter Möbeltransport in Wiesbaden für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/umzugsservice-mainz-2/function-mainz-2.jpg' => 'Professioneller Umzugsservice Mainz – Umzugsplanung und Durchführung',
+        '/assets/images/einzugsgebiete/umzugsservice-mainz-2/box-mainz-2.jpg' => 'Umzugsservice Mainz für Privat- und Firmenkunden',
+        '/assets/images/einzugsgebiete/umzugsservice-mainz-2/relocare-box-mainz-2.jpg' => 'Top Vorteile des Umzugsservice Mainz',
+    ],
+
+    '/einzugsgebiete/umzugsservice-idstein/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-idstein/most-idstein.jpg' => 'Umzugsservice Idstein – Professioneller Service für Umzüge in Idstein und Umgebung',
+        '/assets/images/einzugsgebiete/umzugsservice-idstein/function-idstein.png' => 'Professionelle Dienstleistungen für Möbeltransport in Mainz und Umgebung',
+        '/assets/images/einzugsgebiete/umzugsservice-idstein/box-idstein.png' => 'Umzugs- und Möbeltransport-Service in Mainz für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/umzugsservice-idstein/relocare-box-idstein.png' => 'Möbeltransport in Mainz mit höchster Sorgfalt und modernem Equipment',
+    ],
+
+    '/einzugsgebiete/umzugsservice-gros-gerau/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-gros-gerau/most-gros-gerau.png' => 'Sicherer und effizienter Möbeltransport in Wiesbaden für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/umzugsservice-gros-gerau/function-gros-gerau.png' => 'Professionelle Dienstleistungen für Möbeltransport in Wiesbaden und Umgebung',
+        '/assets/images/einzugsgebiete/umzugsservice-gros-gerau/box-gros-gerau.png' => 'Umzugs- und Möbeltransport-Service in Wiesbaden für private und geschäftliche Transporte',
+        '/assets/images/einzugsgebiete/umzugsservice-gros-gerau/relocare-box-gros-gerau.png' => 'Möbeltransport in Wiesbaden mit modernem Equipment und erfahrenem Team',
+    ],
+
+    '/einzugsgebiete/eschborn/' => [
+        '/assets/images/einzugsgebiete/eschborn/most-eschborn.png' => 'Professioneller Umzugsservice in Frankfurt für private und geschäftliche Umzüge',
+        '/assets/images/einzugsgebiete/eschborn/function-eschborn.png' => 'Sicherer und effizienter Umzugsservice in Frankfurt mit erfahrenem Team',
+        '/assets/images/einzugsgebiete/eschborn/box-eschborn.png' => 'Maßgeschneiderter Umzugsservice in Frankfurt für Haushalte und Unternehmen',
+        '/assets/images/einzugsgebiete/eschborn/relocare-box-eschborn.png' => 'Top Vorteile des Umzugsservice Eschborn',
+    ],
+
+    '/einzugsgebiete/florsheim/' => [
+        '/assets/images/einzugsgebiete/florsheim/most-florsheim.png' => 'Professioneller Umzugsservice in Frankfurt für private und geschäftliche Umzüge',
+        '/assets/images/einzugsgebiete/florsheim/function-florsheim.png' => 'Sicherer und effizienter Umzugsservice in Frankfurt mit erfahrenem Team',
+        '/assets/images/einzugsgebiete/florsheim/box-florsheim.png' => 'Maßgeschneiderter Umzugsservice in Frankfurt für Haushalte und Unternehmen',
+        '/assets/images/einzugsgebiete/florsheim/relocare-box-florsheim.png' => 'Vorteile des Umzugsservice Flörsheim',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',

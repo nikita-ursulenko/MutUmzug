@@ -155,5 +155,61 @@ return [
         'description' => 'Umzugsservice Offenbach mit MUT Umzüge & Transport. Maßgeschneiderte Lösungen für private und gewerbliche Umzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden.',
         'keywords' => 'Umzugsservice Offenbach, Umzug Offenbach, Umzugsunternehmen Offenbach, Privatumzug Offenbach, Gewerbeumzug Offenbach, Seniorenumzug Offenbach, Umzugsplanung Offenbach, Umzugspreise Offenbach'
     ],
+
+    // Страница "Umzugsservice Oestrich-Winkel" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-oestrich-winkel/' => [
+        'title' => 'Umzugsservice Oestrich-Winkel – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Oestrich-Winkel mit MUT Umzüge & Transport. Maßgeschneiderte Lösungen für private und gewerbliche Umzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für einen stressfreien Umzug im Rheingau.',
+        'keywords' => 'Umzugsservice Oestrich-Winkel, Umzug Oestrich-Winkel, Umzugsunternehmen Oestrich-Winkel, Privatumzug Oestrich-Winkel, Gewerbeumzug Oestrich-Winkel, Seniorenumzug Oestrich-Winkel, Umzugsplanung Oestrich-Winkel, Umzugspreise Oestrich-Winkel'
+    ],
+
+    // Страница "Umzugsservice Rüdesheim" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-rudesheim/' => [
+        'title' => 'Umzugsservice Rüdesheim – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Rüdesheim mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Firmenumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für reibungslose Umzüge in Rüdesheim und der Region.',
+        'keywords' => 'Umzugsservice Rüdesheim, Umzug Rüdesheim, Umzugsunternehmen Rüdesheim, Privatumzug Rüdesheim, Gewerbeumzug Rüdesheim, Seniorenumzug Rüdesheim, Umzugsplanung Rüdesheim, Umzugspreise Rüdesheim'
+    ],
+
+    // Страница "Umzugsservice Schlangenbad" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-schlangenbad/' => [
+        'title' => 'Umzugsservice Schlangenbad – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Schlangenbad mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Firmenumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden.',
+        'keywords' => 'Umzugsservice Schlangenbad, Umzug Schlangenbad, Umzugsunternehmen Schlangenbad, Privatumzug Schlangenbad, Gewerbeumzug Schlangenbad, Seniorenumzug Schlangenbad, Umzugsplanung Schlangenbad, Umzugspreise Schlangenbad'
+    ],
+
+    // Страница "Umzugsservice Mainz-2" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-mainz-2/' => [
+        'title' => 'Umzugsservice Mainz – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Mainz mit MUT Umzüge & Transport. Maßgeschneiderte Lösungen für private und gewerbliche Umzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden.',
+        'keywords' => 'Umzugsservice Mainz, Umzug Mainz, Umzugsunternehmen Mainz, Privatumzug Mainz, Gewerbeumzug Mainz, Seniorenumzug Mainz, Umzugsplanung Mainz, Umzugspreise Mainz'
+    ],
+
+    // Страница "Umzugsservice Idstein" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-idstein/' => [
+        'title' => 'Umzugsservice Idstein – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Idstein mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Firmenumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden.',
+        'keywords' => 'Umzugsservice Idstein, Umzug Idstein, Umzugsunternehmen Idstein, Privatumzug Idstein, Gewerbeumzug Idstein, Seniorenumzug Idstein, Umzugsplanung Idstein, Umzugspreise Idstein'
+    ],
+
+    // Страница "Umzugsservice Groß-Gerau" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-gros-gerau/' => [
+        'title' => 'Umzugsservice Groß-Gerau – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Groß-Gerau mit MUT Umzüge & Transport. Maßgeschneiderte Lösungen für Privat- und Gewerbeumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für stressfreie Umzüge in Groß-Gerau und Umgebung.',
+        'keywords' => 'Umzugsservice Groß-Gerau, Umzug Groß-Gerau, Umzugsunternehmen Groß-Gerau, Privatumzug Groß-Gerau, Gewerbeumzug Groß-Gerau, Seniorenumzug Groß-Gerau, Umzugsplanung Groß-Gerau, Umzugspreise Groß-Gerau'
+    ],
+
+    // Страница "Umzugsservice Eschborn" (Einzugsgebiete)
+    '/einzugsgebiete/eschborn/' => [
+        'title' => 'Umzugsservice Eschborn – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Eschborn mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Gewerbeumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für stressfreie Umzüge in Eschborn.',
+        'keywords' => 'Umzugsservice Eschborn, Umzug Eschborn, Umzugsunternehmen Eschborn, Privatumzug Eschborn, Gewerbeumzug Eschborn, Seniorenumzug Eschborn, Umzugsplanung Eschborn, Umzugspreise Eschborn'
+    ],
+
+    // Страница "Umzugsservice Flörsheim" (Einzugsgebiete)
+    '/einzugsgebiete/florsheim/' => [
+        'title' => 'Umzugsservice Flörsheim – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Flörsheim mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Gewerbeumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für sorgenfreie Umzüge in Flörsheim.',
+        'keywords' => 'Umzugsservice Flörsheim, Umzug Flörsheim, Umzugsunternehmen Flörsheim, Privatumzug Flörsheim, Gewerbeumzug Flörsheim, Seniorenumzug Flörsheim, Umzugsplanung Flörsheim, Umzugspreise Flörsheim'
+    ],
 ];
 
