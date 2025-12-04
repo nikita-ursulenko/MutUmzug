@@ -169,6 +169,13 @@ return [
         '/assets/images/einzugsgebiete/umzugsservice-in-wiesbaden/relocare-box-wiesbaden.png' => 'Zuverlässiger Umzugsservice in Wiesbaden für Haushalte und Unternehmen',
     ],
 
+    '/einzugsgebiete/moebeltransport-mainz/' => [
+        '/assets/images/einzugsgebiete/moebeltransport-mainz/most-mainz.jpg' => 'Möbeltransport Mainz – Professioneller Umzugs- und Möbeltransportservice',
+        '/assets/images/einzugsgebiete/moebeltransport-mainz/function-mainz.png' => 'Professionelle Dienstleistungen für Möbeltransport in Mainz und Umgebung',
+        '/assets/images/einzugsgebiete/moebeltransport-mainz/box-mainz.png' => 'Umzugs- und Möbeltransport-Service in Mainz für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/moebeltransport-mainz/relocare-box-mainz.png' => 'Möbeltransport in Mainz mit höchster Sorgfalt und modernem Equipment',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',

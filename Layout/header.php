@@ -51,7 +51,7 @@ require_once __DIR__ . '/../components/Image.php';
                                     <li><a href="/einzugsgebiete/umzugsservice-frankfurt/">FRANKFURT</a></li>
                                     <li><a href="/einzugsgebiete/umzugsservice-mainz/">MAINZ</a></li>
                                     <li><a href="/einzugsgebiete/umzugsservice-in-wiesbaden/">WIESBADEN</a></li>
-                                    <li><a href="/einzugsgebiete/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
+                                    <li><a href="/einzugsgebiete/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
                                     <li><a href="/einzugsgebiete/moebeltransport-wiesbaden/">MÖBELTRANSPORT WIESBADEN</a></li>
                                     <li><a href="/einzugsgebiete/umzugsservice-offenbach/">UMZUGSSERVICE OFFENBACH</a></li>
                                     <li><a href="/einzugsgebiete/umzugsservice-oestrich-winkel/">UMZUGSSERVICE OESTRICH-WINKEL</a></li>
@@ -111,7 +111,7 @@ require_once __DIR__ . '/../components/Image.php';
                                 <li><a href="/einzugsgebiete/umzugsservice-frankfurt/">FRANKFURT</a></li>
                                 <li><a href="/einzugsgebiete/umzugsservice-mainz/">MAINZ</a></li>
                                 <li><a href="/einzugsgebiete/umzugsservice-in-wiesbaden/">WIESBADEN</a></li>
-                                <li><a href="/einzugsgebiete/umzuege-in-wiesbaden-2-2/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
+                                <li><a href="/einzugsgebiete/moebeltransport-mainz/">MÖBELTRANSPORT MAINZ</a></li>
                                 <li><a href="/einzugsgebiete/moebeltransport-wiesbaden/">MÖBELTRANSPORT WIESBADEN</a></li>
                                 <li><a href="/einzugsgebiete/umzugsservice-offenbach/">UMZUGSSERVICE OFFENBACH</a></li>
                                 <li><a href="/einzugsgebiete/umzugsservice-oestrich-winkel/">UMZUGSSERVICE OESTRICH-WINKEL</a></li>

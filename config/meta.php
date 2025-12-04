@@ -134,5 +134,12 @@ return [
         'description' => 'Ihr zuverlässiger Umzugsservice in Wiesbaden. Ob Privatumzug oder Firmenumzug – MUT Umzüge & Transport bietet professionelle Umzugshilfe für jeden Bedarf. Transparente Umzugskosten und reibungsloser Ablauf.',
         'keywords' => 'Umzugsservice Wiesbaden, Umzug Wiesbaden, Umzugsunternehmen Wiesbaden, Privatumzug Wiesbaden, Firmenumzug Wiesbaden, Umzugskosten Wiesbaden, Umzugshilfe Wiesbaden'
     ],
+
+    // Страница "Möbeltransport Mainz" (Einzugsgebiete)
+    '/einzugsgebiete/moebeltransport-mainz/' => [
+        'title' => 'Möbeltransport Mainz – MUT Umzüge & Transport',
+        'description' => 'Möbeltransport Mainz mit MUT Umzüge & Transport. Zuverlässiger Möbeltransportservice für schwere Möbel, Beiladungen oder Umzugstransporter mieten. Professioneller Service aus Wiesbaden.',
+        'keywords' => 'Möbeltransport Mainz, Möbeltransportservice Mainz, Transport schwere Möbel, Beiladung Mainz, Umzugstransporter mieten Mainz, Umzugsunternehmen Mainz'
+    ],
 ];
 
