@@ -141,5 +141,19 @@ return [
         'description' => 'Möbeltransport Mainz mit MUT Umzüge & Transport. Zuverlässiger Möbeltransportservice für schwere Möbel, Beiladungen oder Umzugstransporter mieten. Professioneller Service aus Wiesbaden.',
         'keywords' => 'Möbeltransport Mainz, Möbeltransportservice Mainz, Transport schwere Möbel, Beiladung Mainz, Umzugstransporter mieten Mainz, Umzugsunternehmen Mainz'
     ],
+
+    // Страница "Möbeltransport Wiesbaden" (Einzugsgebiete)
+    '/einzugsgebiete/moebeltransport-wiesbaden/' => [
+        'title' => 'Möbeltransport Wiesbaden – MUT Umzüge & Transport',
+        'description' => 'Möbeltransport Wiesbaden mit MUT Umzüge. Zuverlässiger Partner für Umzüge mit Transportservice, Möbelspedition, Spezialtransporte und Expressversand. Professioneller Service aus Wiesbaden.',
+        'keywords' => 'Möbeltransport Wiesbaden, Möbeltransportservice Wiesbaden, Möbelspedition Wiesbaden, Spezialtransport Wiesbaden, Expressversand Wiesbaden, Umzugsunternehmen Wiesbaden'
+    ],
+
+    // Страница "Umzugsservice Offenbach" (Einzugsgebiete)
+    '/einzugsgebiete/umzugsservice-offenbach/' => [
+        'title' => 'Umzugsservice Offenbach – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Offenbach mit MUT Umzüge & Transport. Maßgeschneiderte Lösungen für private und gewerbliche Umzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden.',
+        'keywords' => 'Umzugsservice Offenbach, Umzug Offenbach, Umzugsunternehmen Offenbach, Privatumzug Offenbach, Gewerbeumzug Offenbach, Seniorenumzug Offenbach, Umzugsplanung Offenbach, Umzugspreise Offenbach'
+    ],
 ];
 

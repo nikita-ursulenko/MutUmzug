@@ -176,6 +176,20 @@ return [
         '/assets/images/einzugsgebiete/moebeltransport-mainz/relocare-box-mainz.png' => 'Möbeltransport in Mainz mit höchster Sorgfalt und modernem Equipment',
     ],
 
+    '/einzugsgebiete/moebeltransport-wiesbaden/' => [
+        '/assets/images/einzugsgebiete/moebeltransport-wiesbaden/most-wiesbaden.png' => 'Sicherer und effizienter Möbeltransport in Wiesbaden für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/moebeltransport-wiesbaden/function-wiesbaden.png' => 'Professionelle Dienstleistungen für Möbeltransport in Wiesbaden und Umgebung',
+        '/assets/images/einzugsgebiete/moebeltransport-wiesbaden/box-wiesbaden.png' => 'Umzugs- und Möbeltransport-Service in Wiesbaden für private und geschäftliche Transporte',
+        '/assets/images/einzugsgebiete/moebeltransport-wiesbaden/relocare-box-wiesbaden.png' => 'Möbeltransport in Wiesbaden mit modernem Equipment und erfahrenem Team',
+    ],
+
+    '/einzugsgebiete/umzugsservice-offenbach/' => [
+        '/assets/images/einzugsgebiete/umzugsservice-offenbach/most-offenbach.jpg' => 'Umzüge in Offenbach – Professioneller Umzugsservice für Privat- und Geschäftskunden',
+        '/assets/images/einzugsgebiete/umzugsservice-offenbach/function-offenbach.webp' => 'Umzugsunternehmen Wiesbaden – Professionelle Dienstleistungen für Umzugsservice Offenbach',
+        '/assets/images/einzugsgebiete/umzugsservice-offenbach/box-offenbach.jpeg' => 'Umzugsservice Offenbach – Zuverlässiger Service für Privat- und Gewerbeumzüge',
+        '/assets/images/einzugsgebiete/umzugsservice-offenbach/relocare-box-offenbach.jpg' => 'Professioneller Umzugsservice in Offenbach mit modernem Equipment und erfahrenem Team',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
