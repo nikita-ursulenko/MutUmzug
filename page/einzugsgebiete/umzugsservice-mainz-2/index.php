@@ -159,7 +159,7 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- Reviews Section -->
     <?= Reviews::render(
-        'Rezensionen',
+        '',
         null,
         [
             [

@@ -180,7 +180,7 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- Reviews Section -->
     <?= Reviews::render(
-        'Rezensionen',
+        '',
         'Lesen Sie, was unsere Kunden über ihren Umzug mit MUT Umzüge berichten, und überzeugen Sie sich von unserem zuverlässigen Service.',
         [
             [

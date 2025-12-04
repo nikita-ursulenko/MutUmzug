@@ -124,42 +124,87 @@ require_once $rootDir . '/Layout/header.php';
         ]
     ); ?>
 
-    <!-- Advantages Section -->
-    <?= Advantages::render(
-        'Vorteile unserer Leistungen',
-        null,
-        [
-            [
-                'icon' => '/assets/images/main/svg/delivery.svg',
-                'title' => 'Fachgerechter Transport',
-                'text' => 'Sicherer und sorgfältiger Transport Ihrer Möbel, Elektrogeräte & Wertgegenstände durch erfahrene Profis.'
-            ],
-            [
-                'icon' => '/assets/images/main/svg/contact.svg',
-                'title' => 'Versicherungsschutz inklusive',
-                'text' => 'Ihre Möbel und Habseligkeiten sind während des gesamten Umzugs versichert – für Ihre Sicherheit.'
-            ],
-            [
-                'icon' => '/assets/images/main/svg/angebot.svg',
-                'title' => 'Steuerfrei Umziehen',
-                'text' => 'NATO- und US-Soldaten profitieren von steuerfreien Umzügen durch VAT-Formular-Unterstützung.'
-            ]
-        ],
-        [
-            'text' => 'Angebot anfragen',
-            'href' => '/kontakt/',
-            'color' => 'primary'
-        ],
-        [
-            'section_class' => 'advantages-section',
-            'background_color' => '#f2f5f7'
-        ]
-    );
-    ?>
+
+
+    <!-- Advantages Section - All 5 blocks -->
+    <section class="advantages-section advantages-full-section">
+        <div class="container" style="text-align: center;">
+            <div style="max-width: 70%; margin: 0 auto;">
+
+                <h2 class="">Ihre Vorteile mit dem Umzugsservice Eschborn von MUT Umzüge & Transport</h2>
+                <br>
+                <p>Unser Team steht für Qualität, Zuverlässigkeit und einen serviceorientierten Ablauf. Die wichtigsten Pluspunkte im Überblick:</p>
+                <br>
+            </div>
+            <!-- First Row - 3 blocks -->
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="process-icon">
+                        <?= Image::render('/assets/images/main/svg/angebot.svg'); ?>
+                    </div>
+                    <h3 class="process-title">Detaillierte Umzugsplanung</h3>
+                    <p class="process-description">exakt zugeschnitten auf Ihre Bedürfnisse</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon">
+                        <?= Image::render('/assets/images/main/svg/contact.svg'); ?>
+                    </div>
+                    <h3 class="process-title">Faire und transparente Preise</h3>
+                    <p class="process-description">keine versteckten Kosten</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon">
+                        <?= Image::render('/assets/images/main/svg/delivery.svg'); ?>
+                    </div>
+                    <h3 class="process-title">Zuverlässiges</h3>
+                    <p class="process-description">Team mit langjähriger Erfahrung</p>
+                </div>
+            </div>
+
+            <!-- Second Row - 2 blocks -->
+            <div class="advantages-bottom-wrapper">
+                <div class="advantages-bottom-margin">
+                    <div class="advantages-bottom-card">
+                        <div class="advantages-bottom-content">
+                            <div class="advantages-bottom-icon-wrapper">
+                                <div class="advantages-bottom-icon">
+                                    <?= Image::render('/assets/images/main/svg/angebot.svg'); ?>
+                                </div>
+                            </div>
+                            <div class="advantages-bottom-text-wrapper">
+                                <h3 class="advantages-bottom-title">Sicherer Transport</h3>
+                                <p class="advantages-bottom-description">inklusive Verpackungsmaterial und Versicherung</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="advantages-bottom-margin">
+                    <div class="advantages-bottom-card">
+                        <div class="advantages-bottom-content">
+                            <div class="advantages-bottom-icon-wrapper">
+                                <div class="advantages-bottom-icon">
+                                    <?= Image::render('/assets/images/main/svg/delivery.svg'); ?>
+                                </div>
+                            </div>
+                            <div class="advantages-bottom-text-wrapper">
+                                <h3 class="advantages-bottom-title">VAT-Form-Unterstützung für US- und NATO-Angehörige –</h3>
+                                <p class="advantages-bottom-description">steuerfrei umziehen</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Button at the bottom -->
+            <div class="process-cta">
+                <?= Button::render('Angebot anfragen', '/kontakt/', 'primary'); ?>
+            </div>
+        </div>
+    </section>
 
     <!-- Reviews Section -->
     <?= Reviews::render(
-        'Rezensionen',
+        '',
         null,
         [
             [

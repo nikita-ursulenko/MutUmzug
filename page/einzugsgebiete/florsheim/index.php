@@ -22,8 +22,8 @@ require_once $rootDir . '/Layout/header.php';
 <main class="main-content">
     <!-- Hero Section -->
     <?= HeroSectionWhite::render(
-        'Umzugsservice Flörsheim – Ihr Partner für Umzüge in Flörsheim und Umgebung',
-        'Mit unserem <strong>Umzugsservice Flörsheim</strong> bieten wir Ihnen individuelle Lösungen für Privat- und Firmenumzüge. Ob Seniorenumzug, detaillierte Umzugsplanung oder das Vergleichen von Umzugspreisen – <strong>MUT Umzüge & Transport aus Wiesbaden</strong> ist Ihr professioneller Partner für reibungslose Umzüge in Flörsheim und der Region.',
+        'Umzugsservice Flörsheim – Ihr zuverlässiger Partner für sorgenfreie Umzüge',
+        'Sie planen einen Umzug in Flörsheim oder Umgebung? Mit dem <strong>Umzugsservice Flörsheim</strong> von <strong>MUT Umzüge & Transport</strong> sind Sie bestens beraten – ob privat oder gewerblich. Wir bieten Ihnen individuelle Lösungen für jeden Umzugswunsch – professionell, flexibel und zum fairen Preis.',
         [
             'ratings' => [
                 '/assets/images/main/svg/myhammer-bewertung.svg',
@@ -39,11 +39,11 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- Content Section -->
     <?= AlternatingSection::render(
-        'Alles über den Umzugsservice Flörsheim',
+        'Rundum-Service für Ihren Umzug in Flörsheim',
         [
-            'Der Umzugsservice Flörsheim von MUT Umzüge & Transport bietet Ihnen alle Leistungen aus einer Hand – von der ersten Beratung über das Verpacken bis hin zum sicheren Transport. Ganz gleich, ob Sie als Privatperson in einen neuen Wohnraum ziehen oder als Unternehmen einen Standortwechsel planen, wir begleiten Sie Schritt für Schritt.',
-            'Für Unternehmen entwickeln wir maßgeschneiderte Konzepte, um Geschäftsunterbrechungen beim Gewerbeumzug zu minimieren. Bei einem Seniorenumzug legen wir besonderen Wert auf Sensibilität und Vertrauen. Sie profitieren zudem davon, dass wir Ihnen helfen, Umzugspreise zu vergleichen – für maximale Transparenz ohne versteckte Kosten.',
-            'Unser Umzugsservice ist nicht nur in Flörsheim, sondern auch in umliegenden Ortschaften wie Geisenheim, Eltville, Oestrich-Winkel und dem Rheingau aktiv. Verlassen Sie sich auf Erfahrung, Verlässlichkeit und faire Preise – mit MUT Umzüge & Transport an Ihrer Seite.'
+            'Mit unserem erfahrenen Team begleiten wir Sie durch alle Phasen Ihres Umzugs: von der ersten Planung über die Organisation bis hin zum sicheren Transport Ihres Inventars. Dabei spielt es keine Rolle, ob Sie als Privatperson, Unternehmen oder Senior umziehen – wir passen unseren Service an Ihre Anforderungen an.',
+            'Auch bei Seniorenumzügen stehen wir Ihnen mit viel Einfühlungsvermögen und Geduld zur Seite. Für Gewerbekunden entwickeln wir maßgeschneiderte Konzepte, damit Ihr Geschäftsbetrieb möglichst unterbrechungsfrei weiterlaufen kann.',
+            'Ein besonderes Plus: Wir helfen Ihnen dabei, Umzugskosten transparent zu vergleichen, damit Sie von Anfang an Klarheit über Ihre Investition haben – ganz ohne versteckte Gebühren.'
         ],
         '/assets/images/einzugsgebiete/florsheim/most-florsheim.png',
         'left',
@@ -55,10 +55,10 @@ require_once $rootDir . '/Layout/header.php';
             'title_class' => 'europa-umzug-section-title',
             'text_class' => 'europa-umzug-about-text',
             'list' => [
-                'Individuelle Umzugslösungen – lokal & deutschlandweit',
-                'Fachgerechter Transport empfindlicher Güter',
-                'Erfahrenes Team für Planung & Durchführung',
-                'Kurzfristige Termine & flexible Organisation'
+                'Individuelle Umzugslösungen – für Privatpersonen, Senioren, Firmen und internationale Umzüge',
+                'Sicherer Transport von Möbeln, Technik, Akten & sensiblen Gegenständen',
+                'Flexibilität & kurzfristige Einsatzbereitschaft, auch bei speziellen Anforderungen',
+                'Kompetente Beratung & professionelle Durchführung durch erfahrene Umzugshelfer'
             ],
             'list_class' => 'europa-umzug-features-list'
         ]
@@ -66,10 +66,11 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- How It Works Section -->
     <?= AlternatingSection::render(
-        'So funktioniert unser Umzugsservice in Flörsheim',
+        'So läuft Ihr Umzug mit MUT Umzüge & Transport in Flörsheim ab',
         [
-            'Mit MUT Umzüge & Transport starten Sie stressfrei in Ihr neues Zuhause oder Büro. Unser Umzugsservice Flörsheim beginnt mit einer persönlichen Beratung und einer präzisen Planung. Wir erstellen mit Ihnen einen individuellen Umzugsplan: von Umzugsdatum über Materialeinsatz bis zur Anzahl der Helfer.',
-            'Für Seniorenumzüge nehmen wir uns besonders viel Zeit und sorgen für einen ruhigen, sicheren Ablauf. Gewerbekunden profitieren von schneller Durchführung bei minimalen Ausfallzeiten. Nach der Planung folgt die fachgerechte Verpackung, Verladung und der sichere Transport Ihres Inventars. Natürlich helfen wir Ihnen auch dabei, Angebote und Umzugspreise zu vergleichen, damit Sie volle Kostentransparenz haben.'
+            'Bereits bei der ersten Kontaktaufnahme nehmen wir uns Zeit für Ihre Wünsche. Gemeinsam erstellen wir einen Umzugsplan, der exakt auf Ihren Zeitrahmen, das Umzugsvolumen und den Materialbedarf abgestimmt ist.',
+            'Ob <strong>Firmenumzug</strong>, bei dem Termintreue und Effizienz entscheidend sind, oder ein <strong>einfühlsamer Seniorenumzug</strong> – unser Team arbeitet zuverlässig und mit höchstem Respekt gegenüber Ihren persönlichen Anliegen.',
+            'Am Umzugstag kümmern wir uns um den kompletten Ablauf: sorgfältiges Verpacken, sicherer Transport, pünktliche Ankunft. Durch die Möglichkeit, <strong>Umzugspreise im Vorfeld zu vergleichen</strong>, haben Sie Ihre Kosten stets im Blick.'
         ],
         '/assets/images/einzugsgebiete/florsheim/function-florsheim.png',
         'right',
@@ -85,12 +86,11 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- Perfect For Section -->
     <?= AlternatingSection::render(
-        'Umzugsservice Flörsheim: Für Privatpersonen & Firmen',
+        'Für Privat- und Gewerbeumzüge in Flörsheim optimal aufgestellt',
         [
-            'Ob Eigenheim, Mietwohnung, Büro oder Ladenlokal – unser Umzugsservice in Flörsheim ist auf verschiedenste Anforderungen vorbereitet.',
-            'Für Privatkunden bieten wir besonders beim Seniorenumzug einen sensiblen, persönlichen Service, der auf Ihre Bedürfnisse eingeht.',
-            'Gewerbliche Umzüge realisieren wir so, dass der laufende Betrieb möglichst nicht gestört wird – mit durchdachter Planung, starker Logistik und termintreuer Ausführung.',
-            'Zusätzlich erhalten Sie transparente Preisangebote, damit Sie gut informiert Ihre Entscheidung treffen können.'
+            'Unsere Umzugsservices sind speziell darauf ausgelegt, <strong>den Bedürfnissen von privaten Haushalten und Unternehmen in Flörsheim gerecht zu werden</strong>. Ob Sie eine kleine Wohnung oder ein ganzes Bürogebäude umziehen möchten – wir finden die passende Lösung.',
+            'Für Senioren übernehmen wir auf Wunsch auch Zusatzleistungen wie das Ein- und Auspacken sowie das Möbelstellen am neuen Wohnort – mit größter Sorgfalt und Rücksichtnahme.',
+            'Gewerbekunden profitieren von strukturierter Planung und einer <strong>reibungslosen Umsetzung</strong>, damit Ihr Team schnell am neuen Standort arbeitsfähig ist.'
         ],
         '/assets/images/einzugsgebiete/florsheim/box-florsheim.png',
         'left',
@@ -104,62 +104,80 @@ require_once $rootDir . '/Layout/header.php';
         ]
     ); ?>
 
-    <!-- Benefits Section -->
-    <?= AlternatingSection::render(
-        'Ihre Vorteile mit MUT Umzüge & Transport in Flörsheim',
-        [
-            'Mit MUT Umzüge & Transport genießen Sie zahlreiche Vorteile, die Ihren Umzug in Flörsheim besonders angenehm und effizient gestalten. Unsere detaillierte Planung orientiert sich exakt an Ihren individuellen Wünschen – ganz gleich, ob es sich um einen privaten oder gewerblichen Umzug handelt. Dank des transparenten Preisvergleichs behalten Sie stets den Überblick über die Kosten und treffen fundierte Entscheidungen ohne böse Überraschungen.',
-            'Wir bieten Ihnen alle Leistungen aus einer Hand – vom Verpacken über den sicheren Transport bis hin zur Möbelmontage. Dabei arbeiten wir stets pünktlich, diskret und professionell, auch bei sensiblen Umzügen wie Seniorenumzügen oder Betriebsverlagerungen. Als regional verwurzeltes Unternehmen mit Sitz in Wiesbaden kennen wir die Gegebenheiten in Flörsheim und dem gesamten Rheingau bestens – das spart Zeit, Wege und Nerven.',
-            'Vertrauen Sie auf Erfahrung, Qualität und echte Kundennähe – für einen sorgenfreien Umzug mit persönlichem Service.'
-        ],
-        '/assets/images/einzugsgebiete/florsheim/relocare-box-florsheim.png',
-        'right',
-        [
-            'section_class' => 'europa-umzug-benefits-section',
-            'wrapper_class' => 'europa-umzug-benefits-wrapper',
-            'image_column_class' => 'europa-umzug-benefits-image-column',
-            'text_column_class' => 'europa-umzug-benefits-text-column',
-            'title_class' => 'europa-umzug-section-title',
-            'text_class' => 'europa-umzug-benefits-text'
-        ]
-    ); ?>
+    <!-- Advantages Section - All 5 blocks -->
+    <section class="advantages-section advantages-full-section">
+        <div class="container">
+            <h2 class="advantages-title">Ihre Vorteile mit dem Umzugsservice Flörsheim</h2>
+            
+            <!-- First Row - 3 blocks -->
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="process-icon">
+                        <?= Image::render('/assets/images/main/svg/angebot.svg'); ?>
+                    </div>
+                    <h3 class="process-title">Detaillierte Umzugsplanung</h3>
+                    <p class="process-description">exakt zugeschnitten auf Ihre Bedürfnisse</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon">
+                        <?= Image::render('/assets/images/main/svg/contact.svg'); ?>
+                    </div>
+                    <h3 class="process-title">Faire und transparente Preise</h3>
+                    <p class="process-description">keine versteckten Kosten</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon">
+                        <?= Image::render('/assets/images/main/svg/delivery.svg'); ?>
+                    </div>
+                    <h3 class="process-title">Zuverlässiges</h3>
+                    <p class="process-description">Team mit langjähriger Erfahrung</p>
+                </div>
+            </div>
 
-    <!-- Advantages Section -->
-    <?= Advantages::render(
-        'Vorteile unserer Leistungen',
-        null,
-        [
-            [
-                'icon' => '/assets/images/main/svg/delivery.svg',
-                'title' => 'Fachgerechter Transport',
-                'text' => 'Sicherer und sorgfältiger Transport Ihrer Möbel, Elektrogeräte & Wertgegenstände durch erfahrene Profis.'
-            ],
-            [
-                'icon' => '/assets/images/main/svg/contact.svg',
-                'title' => 'Versicherungsschutz inklusive',
-                'text' => 'Ihre Möbel und Habseligkeiten sind während des gesamten Umzugs versichert – für Ihre Sicherheit.'
-            ],
-            [
-                'icon' => '/assets/images/main/svg/angebot.svg',
-                'title' => 'Steuerfrei Umziehen',
-                'text' => 'NATO- und US-Soldaten profitieren von steuerfreien Umzügen durch VAT-Formular-Unterstützung.'
-            ]
-        ],
-        [
-            'text' => 'Angebot anfragen',
-            'href' => '/kontakt/',
-            'color' => 'primary'
-        ],
-        [
-            'section_class' => 'advantages-section',
-            'background_color' => '#f2f5f7'
-        ]
-    );
-    ?>
+            <!-- Second Row - 2 blocks -->
+            <div class="advantages-bottom-wrapper">
+                <div class="advantages-bottom-margin">
+                    <div class="advantages-bottom-card">
+                        <div class="advantages-bottom-content">
+                            <div class="advantages-bottom-icon-wrapper">
+                                <div class="advantages-bottom-icon">
+                                    <?= Image::render('/assets/images/main/svg/angebot.svg'); ?>
+                                </div>
+                            </div>
+                            <div class="advantages-bottom-text-wrapper">
+                                <h3 class="advantages-bottom-title">Sicherer Transport</h3>
+                                <p class="advantages-bottom-description">inklusive Verpackungsmaterial und Versicherung</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="advantages-bottom-margin">
+                    <div class="advantages-bottom-card">
+                        <div class="advantages-bottom-content">
+                            <div class="advantages-bottom-icon-wrapper">
+                                <div class="advantages-bottom-icon">
+                                    <?= Image::render('/assets/images/main/svg/delivery.svg'); ?>
+                                </div>
+                            </div>
+                            <div class="advantages-bottom-text-wrapper">
+                                <h3 class="advantages-bottom-title">VAT-Form-Unterstützung für US- und NATO-Angehörige –</h3>
+                                <p class="advantages-bottom-description">steuerfrei umziehen</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Button at the bottom -->
+            <div class="process-cta">
+                <?= Button::render('Angebot anfragen', '/kontakt/', 'primary'); ?>
+            </div>
+        </div>
+    </section>
 
     <!-- Reviews Section -->
     <?= Reviews::render(
-        'Rezensionen',
+        '',
         null,
         [
             [
@@ -184,48 +202,48 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- FAQ Section -->
     <?= FAQ::render(
-        'FAQ zum Umzugsservice Flörsheim von MUT Umzüge & Transport',
+        'Häufige Fragen zum Umzug in Flörsheim',
         null,
         [
             [
-                'question' => 'Wie lange im Voraus sollte ich meinen Umzug planen?',
-                'answer' => 'Idealerweise sollten Sie Ihren Umzug 4–6 Wochen im Voraus planen, damit ausreichend Zeit für die Organisation, Terminabsprachen und mögliche Behördengänge bleibt. Kurzfristige Umzüge sind aber auch möglich – sprechen Sie uns einfach an.'
+                'question' => 'Was beinhaltet der Umzugsservice Flörsheim von MUT Umzüge & Transport?',
+                'answer' => 'Unser Umzugsservice Flörsheim umfasst alles, was Sie für einen reibungslosen Umzug benötigen. Von der Umzugsplanung bis zum sicheren Transport Ihrer Möbel und Kisten – wir kümmern uns um jeden Schritt, egal ob es sich um einen Gewerbeumzug oder einen Seniorenumzug handelt.'
             ],
             [
-                'question' => 'Können kurzfristige Umzüge organisiert werden?',
-                'answer' => 'Ja, wir bieten auch kurzfristige Umzugslösungen an. Dank unseres flexiblen Teams und klarer Strukturen können wir in vielen Fällen auch sehr kurzfristige Umzüge realisieren – je nach Kapazität.'
+                'question' => 'Wie kann ich die Umzugspreise vergleichen?',
+                'answer' => 'Mit MUT Umzüge & Transport können Sie ganz einfach Umzugspreise vergleichen. Wir bieten transparente Angebote, die es Ihnen ermöglichen, die besten Preise für den gewünschten Service zu finden, ohne versteckte Kosten.'
             ],
             [
-                'question' => 'Wie läuft ein Seniorenumzug ab?',
-                'answer' => 'Ein Seniorenumzug erfolgt bei uns besonders rücksichtsvoll und mit viel Feingefühl. Wir übernehmen auf Wunsch die komplette Organisation, den Abbau, Verpackungsarbeiten, Transport und Aufbau – damit sich Senioren sicher und begleitet fühlen.'
+                'question' => 'Was muss ich bei einem Gewerbeumzug beachten?',
+                'answer' => 'Bei einem Gewerbeumzug ist es besonders wichtig, dass der Umzug schnell und effizient durchgeführt wird, um die Geschäftsabläufe nicht unnötig zu stören. MUT Umzüge & Transport hilft Ihnen bei der Umzugsplanung und sorgt für einen reibungslosen Übergang.'
             ],
             [
-                'question' => 'Welche Leistungen sind im Preis enthalten?',
-                'answer' => 'In unseren Angeboten sind Beratung, Umzugsplanung, Transport, Be- und Entladen sowie die gesetzliche Versicherung enthalten. Zusätzliche Leistungen wie Verpackungsmaterial oder Montageservice können individuell ergänzt werden.'
+                'question' => 'Wie läuft ein Seniorenumzug mit MUT Umzüge & Transport ab?',
+                'answer' => 'Ein Seniorenumzug erfordert besondere Sorgfalt. Wir kümmern uns um alles – vom sicheren Verpacken bis hin zum Transport. Unser Team ist auf den behutsamen Umgang mit den Habseligkeiten älterer Menschen spezialisiert.'
             ],
             [
-                'question' => 'Was kostet ein Umzug in Flörsheim?',
-                'answer' => 'Die Kosten hängen von Umfang, Entfernung, Stockwerk, Sonderwünschen und Aufwand ab. Nach einem kurzen Beratungsgespräch erstellen wir Ihnen ein transparentes, unverbindliches Angebot – zugeschnitten auf Ihre Anforderungen.'
+                'question' => 'Was ist in der Umzugsplanung enthalten?',
+                'answer' => 'Die Umzugsplanung bei MUT Umzüge & Transport umfasst die genaue Planung des Umzugsablaufs. Wir besprechen Ihre Wünsche, den Zeitrahmen und alles, was für einen erfolgreichen Umzug notwendig ist, damit keine Details übersehen werden.'
             ],
             [
-                'question' => 'Wie funktioniert der Preisvergleich?',
-                'answer' => 'Wir helfen Ihnen, verschiedene Leistungsangebote und Umzugspreise transparent zu vergleichen. Dabei beraten wir Sie, welche Leistungen Sie wirklich benötigen – ohne versteckte Kosten oder unnötige Zusatzposten.'
+                'question' => 'Bieten Sie auch eine Umzugsberatung an?',
+                'answer' => 'Ja, wir bieten Ihnen eine umfassende Umzugsberatung. Dabei helfen wir Ihnen, die besten Entscheidungen für Ihren Umzugsservice Flörsheim zu treffen, sei es bei der Auswahl des richtigen Datums oder bei der Umzugsplanung.'
             ],
             [
-                'question' => 'Kann ich Umzugskartons über Sie beziehen?',
-                'answer' => 'Ja, wir bieten stabile Umzugskartons, Kleiderboxen und Verpackungsmaterialien zur Miete oder zum Kauf an. Auf Wunsch liefern wir sie rechtzeitig vor dem Umzug zu Ihnen nach Hause.'
+                'question' => 'Kann ich den Umzug auch kurzfristig buchen?',
+                'answer' => 'Ja, wir bieten auch kurzfristige Termine für Ihren Umzugsservice Flörsheim an. Kontaktieren Sie uns einfach, und wir finden eine Lösung, die zu Ihrem Zeitplan passt, auch wenn der Umzug dringend ansteht.'
             ],
             [
-                'question' => 'Gibt es einen Ein- und Auspackservice?',
-                'answer' => 'Gerne übernehmen wir das Ein- und Auspacken Ihrer Möbel, Kleidung und Haushaltsgegenstände – sorgfältig, strukturiert und sicher. Dieser Service ist besonders bei Seniorenumzügen oder beruflich stark eingebundenen Personen beliebt.'
+                'question' => 'Wie viele Umzugshelfer benötige ich?',
+                'answer' => 'Die Anzahl der Umzugshelfer hängt vom Umfang des Umzugs ab. Bei einem Gewerbeumzug oder einem größeren Umzug planen wir die optimale Anzahl an Helfern in der Umzugsplanung, um den Umzug schnell und effizient durchzuführen.'
             ],
             [
-                'question' => 'Ist mein Hab und Gut versichert?',
-                'answer' => 'Ja, Ihre Umzugsgüter sind bei uns während Transport und Handling gesetzlich versichert. Auf Wunsch bieten wir zusätzliche Versicherungen für besonders wertvolle oder empfindliche Gegenstände an.'
+                'question' => 'Gibt es eine Mindestbuchungsdauer für den Umzugsservice Flörsheim?',
+                'answer' => 'Es gibt keine Mindestbuchungsdauer für unseren Umzugsservice Flörsheim, aber je früher Sie uns buchen, desto besser können wir Ihnen bei der Planung und den Preisen entgegenkommen. Wir bieten flexible Zeitrahmen, die Ihren Anforderungen entsprechen.'
             ],
             [
-                'question' => 'Gibt es spezielle Angebote für Firmenumzüge?',
-                'answer' => 'Ja, wir bieten individuelle Konzepte für Gewerbeumzüge, inklusive Abend- oder Wochenendumzügen, um Ausfallzeiten zu minimieren. Unsere Lösungen sind flexibel, effizient und auf Ihr Geschäft abgestimmt.'
+                'question' => 'Was passiert, wenn während des Umzugs Schäden auftreten?',
+                'answer' => 'Unsere erfahrenen Mitarbeiter sorgen dafür, dass während des Umzugsservice Flörsheim keine Schäden entstehen. Sollte dennoch etwas zu Bruch gehen, ist unser Unternehmen versichert, sodass Sie sich keine Sorgen machen müssen.'
             ]
         ],
         [
@@ -236,13 +254,13 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- Final CTA Section -->
     <?= FinalCTA::render(
-        'Jetzt Ihren Umzug mit MUT Umzüge & Transport in Flörsheim planen!',
+        'Jetzt kostenloses Angebot für Ihren Umzug in Flörsheim anfordern!',
         [
-            'Nutzen Sie unseren professionellen Umzugsservice Flörsheim, um stressfrei, organisiert und zum fairen Preis umzuziehen – egal ob privat oder gewerblich.',
-            'Kontaktieren Sie uns noch heute für ein kostenloses Beratungsgespräch oder fordern Sie direkt Ihr unverbindliches Angebot an!'
+            'Nutzen Sie den umfassenden Umzugsservice Flörsheim von MUT Umzüge & Transport, um Ihren Umzug professionell und entspannt zu gestalten. Wir begleiten Sie bei jedem Schritt – ob bei einem Privatumzug, einem Seniorenumzug oder einem Gewerbeumzug.',
+            'Jetzt unverbindlich Kontakt aufnehmen • Persönliches Angebot erhalten • Sorgenfrei umziehen – mit MUT Umzüge & Transport'
         ],
         [
-            'text' => 'JETZT RÜCKRUF ANFORDERN',
+            'text' => 'Jetzt Rückruf anfordern',
             'href' => '/kontakt/',
             'color' => 'primary'
         ],

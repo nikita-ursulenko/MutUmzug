@@ -246,6 +246,27 @@ return [
         '/assets/images/einzugsgebiete/florsheim/relocare-box-florsheim.png' => 'Vorteile des Umzugsservice Flörsheim',
     ],
 
+    '/einzugsgebiete/ginsheim-gustavsburg/' => [
+        '/assets/images/einzugsgebiete/ginsheim-gustavsburg/most-ginsheim-gustavsburg.png' => 'Professioneller Umzugsservice in Frankfurt für private und geschäftliche Umzüge',
+        '/assets/images/einzugsgebiete/ginsheim-gustavsburg/function-ginsheim-gustavsburg.png' => 'Sicherer und effizienter Umzugsservice in Frankfurt mit erfahrenem Team',
+        '/assets/images/einzugsgebiete/ginsheim-gustavsburg/box-ginsheim-gustavsburg.png' => 'Maßgeschneiderter Umzugsservice in Frankfurt für Haushalte und Unternehmen',
+        '/assets/images/einzugsgebiete/ginsheim-gustavsburg/relocare-box-ginsheim-gustavsburg.png' => 'Umzugsservice Ginsheim-Gustavsburg – Vorteile',
+    ],
+
+    '/einzugsgebiete/kelkheim/' => [
+        '/assets/images/einzugsgebiete/kelkheim/most-kelkheim.png' => 'Professioneller Umzugsservice in Frankfurt für private und geschäftliche Umzüge',
+        '/assets/images/einzugsgebiete/kelkheim/function-kelkheim.png' => 'Sicherer und effizienter Umzugsservice in Frankfurt mit erfahrenem Team',
+        '/assets/images/einzugsgebiete/kelkheim/box-kelkheim.png' => 'Maßgeschneiderter Umzugsservice in Frankfurt für Haushalte und Unternehmen',
+        '/assets/images/einzugsgebiete/kelkheim/relocare-box-kelkheim.png' => 'Vorteile des Umzugsservice Kelkheim',
+    ],
+
+    '/einzugsgebiete/kelsterbach/' => [
+        '/assets/images/einzugsgebiete/kelsterbach/most-kelsterbach.png' => 'Professioneller Umzugsservice in Frankfurt für private und geschäftliche Umzüge',
+        '/assets/images/einzugsgebiete/kelsterbach/function-kelsterbach.png' => 'Sicherer und effizienter Umzugsservice in Frankfurt mit erfahrenem Team',
+        '/assets/images/einzugsgebiete/kelsterbach/box-kelsterbach.png' => 'Maßgeschneiderter Umzugsservice in Frankfurt für Haushalte und Unternehmen',
+        '/assets/images/einzugsgebiete/kelsterbach/relocare-box-kelsterbach.png' => 'Vorteile des Umzugsservice Kelsterbach',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',

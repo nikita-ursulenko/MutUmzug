@@ -211,5 +211,26 @@ return [
         'description' => 'Umzugsservice Flörsheim mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Gewerbeumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für sorgenfreie Umzüge in Flörsheim.',
         'keywords' => 'Umzugsservice Flörsheim, Umzug Flörsheim, Umzugsunternehmen Flörsheim, Privatumzug Flörsheim, Gewerbeumzug Flörsheim, Seniorenumzug Flörsheim, Umzugsplanung Flörsheim, Umzugspreise Flörsheim'
     ],
+
+    // Страница "Umzugsservice Ginsheim-Gustavsburg" (Einzugsgebiete)
+    '/einzugsgebiete/ginsheim-gustavsburg/' => [
+        'title' => 'Umzugsservice Ginsheim-Gustavsburg – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Ginsheim-Gustavsburg mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Gewerbeumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für sorgenfreie Umzüge in Ginsheim-Gustavsburg.',
+        'keywords' => 'Umzugsservice Ginsheim-Gustavsburg, Umzug Ginsheim-Gustavsburg, Umzugsunternehmen Ginsheim-Gustavsburg, Privatumzug Ginsheim-Gustavsburg, Gewerbeumzug Ginsheim-Gustavsburg, Seniorenumzug Ginsheim-Gustavsburg, Umzugsplanung Ginsheim-Gustavsburg, Umzugspreise Ginsheim-Gustavsburg'
+    ],
+
+    // Страница "Umzugsservice Kelkheim" (Einzugsgebiete)
+    '/einzugsgebiete/kelkheim/' => [
+        'title' => 'Umzugsservice Kelkheim – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Kelkheim mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Gewerbeumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für stressfreie Umzüge in Kelkheim und Umgebung.',
+        'keywords' => 'Umzugsservice Kelkheim, Umzug Kelkheim, Umzugsunternehmen Kelkheim, Privatumzug Kelkheim, Gewerbeumzug Kelkheim, Seniorenumzug Kelkheim, Umzugsplanung Kelkheim, Umzugspreise Kelkheim'
+    ],
+
+    // Страница "Umzugsservice Kelsterbach" (Einzugsgebiete)
+    '/einzugsgebiete/kelsterbach/' => [
+        'title' => 'Umzugsservice Kelsterbach – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Kelsterbach mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Gewerbeumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für effiziente Umzüge in Kelsterbach.',
+        'keywords' => 'Umzugsservice Kelsterbach, Umzug Kelsterbach, Umzugsunternehmen Kelsterbach, Privatumzug Kelsterbach, Gewerbeumzug Kelsterbach, Seniorenumzug Kelsterbach, Umzugsplanung Kelsterbach, Umzugspreise Kelsterbach'
+    ],
 ];
 
