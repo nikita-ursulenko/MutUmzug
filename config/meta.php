@@ -92,5 +92,12 @@ return [
         'description' => 'Einfühlsamer und professioneller Seniorenumzug mit MUT Umzüge & Transport. Wir begleiten Senioren bei ihrem Umzug mit viel Verständnis und Fürsorge.',
         'keywords' => 'Seniorenumzug, Umzug für Senioren, Umzugsunternehmen, Wiesbaden, Umzugsservice'
     ],
+
+    // Страница "Überseeumzug"
+    '/lagerhaus/ueberseeumzug-wiesbaden/' => [
+        'title' => 'Überseeumzug Wiesbaden – MUT Umzüge & Transport',
+        'description' => 'Professioneller Überseeumzug aus Wiesbaden mit MUT Umzüge & Transport. Internationaler Seetransport, Übersee-Umzugsspedition und Fernumzug Übersee – sicher und zuverlässig.',
+        'keywords' => 'Überseeumzug, Übersee-Umzug, Internationaler Seetransport, Fernumzug Übersee, Wiesbaden, Umzugsunternehmen'
+    ],
 ];
 

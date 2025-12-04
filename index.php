@@ -5,6 +5,7 @@ require_once __DIR__ . '/components/Image.php';
 require_once __DIR__ . '/components/ProcessSteps.php';
 require_once __DIR__ . '/components/Reviews.php';
 require_once __DIR__ . '/components/FAQ.php';
+require_once __DIR__ . '/components/FinalCTA.php';
 
 // Мета-теги автоматически загружаются из config/meta.php
 
@@ -269,13 +270,19 @@ require_once __DIR__ . '/Layout/header.php';
     );
     ?>
 
-    <section class="final-cta-section">
-        <div class="container">
-            <h2 class="section-title">JETZT UMZUG IN WIESBADEN PLANEN UND ENTSPANNT ANKOMMEN!</h2>
-            <p>Sind Sie bereit für einen stressfreien Umzug mit MUT Umzüge & Transport? Vertrauen Sie auf unser erfahrenes Umzugsunternehmen Wiesbaden und lassen Sie uns Ihren Möbeltransport und Umzug ganz nach Ihren Wünschen organisieren. Kontaktieren Sie uns noch heute, um Ihr individuelles Angebot zu erhalten und Ihren Umzug oder Transport so schnell wie möglich zu planen. Starten Sie jetzt – und freuen Sie sich auf einen reibungslosen Neuanfang mit uns an Ihrer Seite!</p>
-            <?= Button::render('JETZT RÜCKRUF ANFORDERN', '/kontakt/', 'accent'); ?>
-        </div>
-    </section>
+    <?= FinalCTA::render(
+        'JETZT UMZUG IN WIESBADEN PLANEN UND ENTSPANNT ANKOMMEN!',
+        'Sind Sie bereit für einen stressfreien Umzug mit MUT Umzüge & Transport? Vertrauen Sie auf unser erfahrenes Umzugsunternehmen Wiesbaden und lassen Sie uns Ihren Möbeltransport und Umzug ganz nach Ihren Wünschen organisieren. Kontaktieren Sie uns noch heute, um Ihr individuelles Angebot zu erhalten und Ihren Umzug oder Transport so schnell wie möglich zu planen. Starten Sie jetzt – und freuen Sie sich auf einen reibungslosen Neuanfang mit uns an Ihrer Seite!',
+        [
+            'text' => 'JETZT RÜCKRUF ANFORDERN',
+            'href' => '/kontakt/',
+            'color' => 'accent'
+        ],
+        [
+            'section_class' => 'final-cta-section'
+        ]
+    );
+    ?>
 </main>
 
 <?php

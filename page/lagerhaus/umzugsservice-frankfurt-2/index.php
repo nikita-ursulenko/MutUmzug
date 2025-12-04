@@ -11,6 +11,7 @@ require_once $rootDir . '/components/Reviews.php';
 require_once $rootDir . '/components/FAQ.php';
 require_once $rootDir . '/components/AlternatingSection.php';
 require_once $rootDir . '/components/HeroSectionWhite.php';
+require_once $rootDir . '/components/FinalCTA.php';
 
 // Мета-теги автоматически загружаются из config/meta.php
 
@@ -236,19 +237,26 @@ require_once $rootDir . '/Layout/header.php';
     ?>
 
     <!-- Final CTA Section -->
-    <section class="europa-umzug-final-cta-section">
-        <div class="container">
-            <h2 class="europa-umzug-final-cta-title">Jetzt Ihren Europaweiten Umzug Wiesbaden planen – Kontaktieren Sie uns noch heute!</h2>
-            <div class="europa-umzug-final-cta-content">
-                <p>Sind Sie bereit für Ihren Europaweiten Umzug Wiesbaden? Lassen Sie uns gemeinsam Ihren Umzug in die EU-Länder oder einen anderen Umzug Europa planen! MUT Umzüge & Transport bietet Ihnen einen zuverlässigen, professionellen Europäischen Umzugsservice, der Ihre Wünsche und Anforderungen berücksichtigt.</p>
-                <p>Zögern Sie nicht und sichern Sie sich noch heute ein individuelles Angebot. Unser Team steht bereit, um Ihnen den Umzug so einfach und stressfrei wie möglich zu machen. Kontaktieren Sie uns jetzt und profitieren Sie von unserem Expertenwissen und unserer Erfahrung im EU-Umzug!</p>
-                <p>Rufen Sie uns an oder füllen Sie unser Kontaktformular aus – Ihr Umzug in die EU-Länder wartet!</p>
-            </div>
-            <div class="europa-umzug-final-cta-button">
-                <?= Button::render('Jetzt Rückruf anfordern', '/kontakt/', 'primary'); ?>
-            </div>
-        </div>
-    </section>
+    <?= FinalCTA::render(
+        'Jetzt Ihren Europaweiten Umzug Wiesbaden planen – Kontaktieren Sie uns noch heute!',
+        [
+            'Sind Sie bereit für Ihren Europaweiten Umzug Wiesbaden? Lassen Sie uns gemeinsam Ihren Umzug in die EU-Länder oder einen anderen Umzug Europa planen! MUT Umzüge & Transport bietet Ihnen einen zuverlässigen, professionellen Europäischen Umzugsservice, der Ihre Wünsche und Anforderungen berücksichtigt.',
+            'Zögern Sie nicht und sichern Sie sich noch heute ein individuelles Angebot. Unser Team steht bereit, um Ihnen den Umzug so einfach und stressfrei wie möglich zu machen. Kontaktieren Sie uns jetzt und profitieren Sie von unserem Expertenwissen und unserer Erfahrung im EU-Umzug!',
+            'Rufen Sie uns an oder füllen Sie unser Kontaktformular aus – Ihr Umzug in die EU-Länder wartet!'
+        ],
+        [
+            'text' => 'Jetzt Rückruf anfordern',
+            'href' => '/kontakt/',
+            'color' => 'primary'
+        ],
+        [
+            'section_class' => 'final-cta-section europa-umzug-final-cta-section',
+            'title_class' => 'final-cta-title europa-umzug-final-cta-title',
+            'content_class' => 'final-cta-content europa-umzug-final-cta-content',
+            'button_class' => 'final-cta-button europa-umzug-final-cta-button'
+        ]
+    );
+    ?>
 </main>
 
 <?php

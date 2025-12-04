@@ -110,6 +110,14 @@ return [
         '/assets/images/lagerhouse/seniorenumzug/support.jpg' => 'Professionelle Unterstützung in jeder Phase – Begleitung während des gesamten Umzugsprozesses',
     ],
 
+    // Страница "Überseeumzug"
+    '/lagerhaus/ueberseeumzug-wiesbaden/' => [
+        '/assets/images/lagerhouse/ueberseeumzug-wiesbaden/map.png' => 'Überseeumzug Wiesbaden – Internationaler Seetransport und Übersee-Umzugsspedition für weltweite Umzüge',
+        '/assets/images/lagerhouse/ueberseeumzug-wiesbaden/function.png' => 'So funktioniert unser Überseeumzug Wiesbaden – Professionelle Planung und Durchführung Ihres Überseeumzugs',
+        '/assets/images/lagerhouse/ueberseeumzug-wiesbaden/wiesbaden.png' => 'Überseeumzug Wiesbaden – Perfekt abgestimmt auf die Bedürfnisse von Privatkunden und Unternehmen',
+        '/assets/images/lagerhouse/ueberseeumzug-wiesbaden/primary.jpg' => 'Top Vorteile von MUT Umzüge & Transport\'s Überseeumzug Wiesbaden – Professioneller Service für stressfreie Überseeumzüge',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',

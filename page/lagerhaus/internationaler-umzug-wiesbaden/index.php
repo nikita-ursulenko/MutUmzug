@@ -11,6 +11,7 @@ require_once $rootDir . '/components/Reviews.php';
 require_once $rootDir . '/components/FAQ.php';
 require_once $rootDir . '/components/AlternatingSection.php';
 require_once $rootDir . '/components/HeroSectionWhite.php';
+require_once $rootDir . '/components/FinalCTA.php';
 
 // Мета-теги автоматически загружаются из config/meta.php
 
@@ -236,18 +237,25 @@ require_once $rootDir . '/Layout/header.php';
     ?>
 
     <!-- Final CTA Section -->
-    <section class="europa-umzug-final-cta-section">
-        <div class="container">
-            <h2 class="europa-umzug-final-cta-title">Jetzt Ihren Internationalen Umzug mit MUT Umzüge & Transport planen!</h2>
-            <div class="europa-umzug-final-cta-content">
-                <p>Sind Sie bereit für Ihren Internationalen Umzug? Lassen Sie MUT Umzüge & Transport aus Wiesbaden Ihnen helfen, Ihren Umzug ins Ausland schnell, sicher und stressfrei zu gestalten. Unser erfahrenes Team kümmert sich um alle Details – vom Auslandstransport bis hin zum Umzug international, damit Sie sich auf das Wesentliche konzentrieren können: Ihren neuen Start.</p>
-                <p>Kontaktieren Sie uns noch heute für ein individuelles Angebot und starten Sie Ihren Umzug ins Ausland mit der Unterstützung einer zuverlässigen Spedition international. Verpassen Sie nicht die Chance, Ihren Umzug professionell und effizient zu gestalten. Vertrauen Sie MUT Umzüge & Transport – wir bringen Ihre Möbel und Ihr Hab und Gut sicher ans Ziel!</p>
-            </div>
-            <div class="europa-umzug-final-cta-button">
-                <?= Button::render('Jetzt Rückruf anfordern', '/kontakt/', 'primary'); ?>
-            </div>
-        </div>
-    </section>
+    <?= FinalCTA::render(
+        'Jetzt Ihren Internationalen Umzug mit MUT Umzüge & Transport planen!',
+        [
+            'Sind Sie bereit für Ihren Internationalen Umzug? Lassen Sie MUT Umzüge & Transport aus Wiesbaden Ihnen helfen, Ihren Umzug ins Ausland schnell, sicher und stressfrei zu gestalten. Unser erfahrenes Team kümmert sich um alle Details – vom Auslandstransport bis hin zum Umzug international, damit Sie sich auf das Wesentliche konzentrieren können: Ihren neuen Start.',
+            'Kontaktieren Sie uns noch heute für ein individuelles Angebot und starten Sie Ihren Umzug ins Ausland mit der Unterstützung einer zuverlässigen Spedition international. Verpassen Sie nicht die Chance, Ihren Umzug professionell und effizient zu gestalten. Vertrauen Sie MUT Umzüge & Transport – wir bringen Ihre Möbel und Ihr Hab und Gut sicher ans Ziel!'
+        ],
+        [
+            'text' => 'Jetzt Rückruf anfordern',
+            'href' => '/kontakt/',
+            'color' => 'primary'
+        ],
+        [
+            'section_class' => 'final-cta-section europa-umzug-final-cta-section',
+            'title_class' => 'final-cta-title europa-umzug-final-cta-title',
+            'content_class' => 'final-cta-content europa-umzug-final-cta-content',
+            'button_class' => 'final-cta-button europa-umzug-final-cta-button'
+        ]
+    );
+    ?>
 </main>
 
 <?php
