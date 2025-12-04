@@ -137,6 +137,7 @@ require_once $rootDir . '/Layout/header.php';
                         </div>
                         <div class="firmenumzug-cta-contact">
                             <p>Rufen Sie uns an unter: <a href="tel:+4961113702579">+49 61113702579</a></p>
+                            <br>
                             <p>E-Mail: <a href="mailto:info@mut-umzug.de">info@mut-umzug.de</a></p>
                         </div>
                         <div class="firmenumzug-cta-conclusion">

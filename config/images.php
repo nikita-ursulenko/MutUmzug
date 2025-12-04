@@ -126,6 +126,13 @@ return [
         '/assets/images/lagerhouse/nationaler-umzug-wiesbaden/house.png' => 'Nationaler Umzug Wiesbaden – Top Vorteile unseres Umzugsservice Deutschland für stressfreie Umzüge',
     ],
 
+    // Страница "Regionaler und überregionaler Umzug"
+    '/lagerhaus/regionaler-und-uberregionaler-umzug/' => [
+        '/assets/images/lagerhouse/regionaler-und-uberregionaler-umzug/umzugsexperte.jpg' => 'Regionale und überregionale Umzüge – Professionelles Umzugsunternehmen mit moderner Flotte und erfahrenem Team',
+        '/assets/images/lagerhouse/regionaler-und-uberregionaler-umzug/relocate.jpg' => 'Überregionaler Umzug – Komfortabler und sicherer Umzugsservice für Umzüge in andere Städte oder Länder',
+        '/assets/images/lagerhouse/regionaler-und-uberregionaler-umzug/vertrauen.jpg' => 'Vertrauen Sie auf unsere Erfahrung – Diskretion und Vertraulichkeit bei Ihrem Umzug',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',

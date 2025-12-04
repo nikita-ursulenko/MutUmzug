@@ -113,7 +113,9 @@ class AlternatingSection
             'title_class' => 'two-column-title',
             'text_class' => 'two-column-text',
             'list' => null,
-            'list_class' => 'two-column-list'
+            'list_class' => 'two-column-list',
+            'list_subtitle' => null,
+            'list_subtitle_class' => 'two-column-list-subtitle'
         ];
 
         $options = array_merge($defaults, $options);
@@ -129,6 +131,12 @@ class AlternatingSection
             }
         } else {
             $text_html = '<p>' . $text . '</p>';
+        }
+
+        // Обработка подзаголовка перед списком
+        $list_subtitle_html = '';
+        if (!empty($options['list_subtitle'])) {
+            $list_subtitle_html = '<p class="' . htmlspecialchars($options['list_subtitle_class']) . '">' . htmlspecialchars($options['list_subtitle']) . '</p>';
         }
 
         // Обработка списка
@@ -149,6 +157,7 @@ class AlternatingSection
         $text_column = '<div class="' . htmlspecialchars($options['text_column_class']) . '">' .
                       '<h2 class="' . htmlspecialchars($options['title_class']) . '">' . htmlspecialchars($title) . '</h2>' .
                       '<div class="' . htmlspecialchars($options['text_class']) . '">' . $text_html . '</div>' .
+                      $list_subtitle_html .
                       $list_html .
                       '</div>';
 

@@ -4777,3 +4777,294 @@ section {
     max-width: 1140px;
     margin: 0 auto;
 }
+
+/* ========================================
+   Regionaler Hero Section
+   ======================================== */
+
+.regionaler-hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 8rem 20px;
+    isolation: isolate;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    @media (max-width: $breakpoint-tablet) {
+        min-height: 50vh;
+        padding: 6rem 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: 40vh;
+        padding: 4rem 20px;
+    }
+}
+
+.regionaler-hero-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(122.01deg, rgba(16, 42, 67, 0.95) 23%, rgba(56, 190, 201, 0.75) 94%);
+    z-index: 0;
+}
+
+.regionaler-hero-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1140px;
+    gap: 40px;
+    z-index: 1;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 20px;
+    }
+}
+
+.regionaler-hero-left-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+    }
+}
+
+.regionaler-hero-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+.regionaler-hero-right-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        gap: 15px;
+    }
+}
+
+.regionaler-hero-text {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #ffffff;
+    margin: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+/* ========================================
+   Regionaler Content Section
+   ======================================== */
+
+.regionaler-content-section {
+    padding: 60px 20px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 15px;
+    }
+}
+
+.regionaler-content-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.regionaler-content-image-column {
+    width: 100%;
+    max-width: 530px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+        order: 1;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        order: 1;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
+.regionaler-content-text-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 25px;
+    width: 100%;
+    max-width: 550px;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+        order: 2;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        order: 2;
+    }
+}
+
+.regionaler-content-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: #0a0001;
+    width: 100%;
+    margin: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+.regionaler-content-text {
+    width: 100%;
+
+    p {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        color: $color-text;
+        margin: 0 0 20px 0;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 14px;
+            line-height: 22px;
+        }
+    }
+}
+
+.regionaler-content-list-subtitle {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-text;
+    margin: 25px 0 15px 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 14px;
+        line-height: 22px;
+        margin: 20px 0 12px 0;
+    }
+}
+
+.regionaler-content-list {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0 0 20px 0;
+
+    li {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 24px;
+        color: $color-text;
+        margin: 0 0 10px 0;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 14px;
+            line-height: 22px;
+        }
+    }
+}
