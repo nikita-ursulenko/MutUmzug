@@ -12,10 +12,7 @@ require_once $rootDir . '/components/FAQ.php';
 require_once $rootDir . '/components/AlternatingSection.php';
 require_once $rootDir . '/components/HeroSectionWhite.php';
 
-// Мета-теги для этой страницы
-$page_title = 'Internationaler Umzug Wiesbaden – MUT Umzüge & Transport';
-$page_description = 'Professioneller Internationaler Umzug aus Wiesbaden mit MUT Umzüge & Transport. Kompletter Service für Ihren Umzug ins Ausland – sicher, zuverlässig und stressfrei.';
-$page_keywords = 'Internationaler Umzug, Umzug ins Ausland, Auslandstransport, Spedition international, Wiesbaden, Umzugsunternehmen';
+// Мета-теги автоматически загружаются из config/meta.php
 
 // Подключаем head и header
 require_once $rootDir . '/Layout/head.php';

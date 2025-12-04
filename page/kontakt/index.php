@@ -2,9 +2,7 @@
 $rootDir = dirname(dirname(__DIR__));
 require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
-$page_title = 'Kontakt - MUT Umzüge & Transport Wiesbaden';
-$page_description = 'Kontaktieren Sie MUT Umzüge & Transport in Wiesbaden. Rufen Sie uns an unter +49 61113702579 oder senden Sie uns eine Nachricht über unser Kontaktformular.';
-$page_keywords = 'Kontakt, Umzugsunternehmen Wiesbaden, Anfrage, Beratung';
+// Мета-теги автоматически загружаются из config/meta.php
 require_once $rootDir . '/Layout/head.php';
 require_once $rootDir . '/Layout/header.php';
 ?>

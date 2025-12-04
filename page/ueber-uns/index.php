@@ -10,10 +10,7 @@ $rootDir = dirname(dirname(__DIR__));
 require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
 
-// Мета-теги для этой страницы
-$page_title = 'Über Uns - MUT Umzüge & Transport Wiesbaden';
-$page_description = 'Erfahren Sie mehr über MUT Umzüge & Transport – Ihr zuverlässiges Umzugsunternehmen in Wiesbaden. Langjährige Erfahrung, kundenorientierter Ansatz und professionelle Umzugsservices.';
-$page_keywords = 'Über uns, Umzugsunternehmen Wiesbaden, Erfahrung, Team, Qualität';
+// Мета-теги автоматически загружаются из config/meta.php
 
 // Подключаем head и header
 require_once $rootDir . '/Layout/head.php';

@@ -8,10 +8,7 @@ require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/HeroSection.php';
 require_once $rootDir . '/components/AlternatingSection.php';
 
-// Мета-теги для этой страницы
-$page_title = 'Seniorenumzug - MUT Umzüge & Transport Wiesbaden';
-$page_description = 'Einfühlsamer und professioneller Seniorenumzug mit MUT Umzüge & Transport. Wir begleiten Senioren bei ihrem Umzug mit viel Verständnis und Fürsorge.';
-$page_keywords = 'Seniorenumzug, Umzug für Senioren, Umzugsunternehmen, Wiesbaden, Umzugsservice';
+// Мета-теги автоматически загружаются из config/meta.php
 
 // Подключаем head и header
 require_once $rootDir . '/Layout/head.php';

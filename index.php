@@ -6,9 +6,7 @@ require_once __DIR__ . '/components/ProcessSteps.php';
 require_once __DIR__ . '/components/Reviews.php';
 require_once __DIR__ . '/components/FAQ.php';
 
-// Мета-теги для этой страницы (можно переопределить)
-$page_title = 'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge';
-$page_description = 'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen in Wiesbaden. Professionelle Umzüge, Möbeltransport und Umzugsservices für Privat- und Firmenkunden.';
+// Мета-теги автоматически загружаются из config/meta.php
 
 // Подключаем head и header
 require_once __DIR__ . '/Layout/head.php';
@@ -159,8 +157,7 @@ require_once __DIR__ . '/Layout/header.php';
         </div>
     </section>
 
-    <?php
-    echo Reviews::render(
+    <?= Reviews::render(
         'Rezensionen',
         'Lesen Sie, was unsere Kunden über ihren Umzug mit MUT Umzüge berichten, und überzeugen Sie sich von unserem zuverlässigen Service.',
         [
@@ -183,8 +180,7 @@ require_once __DIR__ . '/Layout/header.php';
     );
     ?>
 
-    <?php
-    echo ProcessSteps::render(
+    <?= ProcessSteps::render(
         'Was wir tun',
         'Bei MUT Umzüge & Transport bieten wir Ihnen als erfahrenes Umzugsunternehmen Wiesbaden alles, was Sie für einen reibungslosen Umzug benötigen. Unser Service reicht von der ersten Planung bis hin zum abschließenden Möbeltransport in Ihr neues Zuhause. Unser engagiertes Team übernimmt jede Phase des Umzugsprozesses – angefangen bei der Verpackung Ihrer Gegenstände bis hin zur Organisation des Transports. Ob kleiner Haushalt oder großer Firmenumzug, wir stellen sicher, dass jedes Detail berücksichtigt wird und Ihre Besitztümer sicher und wohlbehalten ankommen. 
             <br><br> Zusätzlich zur reinen Transportleistung bieten wir Ihnen verschiedene Umzugsservices, die genau auf Ihre Bedürfnisse zugeschnitten sind. Unsere flexiblen Angebote machen uns zur idealen Umzugsfirma für jeden Umzug. Sie können sicher sein, dass MUT Umzüge & Transport Ihnen den gesamten Ablauf erleichtert, sodass Sie sich entspannt auf Ihren neuen Lebensabschnitt freuen können.',
@@ -221,8 +217,7 @@ require_once __DIR__ . '/Layout/header.php';
         </div>
     </section>
 
-    <?php
-    echo FAQ::render(
+    <?= FAQ::render(
         'FAQ - Häufig gestellte Fragen',
         'Hier finden Sie Antworten auf die häufigsten Fragen rund um unseren Umzugsservice, damit Ihr Umzug so reibungslos wie möglich verläuft.',
         [

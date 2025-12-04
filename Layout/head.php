@@ -10,8 +10,15 @@
  * - $page_og_description - Open Graph description (опционально)
  * - $page_og_image - Open Graph image (опционально)
  * - $page_lang - Язык страницы (по умолчанию 'de')
- * - $page_path - Путь текущей страницы (для определения alt-текстов изображений, опционально)
+ * - $page_path - Путь текущей страницы (для определения мета-тегов и alt-текстов изображений, опционально)
  * - $additional_head - Дополнительный контент для head (опционально)
+ * 
+ * Автоматическая загрузка мета-тегов:
+ * - Если мета-теги не заданы на странице, они автоматически загружаются из config/meta.php
+ * - Мета-теги, заданные на странице, имеют приоритет над конфигом
+ * - Путь страницы определяется автоматически из $_SERVER['REQUEST_URI']
+ * - Open Graph (og_title, og_description) также можно задать в конфиге
+ * - Open Graph image (og_image) задается глобально, можно переопределить на странице
  */
 
 // Загружаем компонент Image
@@ -25,6 +32,34 @@ if (!isset($page_path)) {
     // Нормализуем путь (добавляем / в конце, если нужно)
     if ($page_path !== '/' && substr($page_path, -1) !== '/') {
         $page_path = $page_path . '/';
+    }
+}
+
+// Загружаем конфигурацию мета-тегов
+$metaConfig = [];
+if (file_exists(__DIR__ . '/../config/meta.php')) {
+    $metaConfig = require __DIR__ . '/../config/meta.php';
+    
+    // Если мета-теги не заданы на странице, загружаем из конфига
+    if (!isset($page_title) && isset($metaConfig[$page_path]['title'])) {
+        $page_title = $metaConfig[$page_path]['title'];
+    }
+    
+    if (!isset($page_description) && isset($metaConfig[$page_path]['description'])) {
+        $page_description = $metaConfig[$page_path]['description'];
+    }
+    
+    if (!isset($page_keywords) && isset($metaConfig[$page_path]['keywords'])) {
+        $page_keywords = $metaConfig[$page_path]['keywords'];
+    }
+    
+    // Загружаем Open Graph мета-теги из конфига (если не заданы на странице)
+    if (!isset($page_og_title) && isset($metaConfig[$page_path]['og_title'])) {
+        $page_og_title = $metaConfig[$page_path]['og_title'];
+    }
+    
+    if (!isset($page_og_description) && isset($metaConfig[$page_path]['og_description'])) {
+        $page_og_description = $metaConfig[$page_path]['og_description'];
     }
 }
 
@@ -52,7 +87,7 @@ if (file_exists(__DIR__ . '/../config/images.php')) {
     }
 }
 
-// Значения по умолчанию
+// Значения по умолчанию (используются только если не заданы в конфиге и на странице)
 $page_title = $page_title ?? 'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge';
 $page_description = $page_description ?? 'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen in Wiesbaden. Professionelle Umzüge, Möbeltransport und Umzugsservices für Privat- und Firmenkunden.';
 $page_keywords = $page_keywords ?? 'Umzug, Umzugsunternehmen, Wiesbaden, Möbeltransport, Umzugsservice';

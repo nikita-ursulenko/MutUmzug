@@ -6,10 +6,7 @@ $rootDir = dirname(dirname(dirname(__DIR__)));
 require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
 
-// Мета-теги для этой страницы
-$page_title = 'Lagerhaus und Einlagerung - MUT Umzüge & Transport Wiesbaden';
-$page_description = 'Professionelle Lagerhausdienstleistungen von MUT Umzüge & Transport. Sicher, komfortabel und flexibel – Ihre Güter in sicheren Händen.';
-$page_keywords = 'Lagerhaus, Einlagerung, Lager, Wiesbaden, Umzugsunternehmen';
+// Мета-теги автоматически загружаются из config/meta.php
 
 // Подключаем head и header
 require_once $rootDir . '/Layout/head.php';

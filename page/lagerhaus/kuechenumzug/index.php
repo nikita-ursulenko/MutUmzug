@@ -8,10 +8,7 @@ require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/HeroSection.php';
 require_once $rootDir . '/components/AlternatingSection.php';
 
-// Мета-теги для этой страницы
-$page_title = 'Küchenumzug - MUT Umzüge & Transport Wiesbaden';
-$page_description = 'Professioneller Küchenumzug mit MUT Umzüge & Transport. Ihre Küche sicher und effizient transportiert – mit Fachkompetenz und Sorgfalt.';
-$page_keywords = 'Küchenumzug, Küchenmöbel Transport, Küchengeräte Umzug, Wiesbaden, Umzugsunternehmen';
+// Мета-теги автоматически загружаются из config/meta.php
 
 // Подключаем head и header
 require_once $rootDir . '/Layout/head.php';

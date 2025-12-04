@@ -8,10 +8,7 @@ require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/HeroSection.php';
 require_once $rootDir . '/components/AlternatingSection.php';
 
-// Мета-теги для этой страницы
-$page_title = 'Privatumzug - MUT Umzüge & Transport Wiesbaden';
-$page_description = 'Professioneller Privatumzug mit MUT Umzüge & Transport. Ihr Umzug in sicheren Händen – stressfrei und zuverlässig von A nach B.';
-$page_keywords = 'Privatumzug, Umzug, Umzugsunternehmen, Wiesbaden, Umzugsservice';
+// Мета-теги автоматически загружаются из config/meta.php
 
 // Подключаем head и header
 require_once $rootDir . '/Layout/head.php';

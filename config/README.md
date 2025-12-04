@@ -31,10 +31,12 @@ return [
 ### Правила
 
 1. **Ключ массива** - путь страницы (например, `'/'` или `'/kontakt/'`)
+
    - Путь должен заканчиваться на `/` (кроме главной страницы `'/'`)
    - Используется для автоматического определения текущей страницы
 
 2. **Значение** - массив изображений для этой страницы
+
    - Ключ = полный путь к изображению (например, `'/assets/images/photo.jpg'`)
    - Значение = alt-текст для изображения
 
@@ -90,6 +92,7 @@ return [
 ### Как определить путь страницы
 
 Путь страницы автоматически определяется из URL. Например:
+
 - URL: `https://example.com/` → путь: `'/'`
 - URL: `https://example.com/kontakt/` → путь: `'/kontakt/'`
 - URL: `https://example.com/ueber-uns/` → путь: `'/ueber-uns/'`
@@ -105,3 +108,137 @@ return [
 
 Просто отредактируйте файл `config/images.php` - изменения применяются автоматически. Не требуется перезагрузка сервера или очистка кэша.
 
+---
+
+## meta.php
+
+Файл конфигурации мета-тегов (title, description, keywords, Open Graph, Twitter) для всех страниц сайта.
+
+### Структура
+
+```php
+return [
+    // Главная страница
+    '/' => [
+        'title' => 'Заголовок страницы',
+        'description' => 'Описание страницы для поисковых систем',
+        'keywords' => 'ключевые, слова, для, SEO',
+        'og_title' => 'Заголовок для Open Graph (опционально)',
+        'og_description' => 'Описание для Open Graph (опционально)'
+    ],
+
+    // Конкретная страница
+    '/kontakt/' => [
+        'title' => 'Kontakt - MUT Umzüge & Transport Wiesbaden',
+        'description' => 'Описание страницы контактов',
+        'keywords' => 'Контакт, связь, телефон'
+    ],
+];
+```
+
+### Правила
+
+1. **Ключ массива** - путь страницы (например, `'/'` или `'/kontakt/'`)
+
+   - Путь должен заканчиваться на `/` (кроме главной страницы `'/'`)
+   - Используется для автоматического определения текущей страницы
+
+2. **Обязательные поля:**
+
+   - `title` - заголовок страницы (используется в `<title>` и для SEO)
+   - `description` - описание страницы (используется в `<meta name="description">`)
+
+3. **Опциональные поля:**
+
+   - `keywords` - ключевые слова для SEO (используется в `<meta name="keywords">`)
+   - `og_title` - заголовок для Open Graph/Facebook (если не задан, используется `title`)
+   - `og_description` - описание для Open Graph/Facebook (если не задано, используется `description`)
+
+4. **Open Graph image:**
+   - `og_image` задается глобально в `Layout/head.php`
+   - По умолчанию: `/assets/images/logo-v2.svg`
+   - Можно переопределить на странице через переменную `$page_og_image`
+
+### Приоритет
+
+1. Мета-теги, заданные напрямую на странице (самый высокий приоритет)
+2. Мета-теги из конфигурации для конкретной страницы
+3. Значения по умолчанию из `Layout/head.php`
+
+### Автоматическая генерация Open Graph и Twitter
+
+Если `og_title` и `og_description` не заданы:
+
+- Используются обычные `title` и `description`
+- Open Graph и Twitter карточки автоматически генерируются с этими значениями
+
+### Примеры
+
+#### Пример 1: Базовые мета-теги
+
+```php
+'/' => [
+    'title' => 'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge',
+    'description' => 'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen in Wiesbaden.',
+    'keywords' => 'Umzug, Umzugsunternehmen, Wiesbaden'
+],
+```
+
+#### Пример 2: С Open Graph мета-тегами
+
+```php
+'/' => [
+    'title' => 'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge',
+    'description' => 'Короткое описание для поисковых систем',
+    'keywords' => 'Umzug, Umzugsunternehmen, Wiesbaden',
+    'og_title' => 'Привлекательный заголовок для социальных сетей',
+    'og_description' => 'Более подробное описание для Facebook/Twitter'
+],
+```
+
+#### Пример 3: Минимальная конфигурация
+
+```php
+'/kontakt/' => [
+    'title' => 'Kontakt - MUT Umzüge & Transport',
+    'description' => 'Kontaktieren Sie uns für eine Beratung.'
+],
+```
+
+Open Graph мета-теги автоматически будут использовать `title` и `description`.
+
+### Как определить путь страницы
+
+Путь страницы автоматически определяется из URL. Например:
+
+- URL: `https://example.com/` → путь: `'/'`
+- URL: `https://example.com/kontakt/` → путь: `'/kontakt/'`
+- URL: `https://example.com/lagerhaus/auslandsumzug-2/` → путь: `'/lagerhaus/auslandsumzug-2/'`
+
+### Рекомендации
+
+1. **Оптимизируйте title** - должен быть уникальным, до 60 символов, содержать ключевые слова
+2. **Пишите хорошие описания** - 150-160 символов, информативные и привлекательные
+3. **Используйте og_title и og_description** - для лучшего отображения в социальных сетях (до 95 символов для title, до 200 для description)
+4. **Группируйте по страницам** - так легче управлять мета-тегами
+5. **Добавляйте комментарии** - для лучшей навигации по файлу
+
+### Обновление мета-тегов
+
+Просто отредактируйте файл `config/meta.php` - изменения применяются автоматически. Не требуется перезагрузка сервера или очистка кэша.
+
+### Что генерируется автоматически
+
+На основе мета-тегов из конфига автоматически создаются:
+
+- `<title>` - заголовок страницы
+- `<meta name="description">` - описание для поисковых систем
+- `<meta name="keywords">` - ключевые слова (если заданы)
+- `<meta property="og:type">` - тип контента (всегда "website")
+- `<meta property="og:title">` - заголовок для Open Graph
+- `<meta property="og:description">` - описание для Open Graph
+- `<meta property="og:image">` - изображение для Open Graph (глобально)
+- `<meta name="twitter:card">` - тип Twitter карточки (всегда "summary_large_image")
+- `<meta name="twitter:title">` - заголовок для Twitter
+- `<meta name="twitter:description">` - описание для Twitter
+- `<meta name="twitter:image">` - изображение для Twitter (глобально)

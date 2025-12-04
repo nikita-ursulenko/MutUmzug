@@ -1,0 +1,96 @@
+<?php
+/**
+ * Конфигурация мета-тегов (title, description, keywords, Open Graph, Twitter) для страниц
+ * 
+ * Структура:
+ * - Ключ массива = путь страницы (например, '/' или '/kontakt/')
+ * - Значение = массив с мета-тегами:
+ *   - 'title' => заголовок страницы (обязательно)
+ *   - 'description' => описание страницы (обязательно)
+ *   - 'keywords' => ключевые слова (опционально)
+ *   - 'og_title' => Open Graph title (опционально, по умолчанию = title)
+ *   - 'og_description' => Open Graph description (опционально, по умолчанию = description)
+ * 
+ * Использование:
+ * - Мета-теги автоматически загружаются из этого файла в Layout/head.php
+ * - Мета-теги на странице имеют приоритет над конфигом (можно переопределить)
+ * - Open Graph image (og_image) задается глобально в Layout/head.php
+ * 
+ * Путь страницы должен соответствовать URL (например, '/lagerhaus/auslandsumzug-2/')
+ */
+
+return [
+    // Главная страница
+    '/' => [
+        'title' => 'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge',
+        'description' => 'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen in Wiesbaden. Professionelle Umzüge, Möbeltransport und Umzugsservices für Privat- und Firmenkunden.',
+        'keywords' => 'Umzug, Umzugsunternehmen, Wiesbaden, Möbeltransport, Umzugsservice',
+        // Open Graph и Twitter мета-теги
+        'og_title' => 'Тестовое OG TITTLE',
+        'og_description' => 'Тестовое OG TITTLE'
+    ],
+
+    // Страница "Über Uns"
+    '/ueber-uns/' => [
+        'title' => 'Über Uns - MUT Umzüge & Transport Wiesbaden',
+        'description' => 'Erfahren Sie mehr über MUT Umzüge & Transport – Ihr zuverlässiges Umzugsunternehmen in Wiesbaden. Langjährige Erfahrung, kundenorientierter Ansatz und professionelle Umzugsservices.',
+        'keywords' => 'Über uns, Umzugsunternehmen Wiesbaden, Erfahrung, Team, Qualität'
+    ],
+
+    // Страница "Kontakt"
+    '/kontakt/' => [
+        'title' => 'Kontakt - MUT Umzüge & Transport Wiesbaden',
+        'description' => 'Kontaktieren Sie MUT Umzüge & Transport in Wiesbaden. Rufen Sie uns an unter +49 61113702579 oder senden Sie uns eine Nachricht über unser Kontaktformular.',
+        'keywords' => 'Kontakt, Umzugsunternehmen Wiesbaden, Anfrage, Beratung'
+    ],
+
+    // Страница "Lagerhaus"
+    '/lagerhaus/lagerhaus2/' => [
+        'title' => 'Lagerhaus und Einlagerung - MUT Umzüge & Transport Wiesbaden',
+        'description' => 'Professionelle Lagerhausdienstleistungen von MUT Umzüge & Transport. Sicher, komfortabel und flexibel – Ihre Güter in sicheren Händen.',
+        'keywords' => 'Lagerhaus, Einlagerung, Lager, Wiesbaden, Umzugsunternehmen'
+    ],
+
+    // Страница "Firmenumzug"
+    '/lagerhaus/auslandsumzug-2/' => [
+        'title' => 'Firmenumzug - MUT Umzüge & Transport Wiesbaden',
+        'description' => 'Professioneller Firmenumzug mit MUT Umzüge & Transport. Für einen reibungslosen Neustart – Planung, Transport und Umsetzung Ihres Firmenumzugs.',
+        'keywords' => 'Firmenumzug, Büroumzug, Firmenumzugsservice, Wiesbaden, Umzugsunternehmen'
+    ],
+
+    // Страница "Europa Umzug"
+    '/lagerhaus/umzugsservice-frankfurt-2/' => [
+        'title' => 'Europa Umzug Wiesbaden – MUT Umzüge & Transport',
+        'description' => 'Professioneller Europaweiter Umzug aus Wiesbaden mit MUT Umzüge & Transport. Kompletter Service für Ihren Umzug in die EU-Länder – sicher, zuverlässig und stressfrei.',
+        'keywords' => 'Europa Umzug, Europaweiter Umzug, EU-Umzug, Wiesbaden, Umzugsunternehmen'
+    ],
+
+    // Страница "Internationaler Umzug"
+    '/lagerhaus/internationaler-umzug-wiesbaden/' => [
+        'title' => 'Internationaler Umzug Wiesbaden – MUT Umzüge & Transport',
+        'description' => 'Professioneller Internationaler Umzug aus Wiesbaden mit MUT Umzüge & Transport. Kompletter Service für Ihren Umzug ins Ausland – sicher, zuverlässig und stressfrei.',
+        'keywords' => 'Internationaler Umzug, Umzug ins Ausland, Auslandstransport, Spedition international, Wiesbaden, Umzugsunternehmen'
+    ],
+
+    // Страница "Küchenumzug"
+    '/lagerhaus/kuechenumzug/' => [
+        'title' => 'Küchenumzug - MUT Umzüge & Transport Wiesbaden',
+        'description' => 'Professioneller Küchenumzug mit MUT Umzüge & Transport. Ihre Küche sicher und effizient transportiert – mit Fachkompetenz und Sorgfalt.',
+        'keywords' => 'Küchenumzug, Küchenmöbel Transport, Küchengeräte Umzug, Wiesbaden, Umzugsunternehmen'
+    ],
+
+    // Страница "Privatumzug"
+    '/lagerhaus/privatumzug/' => [
+        'title' => 'Privatumzug - MUT Umzüge & Transport Wiesbaden',
+        'description' => 'Professioneller Privatumzug mit MUT Umzüge & Transport. Ihr Umzug in sicheren Händen – stressfrei und zuverlässig von A nach B.',
+        'keywords' => 'Privatumzug, Umzug, Umzugsunternehmen, Wiesbaden, Umzugsservice'
+    ],
+
+    // Страница "Seniorenumzug"
+    '/lagerhaus/seniorenumzug/' => [
+        'title' => 'Seniorenumzug - MUT Umzüge & Transport Wiesbaden',
+        'description' => 'Einfühlsamer und professioneller Seniorenumzug mit MUT Umzüge & Transport. Wir begleiten Senioren bei ihrem Umzug mit viel Verständnis und Fürsorge.',
+        'keywords' => 'Seniorenumzug, Umzug für Senioren, Umzugsunternehmen, Wiesbaden, Umzugsservice'
+    ],
+];
+

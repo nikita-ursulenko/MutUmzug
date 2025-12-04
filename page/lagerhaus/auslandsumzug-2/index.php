@@ -7,10 +7,7 @@ require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/HeroSection.php';
 
-// Мета-теги для этой страницы
-$page_title = 'Firmenumzug - MUT Umzüge & Transport Wiesbaden';
-$page_description = 'Professioneller Firmenumzug mit MUT Umzüge & Transport. Für einen reibungslosen Neustart – Planung, Transport und Umsetzung Ihres Firmenumzugs.';
-$page_keywords = 'Firmenumzug, Büroumzug, Firmenumzugsservice, Wiesbaden, Umzugsunternehmen';
+// Мета-теги автоматически загружаются из config/meta.php
 
 // Подключаем head и header
 require_once $rootDir . '/Layout/head.php';
