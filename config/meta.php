@@ -106,12 +106,5 @@ return [
         'description' => 'Professioneller nationaler Umzug aus Wiesbaden mit MUT Umzüge & Transport. Umzugsservice Deutschland für Ihren Inlandsumzug oder Fernumzug – sicher, zuverlässig und stressfrei.',
         'keywords' => 'Nationaler Umzug, Inlandsumzug, Fernumzug, Umzugsservice Deutschland, Wiesbaden, Umzugsunternehmen'
     ],
-
-    // Страница "Regionaler und überregionaler Umzug"
-    '/lagerhaus/regionaler-und-uberregionaler-umzug/' => [
-        'title' => 'Regionaler und überregionaler Umzug – MUT Umzüge & Transport Wiesbaden',
-        'description' => 'Professioneller regionaler und überregionaler Umzug mit MUT Umzüge & Transport. Flexibel und zuverlässig – für Umzüge innerhalb Ihrer Stadt oder in entfernte Regionen.',
-        'keywords' => 'Regionaler Umzug, Überregionaler Umzug, Umzugsservice, Wiesbaden, Umzugsunternehmen'
-    ],
 ];
 

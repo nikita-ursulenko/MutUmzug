@@ -133,6 +133,17 @@ return [
         '/assets/images/lagerhouse/regionaler-und-uberregionaler-umzug/vertrauen.jpg' => 'Vertrauen Sie auf unsere Erfahrung – Diskretion und Vertraulichkeit bei Ihrem Umzug',
     ],
 
+    // Страница "Umzug"
+    '/lagerhaus/umzug/' => [
+        '/assets/images/lagerhouse/umzug/hero-umzug.jpg' => 'Ihr Umzug mit MUT Umzüge & Transport – Professioneller Umzugsservice für stressfreie Umzüge',
+        '/assets/images/lagerhouse/umzug/umzug.svg' => 'Umzüge mit MUT Umzüge & Transport – Dekoratives Element',
+        '/assets/images/lagerhouse/privatumzug/logistic.jpg' => 'Logistik und Transport – Professionelles Umzugsunternehmen mit moderner Flotte',
+        '/assets/images/lagerhouse/umzug/lius.jpg' => 'Luis M. – Kunde aus Köln',
+        '/assets/images/lagerhouse/umzug/julia.jpg' => 'Julia F. – Kunde aus Emmerich',
+        '/assets/images/lagerhouse/umzug/pentu.jpg' => 'Peter R. – Geschäftsführer aus München',
+        '/assets/images/lagerhouse/umzug/harand.jpg' => 'Harald K. – Kunde aus Berlin',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
