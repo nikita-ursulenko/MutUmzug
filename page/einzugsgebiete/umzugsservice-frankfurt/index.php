@@ -233,6 +233,26 @@ require_once $rootDir . '/Layout/header.php';
         ]
     );
     ?>
+
+    <!-- Final CTA Section -->
+    <?= FinalCTA::render(
+        'JETZT IHREN UMZUG MIT MUT UMZÜGE & TRANSPORT PLANEN!',
+        [
+            'Nutzen Sie den Umzugsservice Frankfurt von MUT Umzüge & Transport, um Ihren Umzug stressfrei und effizient zu gestalten! Egal, ob es um einen Gewerbeumzug, einen Seniorenumzug oder eine umfassende Umzugsplanung geht – wir bieten Ihnen maßgeschneiderte Lösungen zu fairen Umzugspreisen.',
+            'Warten Sie nicht länger und lassen Sie uns gemeinsam Ihren Umzug perfekt organisieren. Kontaktieren Sie uns noch heute, um Ihre individuellen Bedürfnisse zu besprechen und die besten Angebote für Ihren Umzug zu erhalten. Unser Team steht bereit, um Ihnen zu helfen – schnell, zuverlässig und professionell.',
+            'Fordern Sie jetzt Ihr persönliches Angebot an und starten Sie Ihren Umzug mit uns!'
+        ],
+        [
+            'text' => 'JETZT RÜCKRUF ANFORDERN',
+            'href' => '/kontakt/',
+            'color' => 'primary'
+        ],
+        [
+            'section_class' => 'final-cta-section',
+            'background_color' => '#f2f5f7'
+        ]
+    );
+    ?>
 </main>
 
 <?php
