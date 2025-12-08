@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Disallow admin and private files
+Disallow: /config/
+Disallow: /components/
+Disallow: /Layout/
+Disallow: /*.php$
+Disallow: /router.php
+Disallow: /EXAMPLE_page.php
+
+# Allow CSS and JS
+Allow: /assets/css/
+Allow: /assets/images/
+Allow: /assets/js/
+
+# Sitemap
+Sitemap: https://mut-umzug.de/sitemap.xml
+

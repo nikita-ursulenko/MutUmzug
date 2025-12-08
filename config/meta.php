@@ -26,8 +26,8 @@ return [
         'description' => 'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen in Wiesbaden. Professionelle Umzüge, Möbeltransport und Umzugsservices für Privat- und Firmenkunden.',
         'keywords' => 'Umzug, Umzugsunternehmen, Wiesbaden, Möbeltransport, Umzugsservice',
         // Open Graph и Twitter мета-теги
-        'og_title' => 'Тестовое OG TITTLE',
-        'og_description' => 'Тестовое OG TITTLE'
+        'og_title' => 'Umzugsunternehmen Wiesbaden – Ihr Profi für 1A Umzüge',
+        'og_description' => 'MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen in Wiesbaden. Professionelle Umzüge, Möbeltransport und Umzugsservices für Privat- und Firmenkunden.'
     ],
 
     // Страница "Über Uns"

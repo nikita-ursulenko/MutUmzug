@@ -119,8 +119,10 @@ class FAQ {
         $escapedTitle = $title ? esc_html($title) : '';
         $escapedDescription = $description ? $description : ''; // Description can contain HTML
         
-        // Build FAQ items HTML
+        // Build FAQ items HTML and collect questions/answers for Schema.org
         $itemsHTML = '';
+        $schemaQuestions = [];
+        
         foreach ($items as $item) {
             $question = !empty($item['question']) ? esc_html($item['question']) : '';
             $answer = !empty($item['answer']) ? $item['answer'] : ''; // Can contain HTML
@@ -130,6 +132,19 @@ class FAQ {
                 continue; // Skip incomplete items
             }
             
+            // Strip HTML tags from answer for Schema.org (keep only plain text)
+            $answerPlainText = strip_tags($answer);
+            
+            // Collect for Schema.org
+            $schemaQuestions[] = [
+                '@type' => 'Question',
+                'name' => $question,
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $answerPlainText
+                ]
+            ];
+            
             $itemsHTML .= '<details class="faq-item"' . $isOpen . '>';
             $itemsHTML .= '<summary class="faq-question">' . $question . '<span class="faq-indicator"></span></summary>';
             $itemsHTML .= '<div class="faq-answer">';
@@ -138,8 +153,20 @@ class FAQ {
             $itemsHTML .= '</details>';
         }
         
+        // Build Schema.org JSON-LD for FAQPage
+        $schemaJSON = '';
+        if (!empty($schemaQuestions)) {
+            $schemaData = [
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => $schemaQuestions
+            ];
+            $schemaJSON = '<script type="application/ld+json">' . json_encode($schemaData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>';
+        }
+        
         // Build final HTML
         $html = '<section class="' . $sectionClass . '"' . $backgroundStyle . '>';
+        $html .= $schemaJSON; // Add Schema.org JSON-LD before section content
         $html .= '<div class="' . $containerClass . '">';
         
         if ($showTitle && $escapedTitle) {

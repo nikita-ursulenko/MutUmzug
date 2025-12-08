@@ -96,6 +96,17 @@ $page_og_title = $page_og_title ?? $page_title;
 $page_og_description = $page_og_description ?? $page_description;
 $page_og_image = $page_og_image ?? '/assets/images/logo-v2.svg';
 
+// Определяем базовый URL для canonical и OG image
+$baseUrl = 'https://mut-umzug.de';
+$canonicalUrl = $baseUrl . $page_path;
+
+// Для Open Graph image используем полный URL
+if (strpos($page_og_image, 'http') !== 0) {
+    $page_og_image_full = $baseUrl . (strpos($page_og_image, '/') === 0 ? $page_og_image : '/' . $page_og_image);
+} else {
+    $page_og_image_full = $page_og_image;
+}
+
 // Экранирование для безопасности
 function esc_html($text) {
     return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
@@ -108,6 +119,9 @@ function esc_html($text) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo esc_html($page_title); ?></title>
     
+    <!-- Canonical URL -->
+    <link rel="canonical" href="<?php echo esc_html($canonicalUrl); ?>">
+    
     <!-- Meta Description -->
     <meta name="description" content="<?php echo esc_html($page_description); ?>">
     
@@ -118,15 +132,57 @@ function esc_html($text) {
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="<?php echo esc_html($canonicalUrl); ?>">
     <meta property="og:title" content="<?php echo esc_html($page_og_title); ?>">
     <meta property="og:description" content="<?php echo esc_html($page_og_description); ?>">
-    <meta property="og:image" content="<?php echo esc_html($page_og_image); ?>">
+    <meta property="og:image" content="<?php echo esc_html($page_og_image_full); ?>">
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?php echo esc_html($page_og_title); ?>">
     <meta name="twitter:description" content="<?php echo esc_html($page_og_description); ?>">
-    <meta name="twitter:image" content="<?php echo esc_html($page_og_image); ?>">
+    <meta name="twitter:image" content="<?php echo esc_html($page_og_image_full); ?>">
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "MUT Umzüge & Transport",
+        "image": "<?php echo esc_html($baseUrl . '/assets/images/logo-v2.svg'); ?>",
+        "@id": "<?php echo esc_html($baseUrl); ?>",
+        "url": "<?php echo esc_html($baseUrl); ?>",
+        "telephone": "+4961113702579",
+        "priceRange": "$$",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Mainzer Straße 97",
+            "addressLocality": "Wiesbaden",
+            "postalCode": "65189",
+            "addressCountry": "DE"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 50.0793,
+            "longitude": 8.2405
+        },
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "18:00"
+        },
+        "sameAs": [
+            "https://mut-umzug.de"
+        ]
+    }
+    </script>
     
     <!-- Preconnect для шрифтов -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

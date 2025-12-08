@@ -7,6 +7,25 @@
 $requestUri = $_SERVER['REQUEST_URI'];
 $requestPath = parse_url($requestUri, PHP_URL_PATH);
 
+// Обработка robots.txt
+if ($requestPath === '/robots.txt') {
+    $robotsFile = __DIR__ . '/robots.txt';
+    if (file_exists($robotsFile)) {
+        header('Content-Type: text/plain; charset=utf-8');
+        readfile($robotsFile);
+        return true;
+    }
+}
+
+// Обработка sitemap.xml
+if ($requestPath === '/sitemap.xml') {
+    $sitemapFile = __DIR__ . '/sitemap.xml.php';
+    if (file_exists($sitemapFile)) {
+        require $sitemapFile;
+        return true;
+    }
+}
+
 // Убираем начальный и конечный слэши
 $cleanPath = trim($requestPath, '/');
 
