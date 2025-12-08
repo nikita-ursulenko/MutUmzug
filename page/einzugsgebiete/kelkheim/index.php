@@ -8,6 +8,7 @@ require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/HeroSectionWhite.php';
 require_once $rootDir . '/components/AlternatingSection.php';
 require_once $rootDir . '/components/Advantages.php';
+require_once $rootDir . '/components/AdvantagesCards.php';
 require_once $rootDir . '/components/Reviews.php';
 require_once $rootDir . '/components/FAQ.php';
 require_once $rootDir . '/components/FinalCTA.php';
@@ -104,61 +105,29 @@ require_once $rootDir . '/Layout/header.php';
         ]
     ); ?>
 
-    <!-- Advantages Header Section -->
-    <section class="advantages-header-section">
-        <div class="container">
-            <div class="advantages-header-wrapper">
-                <div class="advantages-header-spacer"></div>
-                <div class="advantages-header-content">
-                    <h2 class="advantages-header-title">Ihre Vorteile mit MUT Umzüge & Transport in Kelkheim</h2>
-                    <div class="advantages-header-subtitle-wrapper">
-                        <p class="advantages-header-subtitle">Ein Umzug mit MUT Umzüge & Transport bringt Ihnen zahlreiche Vorteile:</p>
-                    </div>
-                </div>
-                <div class="advantages-header-spacer"></div>
-            </div>
-        </div>
-    </section>
-
     <!-- Advantages Cards Section -->
-    <section class="advantages-cards-section">
-        <div class="container">
-            <div class="advantages-cards-wrapper">
-                <div class="advantages-card-margin">
-                    <div class="advantages-card">
-                        <div class="advantages-card-content">
-                            <h3 class="advantages-card-title">Detaillierte Planung</h3>
-                            <p class="advantages-card-description">Jeder Umzug wird auf Ihre Situation abgestimmt</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="advantages-card-margin">
-                    <div class="advantages-card">
-                        <div class="advantages-card-content">
-                            <h3 class="advantages-card-title">Kostenkontrolle</h3>
-                            <p class="advantages-card-description">Transparente Preisstruktur und Möglichkeit zum Preisvergleich</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="advantages-card-margin">
-                    <div class="advantages-card">
-                        <div class="advantages-card-content">
-                            <h3 class="advantages-card-title">Kompetentes Team</h3>
-                            <p class="advantages-card-description">Professionelle Hilfe vom Verpacken bis zur Ankunft</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="advantages-card-margin">
-                    <div class="advantages-card">
-                        <div class="advantages-card-content">
-                            <h3 class="advantages-card-title">Rundum-Service</h3>
-                            <p class="advantages-card-description">Alles aus einer Hand – für Ihren sorgenfreien Umzug</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?= AdvantagesCards::render(
+        'Ihre Vorteile mit MUT Umzüge & Transport in Kelkheim',
+        'Ein Umzug mit MUT Umzüge & Transport bringt Ihnen zahlreiche Vorteile:',
+        [
+            [
+                'title' => 'Detaillierte Planung',
+                'description' => 'Jeder Umzug wird auf Ihre Situation abgestimmt'
+            ],
+            [
+                'title' => 'Kostenkontrolle',
+                'description' => 'Transparente Preisstruktur und Möglichkeit zum Preisvergleich'
+            ],
+            [
+                'title' => 'Kompetentes Team',
+                'description' => 'Professionelle Hilfe vom Verpacken bis zur Ankunft'
+            ],
+            [
+                'title' => 'Rundum-Service',
+                'description' => 'Alles aus einer Hand – für Ihren sorgenfreien Umzug'
+            ]
+        ]
+    ); ?>
 
     <!-- Advantages Section -->
     <?= Advantages::render(
@@ -167,18 +136,18 @@ require_once $rootDir . '/Layout/header.php';
         [
             [
                 'icon' => '/assets/images/main/svg/delivery.svg',
-                'title' => 'Fachgerechter Transport',
-                'text' => 'Sicherer und sorgfältiger Transport Ihrer Möbel, Elektrogeräte & Wertgegenstände durch erfahrene Profis.'
+                'title' => 'Sicherer Transport',
+                'text' => 'Wir garantieren, dass Ihre Möbel unversehrt am Zielort ankommen – mit Sorgfalt und Expertise.'
             ],
             [
                 'icon' => '/assets/images/main/svg/contact.svg',
                 'title' => 'Versicherungsschutz inklusive',
-                'text' => 'Ihre Möbel und Habseligkeiten sind während des gesamten Umzugs versichert – für Ihre Sicherheit.'
+                'text' => 'Im unwahrscheinlichen Fall eines Schadens sind Ihre Gegenstände versichert – ganz ohne Aufpreis.'
             ],
             [
                 'icon' => '/assets/images/main/svg/angebot.svg',
-                'title' => 'Steuerfrei Umziehen',
-                'text' => 'NATO- und US-Soldaten profitieren von steuerfreien Umzügen durch VAT-Formular-Unterstützung.'
+                'title' => 'Steuerfreie Umzüge',
+                'text' => 'NATO- und US-Militärangehörige profitieren von steuerfreien Umzügen durch VAT-Formularregelungen.'
             ]
         ],
         [
@@ -220,62 +189,24 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- FAQ Section -->
     <?= FAQ::render(
-        'FAQ zum Umzugsservice Kelkheim von MUT Umzüge & Transport',
+        'FAQ zum Umzugsservice Eschborn von MUT Umzüge & Transport',
+        null,
         null,
         [
-            [
-                'question' => 'Was beinhaltet der Umzugsservice Kelkheim von MUT Umzüge & Transport?',
-                'answer' => 'Unser Umzugsservice Kelkheim umfasst alles, was Sie für einen reibungslosen Umzug benötigen. Von der Umzugsplanung bis zum sicheren Transport Ihrer Möbel und Kisten – wir kümmern uns um jeden Schritt, egal ob es sich um einen Gewerbeumzug oder einen Seniorenumzug handelt.'
-            ],
-            [
-                'question' => 'Wie kann ich die Umzugspreise vergleichen?',
-                'answer' => 'Mit MUT Umzüge & Transport können Sie ganz einfach Umzugspreise vergleichen. Wir bieten transparente Angebote, die es Ihnen ermöglichen, die besten Preise für den gewünschten Service zu finden, ohne versteckte Kosten.'
-            ],
-            [
-                'question' => 'Was muss ich bei einem Gewerbeumzug beachten?',
-                'answer' => 'Bei einem Gewerbeumzug ist es besonders wichtig, dass der Umzug schnell und effizient durchgeführt wird, um die Geschäftsabläufe nicht unnötig zu stören. MUT Umzüge & Transport hilft Ihnen bei der Umzugsplanung und sorgt für einen reibungslosen Übergang.'
-            ],
-            [
-                'question' => 'Wie läuft ein Seniorenumzug mit MUT Umzüge & Transport ab?',
-                'answer' => 'Ein Seniorenumzug erfordert besondere Sorgfalt. Wir kümmern uns um alles – vom sicheren Verpacken bis hin zum Transport. Unser Team ist auf den behutsamen Umgang mit den Habseligkeiten älterer Menschen spezialisiert.'
-            ],
-            [
-                'question' => 'Was ist in der Umzugsplanung enthalten?',
-                'answer' => 'Die Umzugsplanung bei MUT Umzüge & Transport umfasst die genaue Planung des Umzugsablaufs. Wir besprechen Ihre Wünsche, den Zeitrahmen und alles, was für einen erfolgreichen Umzug notwendig ist, damit keine Details übersehen werden.'
-            ],
-            [
-                'question' => 'Bieten Sie auch eine Umzugsberatung an?',
-                'answer' => 'Ja, wir bieten Ihnen eine umfassende Umzugsberatung. Dabei helfen wir Ihnen, die besten Entscheidungen für Ihren Umzugsservice Kelkheim zu treffen, sei es bei der Auswahl des richtigen Datums oder bei der Umzugsplanung.'
-            ],
-            [
-                'question' => 'Kann ich den Umzug auch kurzfristig buchen?',
-                'answer' => 'Ja, wir bieten auch kurzfristige Termine für Ihren Umzugsservice Kelkheim an. Kontaktieren Sie uns einfach, und wir finden eine Lösung, die zu Ihrem Zeitplan passt, auch wenn der Umzug dringend ansteht.'
-            ],
-            [
-                'question' => 'Wie viele Umzugshelfer benötige ich?',
-                'answer' => 'Die Anzahl der Umzugshelfer hängt vom Umfang des Umzugs ab. Bei einem Gewerbeumzug oder einem größeren Umzug planen wir die optimale Anzahl an Helfern in der Umzugsplanung, um den Umzug schnell und effizient durchzuführen.'
-            ],
-            [
-                'question' => 'Gibt es eine Mindestbuchungsdauer für den Umzugsservice Kelkheim?',
-                'answer' => 'Es gibt keine Mindestbuchungsdauer für unseren Umzugsservice Kelkheim, aber je früher Sie uns buchen, desto besser können wir Ihnen bei der Planung und den Preisen entgegenkommen. Wir bieten flexible Zeitrahmen, die Ihren Anforderungen entsprechen.'
-            ],
-            [
-                'question' => 'Was passiert, wenn während des Umzugs Schäden auftreten?',
-                'answer' => 'Unsere erfahrenen Mitarbeiter sorgen dafür, dass während des Umzugsservice Kelkheim keine Schäden entstehen. Sollte dennoch etwas zu Bruch gehen, ist unser Unternehmen versichert, sodass Sie sich keine Sorgen machen müssen.'
-            ]
-        ],
-        [
-            'section_class' => 'faq-section'
+            'section_class' => 'faq-section',
+            'use_einzugsgebiete_template' => true,
+            'einzugsgebiete_location' => 'Eschborn'
         ]
     );
     ?>
 
     <!-- Final CTA Section -->
     <?= FinalCTA::render(
-        'Jetzt Ihren Umzug mit MUT Umzüge & Transport in Kelkheim planen!',
+        'Jetzt den Umzug in Kelkheim mit MUT Umzüge & Transport planen!',
         [
-            'Nutzen Sie unseren professionellen Umzugsservice Kelkheim, um stressfrei, organisiert und zum fairen Preis umzuziehen – egal ob privat oder gewerblich.',
-            'Kontaktieren Sie uns noch heute für ein kostenloses Beratungsgespräch oder fordern Sie direkt Ihr unverbindliches Angebot an!'
+            'Lassen Sie Ihren Umzug in Kelkheim professionell begleiten! Ob Sie als Privatperson oder Unternehmer umziehen – MUT Umzüge & Transport ist Ihr Partner für effiziente und stressfreie Umzüge. Seniorenumzug, Firmenumzug oder individuelle Planung – wir stehen Ihnen mit Erfahrung und Engagement zur Seite.',
+            'Vereinbaren Sie jetzt einen Termin zur Beratung und lassen Sie sich ein unverbindliches Angebot erstellen. Unser Team freut sich darauf, Sie bei Ihrem Umzug in Kelkheim zu unterstützen – schnell, flexibel und persönlich.',
+            '<strong>Starten Sie jetzt – mit MUT Umzüge & Transport an Ihrer Seite!</strong>'
         ],
         [
             'text' => 'JETZT RÜCKRUF ANFORDERN',

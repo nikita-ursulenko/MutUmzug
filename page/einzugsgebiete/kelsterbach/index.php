@@ -8,6 +8,7 @@ require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/HeroSectionWhite.php';
 require_once $rootDir . '/components/AlternatingSection.php';
 require_once $rootDir . '/components/Advantages.php';
+require_once $rootDir . '/components/AdvantagesCards.php';
 require_once $rootDir . '/components/Reviews.php';
 require_once $rootDir . '/components/FAQ.php';
 require_once $rootDir . '/components/FinalCTA.php';
@@ -41,9 +42,9 @@ require_once $rootDir . '/Layout/header.php';
     <?= AlternatingSection::render(
         'Alles über den Umzugsservice Kelsterbach',
         [
-            'Der Umzugsservice Kelsterbach von MUT Umzüge & Transport deckt alle Leistungen ab, die Sie für einen erfolgreichen Umzug benötigen. Egal, ob Sie als Privatkunde Ihr neues Zuhause beziehen oder als Unternehmen einen Standortwechsel planen – wir übernehmen die vollständige Organisation, Planung und Durchführung Ihres Umzugs.',
-            'Unsere erfahrenen Umzugsprofis sorgen für einen reibungslosen Ablauf – effizient, sicher und stressfrei. Speziell für <strong>Gewerbeumzüge</strong> bieten wir flexible Konzepte, die Ihre betrieblichen Abläufe kaum beeinträchtigen. Bei <strong>Seniorenumzügen</strong> gehen wir besonders einfühlsam vor und stehen mit Respekt und Geduld zur Seite.',
-            'Zudem helfen wir Ihnen, <strong>Umzugspreise zu vergleichen</strong>, damit Sie volle Kostenkontrolle behalten und keine unerwarteten Ausgaben entstehen. Vertrauen Sie dem erfahrenen Team von MUT Umzüge & Transport – Ihrem Umzugsservice für Kelsterbach und Umgebung.'
+            'Der Umzugsservice Kelsterbach von MUT Umzüge & Transport bietet Ihnen alle Leistungen aus einer Hand – von der ersten Beratung über das Verpacken bis hin zum sicheren Transport. Ganz gleich, ob Sie als Privatperson in einen neuen Wohnraum ziehen oder als Unternehmen einen Standortwechsel planen, wir begleiten Sie Schritt für Schritt.',
+            'Für Unternehmen entwickeln wir maßgeschneiderte Konzepte, um Geschäftsunterbrechungen beim Gewerbeumzug zu minimieren. Bei einem Seniorenumzug legen wir besonderen Wert auf Sensibilität und Vertrauen. Sie profitieren zudem davon, dass wir Ihnen helfen, Umzugspreise zu vergleichen – für maximale Transparenz ohne versteckte Kosten.',
+            'Unser Umzugsservice ist nicht nur in Kelsterbach, sondern auch in umliegenden Ortschaften wie Geisenheim, Eltville, Oestrich-Winkel und dem Rheingau aktiv. Verlassen Sie sich auf Erfahrung, Verlässlichkeit und faire Preise – mit MUT Umzüge & Transport an Ihrer Seite.'
         ],
         '/assets/images/einzugsgebiete/kelsterbach/most-kelsterbach.png',
         'left',
@@ -55,10 +56,10 @@ require_once $rootDir . '/Layout/header.php';
             'title_class' => 'europa-umzug-section-title',
             'text_class' => 'europa-umzug-about-text',
             'list' => [
-                'Individuelle Umzugslösungen – lokal, regional und international',
-                'Sicherer Transport von Möbeln, Technik und empfindlichen Gegenständen',
-                'Zuverlässige Umzugsteams mit langjähriger Erfahrung',
-                'Flexible Planung bei kurzfristigen Anfragen oder Sonderwünschen'
+                'Individuelle Umzugslösungen – lokal & deutschlandweit',
+                'Fachgerechter Transport empfindlicher Güter',
+                'Erfahrenes Team für Planung & Durchführung',
+                'Kurzfristige Termine & flexible Organisation'
             ],
             'list_class' => 'europa-umzug-features-list'
         ]
@@ -68,9 +69,8 @@ require_once $rootDir . '/Layout/header.php';
     <?= AlternatingSection::render(
         'So funktioniert unser Umzugsservice Kelsterbach',
         [
-            'Mit unserem <strong>Umzugsservice Kelsterbach</strong> genießen Sie eine umfassende Betreuung von Anfang an. Bereits bei der <strong>Umzugsplanung</strong> nehmen wir uns Zeit, um Ihre Anforderungen und Wünsche genau zu verstehen. Gemeinsam erstellen wir ein detailliertes Konzept inklusive Zeitplan, benötigter Helfer und geeignetem Transportmaterial.',
-            'Für <strong>Gewerbeumzüge</strong> bieten wir eine strukturierte Vorgehensweise, damit Ihre Arbeit schnell am neuen Standort weitergehen kann. Bei <strong>Seniorenumzügen</strong> legen wir besonderen Wert auf Vertrauen, Sicherheit und persönliche Betreuung.',
-            'Sobald alle Details geklärt sind, übernehmen wir den Transport: fachgerechtes Verpacken, sorgfältiges Verladen und sicherer Transport bis an den Zielort. Sie erhalten die Möglichkeit, <strong>Umzugspreise zu vergleichen</strong> – so bleiben Sie finanziell flexibel und gut informiert.'
+            'Mit MUT Umzüge & Transport starten Sie stressfrei in Ihr neues Zuhause oder Büro. Unser Umzugsservice Kelsterbach beginnt mit einer persönlichen Beratung und einer präzisen Planung. Wir erstellen mit Ihnen einen individuellen Umzugsplan: von Umzugsdatum über Materialeinsatz bis zur Anzahl der Helfer.',
+            'Für Seniorenumzüge nehmen wir uns besonders viel Zeit und sorgen für einen ruhigen, sicheren Ablauf. Gewerbekunden profitieren von schneller Durchführung bei minimalen Ausfallzeiten. Nach der Planung folgt die fachgerechte Verpackung, Verladung und der sichere Transport Ihres Inventars. Natürlich helfen wir Ihnen auch dabei, Angebote und Umzugspreise zu vergleichen, damit Sie volle Kostentransparenz haben.'
         ],
         '/assets/images/einzugsgebiete/kelsterbach/function-kelsterbach.png',
         'right',
@@ -88,10 +88,10 @@ require_once $rootDir . '/Layout/header.php';
     <?= AlternatingSection::render(
         'Umzugsservice Kelsterbach: Für Privatkunden und Unternehmen ideal',
         [
-            'Unser Umzugsservice in Kelsterbach richtet sich gezielt an die Bedürfnisse von <strong>Privatpersonen</strong> und <strong>Unternehmen</strong>.',
-            '<strong>Privatkunden</strong> unterstützen wir bei Familienumzügen oder sensiblen <strong>Seniorenumzügen</strong> – mit Herz, Verstand und Fingerspitzengefühl.',
-            '<strong>Unternehmen</strong> bieten wir professionelle und termingenaue Lösungen für den <strong>Gewerbeumzug</strong>, sodass die Geschäftstätigkeit möglichst reibungslos weiterlaufen kann.',
-            'Zusätzlich ermöglichen wir Ihnen, <strong>Umzugspreise transparent zu vergleichen</strong>, um eine fundierte Entscheidung treffen zu können. MUT Umzüge & Transport passt sich dabei individuell Ihrer Situation an – ob privat oder geschäftlich.'
+            'Ob Eigenheim, Mietwohnung, Büro oder Ladenlokal – unser Umzugsservice in Kelsterbach ist auf verschiedenste Anforderungen vorbereitet.',
+            'Für Privatkunden bieten wir besonders beim Seniorenumzug einen sensiblen, persönlichen Service, der auf Ihre Bedürfnisse eingeht.',
+            'Gewerbliche Umzüge realisieren wir so, dass der laufende Betrieb möglichst nicht gestört wird – mit durchdachter Planung, starker Logistik und termintreuer Ausführung.',
+            'Zusätzlich erhalten Sie transparente Preisangebote, damit Sie gut informiert Ihre Entscheidung treffen können.'
         ],
         '/assets/images/einzugsgebiete/kelsterbach/box-kelsterbach.png',
         'left',
@@ -105,61 +105,49 @@ require_once $rootDir . '/Layout/header.php';
         ]
     ); ?>
 
-    <!-- Benefits Header Section -->
-    <section class="advantages-header-section">
-        <div class="container">
-            <div class="advantages-header-wrapper">
-                <div class="advantages-header-spacer"></div>
-                <div class="advantages-header-content">
-                    <h2 class="advantages-header-title">Entdecken Sie die Vorteile unseres Umzugsservice Kelsterbach</h2>
-                    <div class="advantages-header-subtitle-wrapper">
-                        <p class="advantages-header-subtitle">Der Umzugsservice Kelsterbach bietet zahlreiche Vorteile, die Ihnen Zeit, Geld und Nerven sparen:</p>
-                    </div>
-                </div>
-                <div class="advantages-header-spacer"></div>
-            </div>
-        </div>
-    </section>
+    <!-- Benefits Section -->
+    <?= AlternatingSection::render(
+        'Entdecken Sie die Vorteile unseres Umzugsservice Kelsterbach',
+        [
+            'Mit MUT Umzüge & Transport genießen Sie zahlreiche Vorteile, die Ihren Umzug in Kelsterbach besonders angenehm und effizient gestalten. Unsere detaillierte Planung orientiert sich exakt an Ihren individuellen Wünschen – ganz gleich, ob es sich um einen privaten oder gewerblichen Umzug handelt. Dank des transparenten Preisvergleichs behalten Sie stets den Überblick über die Kosten und treffen fundierte Entscheidungen ohne böse Überraschungen.',
+            'Wir bieten Ihnen alle Leistungen aus einer Hand – vom Verpacken über den sicheren Transport bis hin zur Möbelmontage. Dabei arbeiten wir stets pünktlich, diskret und professionell, auch bei sensiblen Umzügen wie Seniorenumzügen oder Betriebsverlagerungen. Als regional verwurzeltes Unternehmen mit Sitz in Wiesbaden kennen wir die Gegebenheiten in Kelsterbach und dem gesamten Rheingau bestens – das spart Zeit, Wege und Nerven.',
+            'Vertrauen Sie auf Erfahrung, Qualität und echte Kundennähe – für einen sorgenfreien Umzug mit persönlichem Service.'
+        ],
+        '/assets/images/einzugsgebiete/kelsterbach/relocare-box-kelsterbach.png',
+        'right',
+        [
+            'section_class' => 'europa-umzug-benefits-section',
+            'wrapper_class' => 'europa-umzug-benefits-wrapper',
+            'image_column_class' => 'europa-umzug-benefits-image-column',
+            'text_column_class' => 'europa-umzug-benefits-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-benefits-text'
+        ]
+    ); ?>
 
-    <!-- Benefits Cards Section -->
-    <section class="advantages-cards-section">
-        <div class="container">
-            <div class="advantages-cards-wrapper">
-                <div class="advantages-card-margin">
-                    <div class="advantages-card">
-                        <div class="advantages-card-content">
-                            <h3 class="advantages-card-title">Detaillierte Umzugsplanung</h3>
-                            <p class="advantages-card-description">für volle Kontrolle über Ablauf und Kosten</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="advantages-card-margin">
-                    <div class="advantages-card">
-                        <div class="advantages-card-content">
-                            <h3 class="advantages-card-title">Transparente Preisgestaltung</h3>
-                            <p class="advantages-card-description">Umzugspreise vergleichen & Angebote abstimmen</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="advantages-card-margin">
-                    <div class="advantages-card">
-                        <div class="advantages-card-content">
-                            <h3 class="advantages-card-title">Erfahrene Teams</h3>
-                            <p class="advantages-card-description">sorgfältige Behandlung von Möbeln und Eigentum</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="advantages-card-margin">
-                    <div class="advantages-card">
-                        <div class="advantages-card-content">
-                            <h3 class="advantages-card-title">Schnelle Abwicklung</h3>
-                            <p class="advantages-card-description">damit Sie sich rasch in Ihrem neuen Zuhause oder Büro einleben können</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Advantages Cards Section -->
+    <?= AdvantagesCards::render(
+        'Entdecken Sie die Vorteile unseres Umzugsservice Kelsterbach',
+        'Der Umzugsservice Kelsterbach bietet zahlreiche Vorteile, die Ihnen Zeit, Geld und Nerven sparen:',
+        [
+            [
+                'title' => 'Detaillierte Umzugsplanung',
+                'description' => 'für volle Kontrolle über Ablauf und Kosten'
+            ],
+            [
+                'title' => 'Transparente Preisgestaltung',
+                'description' => 'Umzugspreise vergleichen & Angebote abstimmen'
+            ],
+            [
+                'title' => 'Erfahrene Teams',
+                'description' => 'sorgfältige Behandlung von Möbeln und Eigentum'
+            ],
+            [
+                'title' => 'Schnelle Abwicklung',
+                'description' => 'damit Sie sich rasch in Ihrem neuen Zuhause oder Büro einleben können'
+            ]
+        ]
+    ); ?>
 
     <!-- Advantages Section -->
     <?= Advantages::render(
@@ -167,19 +155,19 @@ require_once $rootDir . '/Layout/header.php';
         null,
         [
             [
-                'icon' => '/assets/images/main/svg/angebot.svg',
+                'icon' => '/assets/images/main/svg/delivery.svg',
                 'title' => 'Fachgerechter Transport',
-                'text' => 'Ihre Möbel und Gegenstände kommen sicher und unbeschädigt an – dank geschultem Personal und moderner Ausstattung.'
+                'text' => 'Sicherer und sorgfältiger Transport Ihrer Möbel, Elektrogeräte & Wertgegenstände durch erfahrene Profis.'
             ],
             [
                 'icon' => '/assets/images/main/svg/contact.svg',
-                'title' => 'Versicherung inklusive',
-                'text' => 'Ihr Hab und Gut ist während des Umzugs versichert. Für Ihre Sicherheit – ohne zusätzliche Kosten.'
+                'title' => 'Versicherungsschutz inklusive',
+                'text' => 'Ihre Möbel und Habseligkeiten sind während des gesamten Umzugs versichert – für Ihre Sicherheit.'
             ],
             [
-                'icon' => '/assets/images/main/svg/delivery.svg',
-                'title' => 'Steuerfrei Umziehen für NATO- und US-Soldaten',
-                'text' => 'Dank VAT Forms können Angehörige der US-Streitkräfte und NATO-Mitglieder steuerfrei umziehen und bares Geld sparen.'
+                'icon' => '/assets/images/main/svg/angebot.svg',
+                'title' => 'Steuerfrei Umziehen',
+                'text' => 'NATO- und US-Soldaten profitieren von steuerfreien Umzügen durch VAT-Formular-Unterstützung.'
             ]
         ],
         [
@@ -221,62 +209,23 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- FAQ Section -->
     <?= FAQ::render(
-        'FAQ zum Umzugsservice Kelsterbach von MUT Umzüge & Transport',
+        'FAQ zum Umzugsservice Eschborn von MUT Umzüge & Transport',
+        null,
         null,
         [
-            [
-                'question' => 'Was beinhaltet der Umzugsservice Kelsterbach von MUT Umzüge & Transport?',
-                'answer' => 'Unser Umzugsservice Kelsterbach umfasst alles, was Sie für einen reibungslosen Umzug benötigen. Von der Umzugsplanung bis zum sicheren Transport Ihrer Möbel und Kisten – wir kümmern uns um jeden Schritt, egal ob es sich um einen Gewerbeumzug oder einen Seniorenumzug handelt.'
-            ],
-            [
-                'question' => 'Wie kann ich die Umzugspreise vergleichen?',
-                'answer' => 'Mit MUT Umzüge & Transport können Sie ganz einfach Umzugspreise vergleichen. Wir bieten transparente Angebote, die es Ihnen ermöglichen, die besten Preise für den gewünschten Service zu finden, ohne versteckte Kosten.'
-            ],
-            [
-                'question' => 'Was muss ich bei einem Gewerbeumzug beachten?',
-                'answer' => 'Bei einem Gewerbeumzug ist es besonders wichtig, dass der Umzug schnell und effizient durchgeführt wird, um die Geschäftsabläufe nicht unnötig zu stören. MUT Umzüge & Transport hilft Ihnen bei der Umzugsplanung und sorgt für einen reibungslosen Übergang.'
-            ],
-            [
-                'question' => 'Wie läuft ein Seniorenumzug mit MUT Umzüge & Transport ab?',
-                'answer' => 'Ein Seniorenumzug erfordert besondere Sorgfalt. Wir kümmern uns um alles – vom sicheren Verpacken bis hin zum Transport. Unser Team ist auf den behutsamen Umgang mit den Habseligkeiten älterer Menschen spezialisiert.'
-            ],
-            [
-                'question' => 'Was ist in der Umzugsplanung enthalten?',
-                'answer' => 'Die Umzugsplanung bei MUT Umzüge & Transport umfasst die genaue Planung des Umzugsablaufs. Wir besprechen Ihre Wünsche, den Zeitrahmen und alles, was für einen erfolgreichen Umzug notwendig ist, damit keine Details übersehen werden.'
-            ],
-            [
-                'question' => 'Bieten Sie auch eine Umzugsberatung an?',
-                'answer' => 'Ja, wir bieten Ihnen eine umfassende Umzugsberatung. Dabei helfen wir Ihnen, die besten Entscheidungen für Ihren Umzugsservice Kelsterbach zu treffen, sei es bei der Auswahl des richtigen Datums oder bei der Umzugsplanung.'
-            ],
-            [
-                'question' => 'Kann ich den Umzug auch kurzfristig buchen?',
-                'answer' => 'Ja, wir bieten auch kurzfristige Termine für Ihren Umzugsservice Kelsterbach an. Kontaktieren Sie uns einfach, und wir finden eine Lösung, die zu Ihrem Zeitplan passt, auch wenn der Umzug dringend ansteht.'
-            ],
-            [
-                'question' => 'Wie viele Umzugshelfer benötige ich?',
-                'answer' => 'Die Anzahl der Umzugshelfer hängt vom Umfang des Umzugs ab. Bei einem Gewerbeumzug oder einem größeren Umzug planen wir die optimale Anzahl an Helfern in der Umzugsplanung, um den Umzug schnell und effizient durchzuführen.'
-            ],
-            [
-                'question' => 'Gibt es eine Mindestbuchungsdauer für den Umzugsservice Kelsterbach?',
-                'answer' => 'Es gibt keine Mindestbuchungsdauer für unseren Umzugsservice Kelsterbach, aber je früher Sie uns buchen, desto besser können wir Ihnen bei der Planung und den Preisen entgegenkommen. Wir bieten flexible Zeitrahmen, die Ihren Anforderungen entsprechen.'
-            ],
-            [
-                'question' => 'Was passiert, wenn während des Umzugs Schäden auftreten?',
-                'answer' => 'Unsere erfahrenen Mitarbeiter sorgen dafür, dass während des Umzugsservice Kelsterbach keine Schäden entstehen. Sollte dennoch etwas zu Bruch gehen, ist unser Unternehmen versichert, sodass Sie sich keine Sorgen machen müssen.'
-            ]
-        ],
-        [
-            'section_class' => 'faq-section'
+            'section_class' => 'faq-section',
+            'use_einzugsgebiete_template' => true,
+            'einzugsgebiete_location' => 'Eschborn'
         ]
     );
     ?>
 
     <!-- Final CTA Section -->
     <?= FinalCTA::render(
-        'Jetzt Umzug in Kelsterbach mit MUT Umzüge & Transport planen!',
+        'Jetzt Ihren Umzug mit MUT Umzüge & Transport in Kelsterbach planen!',
         [
-            'Nutzen Sie unseren Umzugsservice Kelsterbach, um Ihren Umzug effizient und entspannt zu gestalten – egal ob privat oder gewerblich.',
-            'Kontaktieren Sie uns noch heute, um ein unverbindliches, maßgeschneidertes Angebot zu erhalten. Unser freundliches Team steht Ihnen mit Rat und Tat zur Seite – schnell, professionell und zuverlässig.'
+            'Nutzen Sie unseren professionellen Umzugsservice Kelsterbach, um stressfrei, organisiert und zum fairen Preis umzuziehen – egal ob privat oder gewerblich.',
+            'Kontaktieren Sie uns noch heute für ein kostenloses Beratungsgespräch oder fordern Sie direkt Ihr unverbindliches Angebot an!'
         ],
         [
             'text' => 'JETZT RÜCKRUF ANFORDERN',

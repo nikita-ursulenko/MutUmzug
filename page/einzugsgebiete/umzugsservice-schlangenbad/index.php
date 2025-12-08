@@ -184,52 +184,13 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- FAQ Section -->
     <?= FAQ::render(
-        'FAQ zum Umzugsservice Schlangenbad von MUT Umzüge & Transport',
+        'FAQ zum Umzugsservice Eschborn von MUT Umzüge & Transport',
+        null,
         null,
         [
-            [
-                'question' => 'Wie lange im Voraus sollte ich meinen Umzug planen?',
-                'answer' => 'Idealerweise sollten Sie Ihren Umzug 4–6 Wochen im Voraus planen, damit ausreichend Zeit für die Organisation, Terminabsprachen und mögliche Behördengänge bleibt. Kurzfristige Umzüge sind aber auch möglich – sprechen Sie uns einfach an.'
-            ],
-            [
-                'question' => 'Können kurzfristige Umzüge organisiert werden?',
-                'answer' => 'Ja, wir bieten auch kurzfristige Umzugslösungen an. Dank unseres flexiblen Teams und klarer Strukturen können wir in vielen Fällen auch sehr kurzfristige Umzüge realisieren – je nach Kapazität.'
-            ],
-            [
-                'question' => 'Wie läuft ein Seniorenumzug ab?',
-                'answer' => 'Ein Seniorenumzug erfolgt bei uns besonders rücksichtsvoll und mit viel Feingefühl. Wir übernehmen auf Wunsch die komplette Organisation, den Abbau, Verpackungsarbeiten, Transport und Aufbau – damit sich Senioren sicher und begleitet fühlen.'
-            ],
-            [
-                'question' => 'Welche Leistungen sind im Preis enthalten?',
-                'answer' => 'In unseren Angeboten sind Beratung, Umzugsplanung, Transport, Be- und Entladen sowie die gesetzliche Versicherung enthalten. Zusätzliche Leistungen wie Verpackungsmaterial oder Montageservice können individuell ergänzt werden.'
-            ],
-            [
-                'question' => 'Was kostet ein Umzug in Schlangenbad?',
-                'answer' => 'Die Kosten hängen von Umfang, Entfernung, Stockwerk, Sonderwünschen und Aufwand ab. Nach einem kurzen Beratungsgespräch erstellen wir Ihnen ein transparentes, unverbindliches Angebot – zugeschnitten auf Ihre Anforderungen.'
-            ],
-            [
-                'question' => 'Wie funktioniert der Preisvergleich?',
-                'answer' => 'Wir helfen Ihnen, verschiedene Leistungsangebote und Umzugspreise transparent zu vergleichen. Dabei beraten wir Sie, welche Leistungen Sie wirklich benötigen – ohne versteckte Kosten oder unnötige Zusatzposten.'
-            ],
-            [
-                'question' => 'Kann ich Umzugskartons über Sie beziehen?',
-                'answer' => 'Ja, wir bieten stabile Umzugskartons, Kleiderboxen und Verpackungsmaterialien zur Miete oder zum Kauf an. Auf Wunsch liefern wir sie rechtzeitig vor dem Umzug zu Ihnen nach Hause.'
-            ],
-            [
-                'question' => 'Gibt es einen Ein- und Auspackservice?',
-                'answer' => 'Gerne übernehmen wir das Ein- und Auspacken Ihrer Möbel, Kleidung und Haushaltsgegenstände – sorgfältig, strukturiert und sicher. Dieser Service ist besonders bei Seniorenumzügen oder beruflich stark eingebundenen Personen beliebt.'
-            ],
-            [
-                'question' => 'Ist mein Hab und Gut versichert?',
-                'answer' => 'Ja, Ihre Umzugsgüter sind bei uns während Transport und Handling gesetzlich versichert. Auf Wunsch bieten wir zusätzliche Versicherungen für besonders wertvolle oder empfindliche Gegenstände an.'
-            ],
-            [
-                'question' => 'Gibt es spezielle Angebote für Firmenumzüge?',
-                'answer' => 'Ja, wir bieten individuelle Konzepte für Gewerbeumzüge, inklusive Abend- oder Wochenendumzügen, um Ausfallzeiten zu minimieren. Unsere Lösungen sind flexibel, effizient und auf Ihr Geschäft abgestimmt.'
-            ]
-        ],
-        [
-            'section_class' => 'faq-section'
+            'section_class' => 'faq-section',
+            'use_einzugsgebiete_template' => true,
+            'einzugsgebiete_location' => 'Eschborn'
         ]
     );
     ?>

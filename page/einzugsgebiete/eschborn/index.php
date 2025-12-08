@@ -22,8 +22,8 @@ require_once $rootDir . '/Layout/header.php';
 <main class="main-content">
     <!-- Hero Section -->
     <?= HeroSectionWhite::render(
-        'Umzugsservice Eschborn – Ihr Partner für Umzüge in Eschborn und Umgebung',
-        'Mit unserem <strong>Umzugsservice Eschborn</strong> bieten wir Ihnen individuelle Lösungen für Privat- und Firmenumzüge. Ob Seniorenumzug, detaillierte Umzugsplanung oder das Vergleichen von Umzugspreisen – <strong>MUT Umzüge & Transport aus Wiesbaden</strong> ist Ihr professioneller Partner für reibungslose Umzüge in Eschborn und der Region.',
+        'Umzugsservice Eschborn – Ihr verlässlicher Partner für stressfreie Umzüge',
+        'Ob privater Wohnungswechsel oder betrieblicher Standortwechsel – mit unserem <strong>Umzugsservice Eschborn</strong> von MUT Umzüge & Transport erhalten Sie individuell zugeschnittene Umzugslösungen. Wir stehen Ihnen von der ersten Planung bis zur letzten Kiste zuverlässig zur Seite – ganz gleich, ob es sich um einen Seniorenumzug handelt, Sie verschiedene Umzugspreise vergleichen möchten oder eine maßgeschneiderte Lösung für Ihr Unternehmen suchen. Ausgehend von Wiesbaden betreuen wir auch Kunden in Eschborn und Umgebung mit höchster Professionalität.',
         [
             'ratings' => [
                 '/assets/images/main/svg/myhammer-bewertung.svg',
@@ -39,11 +39,11 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- Content Section -->
     <?= AlternatingSection::render(
-        'Alles über den Umzugsservice Eschborn',
+        'Alles Wissenswerte zum Umzugsservice Eschborn',
         [
-            'Der Umzugsservice Eschborn von MUT Umzüge & Transport bietet Ihnen alle Leistungen aus einer Hand – von der ersten Beratung über das Verpacken bis hin zum sicheren Transport. Ganz gleich, ob Sie als Privatperson in einen neuen Wohnraum ziehen oder als Unternehmen einen Standortwechsel planen, wir begleiten Sie Schritt für Schritt.',
-            'Für Unternehmen entwickeln wir maßgeschneiderte Konzepte, um Geschäftsunterbrechungen beim Gewerbeumzug zu minimieren. Bei einem Seniorenumzug legen wir besonderen Wert auf Sensibilität und Vertrauen. Sie profitieren zudem davon, dass wir Ihnen helfen, Umzugspreise zu vergleichen – für maximale Transparenz ohne versteckte Kosten.',
-            'Unser Umzugsservice ist nicht nur in Eschborn, sondern auch in umliegenden Ortschaften wie Geisenheim, Eltville, Oestrich-Winkel und dem Rheingau aktiv. Verlassen Sie sich auf Erfahrung, Verlässlichkeit und faire Preise – mit MUT Umzüge & Transport an Ihrer Seite.'
+            'Unser Umzugsservice in Eschborn richtet sich sowohl an Privatpersonen als auch an Firmenkunden. Von der detaillierten Umzugsplanung über die Bereitstellung qualifizierter Umzugshelfer bis hin zur sicheren Lieferung Ihrer Einrichtung – wir übernehmen alle Schritte für Sie.',
+            'Für Unternehmen bieten wir strukturierte und zügige Umzüge, bei denen Ihr Geschäftsbetrieb möglichst ungestört weiterläuft. Auch bei sensiblen Seniorenumzügen agieren wir mit großem Einfühlungsvermögen und unterstützen ältere Menschen mit Respekt und Sorgfalt.',
+            'Dank unserer transparenten Preisgestaltung behalten Sie stets den Überblick über Ihre Umzugskosten. Wir helfen Ihnen dabei, verschiedene Angebote zu vergleichen und bieten faire Konditionen – ohne versteckte Gebühren. MUT Umzüge & Transport ist Ihr kompetenter Partner für einen entspannten Umzug in Eschborn und der Region.'
         ],
         '/assets/images/einzugsgebiete/eschborn/most-eschborn.png',
         'left',
@@ -55,10 +55,10 @@ require_once $rootDir . '/Layout/header.php';
             'title_class' => 'europa-umzug-section-title',
             'text_class' => 'europa-umzug-about-text',
             'list' => [
-                'Individuelle Umzugslösungen – lokal & deutschlandweit',
-                'Fachgerechter Transport empfindlicher Güter',
-                'Erfahrenes Team für Planung & Durchführung',
-                'Kurzfristige Termine & flexible Organisation'
+                'Persönliche Beratung und individuelle Umzugsplanung',
+                'Fachgerechter Möbel- und Spezialtransport',
+                'Erfahrene Teams mit professioneller Ausstattung',
+                'Flexible Terminvergabe – auch kurzfristig möglich'
             ],
             'list_class' => 'europa-umzug-features-list'
         ]
@@ -66,10 +66,11 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- How It Works Section -->
     <?= AlternatingSection::render(
-        'So funktioniert unser Umzugsservice in Eschborn',
+        'So läuft Ihr Umzug mit dem Umzugsservice Eschborn ab',
         [
-            'Mit MUT Umzüge & Transport starten Sie stressfrei in Ihr neues Zuhause oder Büro. Unser Umzugsservice Eschborn beginnt mit einer persönlichen Beratung und einer präzisen Planung. Wir erstellen mit Ihnen einen individuellen Umzugsplan: von Umzugsdatum über Materialeinsatz bis zur Anzahl der Helfer.',
-            'Für Seniorenumzüge nehmen wir uns besonders viel Zeit und sorgen für einen ruhigen, sicheren Ablauf. Gewerbekunden profitieren von schneller Durchführung bei minimalen Ausfallzeiten. Nach der Planung folgt die fachgerechte Verpackung, Verladung und der sichere Transport Ihres Inventars. Natürlich helfen wir Ihnen auch dabei, Angebote und Umzugspreise zu vergleichen, damit Sie volle Kostentransparenz haben.'
+            'Zu Beginn nehmen wir uns Zeit für eine umfassende Besichtigung und persönliche Beratung. Gemeinsam erstellen wir ein auf Sie abgestimmtes Konzept, das alle relevanten Aspekte berücksichtigt – vom Zeitplan über die Personalplanung bis zum passenden Verpackungsmaterial.',
+            'Besonders bei gewerblichen Umzügen ist eine effiziente Planung entscheidend, um Betriebsunterbrechungen zu vermeiden. Auch bei einem Seniorenumzug stehen wir Ihnen empathisch zur Seite und achten darauf, dass der Übergang in ein neues Zuhause so angenehm wie möglich verläuft.',
+            'Sobald alle Details geklärt sind, sorgen wir für den sicheren Transport – vom Einpacken bis zum Entladen am Zielort. Und das alles mit maximaler Sorgfalt und professionellem Equipment. Selbstverständlich unterstützen wir Sie beim Vergleich der Umzugspreise, um die für Sie passende Lösung zu finden.'
         ],
         '/assets/images/einzugsgebiete/eschborn/function-eschborn.png',
         'right',
@@ -85,12 +86,12 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- Perfect For Section -->
     <?= AlternatingSection::render(
-        'Umzugsservice Eschborn: Für Privatpersonen & Firmen',
+        'Umzugsservice Eschborn – individuell für Privatpersonen und Unternehmen',
         [
-            'Ob Eigenheim, Mietwohnung, Büro oder Ladenlokal – unser Umzugsservice in Eschborn ist auf verschiedenste Anforderungen vorbereitet.',
-            'Für Privatkunden bieten wir besonders beim Seniorenumzug einen sensiblen, persönlichen Service, der auf Ihre Bedürfnisse eingeht.',
-            'Gewerbliche Umzüge realisieren wir so, dass der laufende Betrieb möglichst nicht gestört wird – mit durchdachter Planung, starker Logistik und termintreuer Ausführung.',
-            'Zusätzlich erhalten Sie transparente Preisangebote, damit Sie gut informiert Ihre Entscheidung treffen können.'
+            'Egal, ob Sie innerhalb Eschborns umziehen oder einen internationalen Firmenstandortwechsel planen – MUT Umzüge & Transport bietet passgenaue Lösungen.',
+            'Privatkunden können sich auf einen reibungslosen Ablauf und individuelle Betreuung verlassen. Insbesondere bei einem Seniorenumzug legen wir großen Wert auf eine vertrauensvolle und rücksichtsvoll Herangehensweise.',
+            'Für Unternehmen garantieren wir eine zügige Umsetzung und optimale Koordination, damit Sie schnell wieder arbeitsfähig sind. Dabei spielt es keine Rolle, ob es sich um ein kleines Büro oder einen großen Standort handelt – wir haben für jede Unternehmensgröße die passende Lösung.',
+            'Transparenz bei den Kosten ist uns besonders wichtig: Sie können unsere Umzugspreise vergleichen und haben jederzeit die volle Kontrolle über Ihr Budget.'
         ],
         '/assets/images/einzugsgebiete/eschborn/box-eschborn.png',
         'left',
@@ -104,25 +105,6 @@ require_once $rootDir . '/Layout/header.php';
         ]
     ); ?>
 
-    <!-- Benefits Section -->
-    <?= AlternatingSection::render(
-        'Ihre Vorteile mit MUT Umzüge & Transport in Eschborn',
-        [
-            'Mit MUT Umzüge & Transport genießen Sie zahlreiche Vorteile, die Ihren Umzug in Eschborn besonders angenehm und effizient gestalten. Unsere detaillierte Planung orientiert sich exakt an Ihren individuellen Wünschen – ganz gleich, ob es sich um einen privaten oder gewerblichen Umzug handelt. Dank des transparenten Preisvergleichs behalten Sie stets den Überblick über die Kosten und treffen fundierte Entscheidungen ohne böse Überraschungen.',
-            'Wir bieten Ihnen alle Leistungen aus einer Hand – vom Verpacken über den sicheren Transport bis hin zur Möbelmontage. Dabei arbeiten wir stets pünktlich, diskret und professionell, auch bei sensiblen Umzügen wie Seniorenumzügen oder Betriebsverlagerungen. Als regional verwurzeltes Unternehmen mit Sitz in Wiesbaden kennen wir die Gegebenheiten in Eschborn und dem gesamten Rheingau bestens – das spart Zeit, Wege und Nerven.',
-            'Vertrauen Sie auf Erfahrung, Qualität und echte Kundennähe – für einen sorgenfreien Umzug mit persönlichem Service.'
-        ],
-        '/assets/images/einzugsgebiete/eschborn/relocare-box-eschborn.png',
-        'right',
-        [
-            'section_class' => 'europa-umzug-benefits-section',
-            'wrapper_class' => 'europa-umzug-benefits-wrapper',
-            'image_column_class' => 'europa-umzug-benefits-image-column',
-            'text_column_class' => 'europa-umzug-benefits-text-column',
-            'title_class' => 'europa-umzug-section-title',
-            'text_class' => 'europa-umzug-benefits-text'
-        ]
-    ); ?>
 
 
 
@@ -142,22 +124,22 @@ require_once $rootDir . '/Layout/header.php';
                     <div class="process-icon">
                         <?= Image::render('/assets/images/main/svg/angebot.svg'); ?>
                     </div>
-                    <h3 class="process-title">Detaillierte Umzugsplanung</h3>
-                    <p class="process-description">exakt zugeschnitten auf Ihre Bedürfnisse</p>
+                    <h3 class="process-title">Individuelle Planung</h3>
+                    <p class="process-description">Maßgeschneiderte Konzepte für jeden Bedarf</p>
                 </div>
                 <div class="process-step">
                     <div class="process-icon">
                         <?= Image::render('/assets/images/main/svg/contact.svg'); ?>
                     </div>
-                    <h3 class="process-title">Faire und transparente Preise</h3>
-                    <p class="process-description">keine versteckten Kosten</p>
+                    <h3 class="process-title">Faire Preise</h3>
+                    <p class="process-description">Klare Angebote ohne versteckte Zusatzkosten</p>
                 </div>
                 <div class="process-step">
                     <div class="process-icon">
                         <?= Image::render('/assets/images/main/svg/delivery.svg'); ?>
                     </div>
-                    <h3 class="process-title">Zuverlässiges</h3>
-                    <p class="process-description">Team mit langjähriger Erfahrung</p>
+                    <h3 class="process-title">Rundum-Schutz</h3>
+                    <p class="process-description">Inklusive Versicherung für Ihr Umzugsgut</p>
                 </div>
             </div>
 
@@ -172,8 +154,8 @@ require_once $rootDir . '/Layout/header.php';
                                 </div>
                             </div>
                             <div class="advantages-bottom-text-wrapper">
-                                <h3 class="advantages-bottom-title">Sicherer Transport</h3>
-                                <p class="advantages-bottom-description">inklusive Verpackungsmaterial und Versicherung</p>
+                                <h3 class="advantages-bottom-title">Internationale Expertise</h3>
+                                <p class="advantages-bottom-description">Auch bei internationalen Umzügen sind wir Ihr Ansprechpartner</p>
                             </div>
                         </div>
                     </div>
@@ -187,8 +169,8 @@ require_once $rootDir . '/Layout/header.php';
                                 </div>
                             </div>
                             <div class="advantages-bottom-text-wrapper">
-                                <h3 class="advantages-bottom-title">VAT-Form-Unterstützung für US- und NATO-Angehörige –</h3>
-                                <p class="advantages-bottom-description">steuerfrei umziehen</p>
+                                <h3 class="advantages-bottom-title">Steuerfreier Umzug</h3>
+                                <p class="advantages-bottom-description">Für NATO- und US-Militärangehörige durch VAT Forms</p>
                             </div>
                         </div>
                     </div>
@@ -231,60 +213,21 @@ require_once $rootDir . '/Layout/header.php';
     <?= FAQ::render(
         'FAQ zum Umzugsservice Eschborn von MUT Umzüge & Transport',
         null,
+        null,
         [
-            [
-                'question' => 'Wie lange im Voraus sollte ich meinen Umzug planen?',
-                'answer' => 'Idealerweise sollten Sie Ihren Umzug 4–6 Wochen im Voraus planen, damit ausreichend Zeit für die Organisation, Terminabsprachen und mögliche Behördengänge bleibt. Kurzfristige Umzüge sind aber auch möglich – sprechen Sie uns einfach an.'
-            ],
-            [
-                'question' => 'Können kurzfristige Umzüge organisiert werden?',
-                'answer' => 'Ja, wir bieten auch kurzfristige Umzugslösungen an. Dank unseres flexiblen Teams und klarer Strukturen können wir in vielen Fällen auch sehr kurzfristige Umzüge realisieren – je nach Kapazität.'
-            ],
-            [
-                'question' => 'Wie läuft ein Seniorenumzug ab?',
-                'answer' => 'Ein Seniorenumzug erfolgt bei uns besonders rücksichtsvoll und mit viel Feingefühl. Wir übernehmen auf Wunsch die komplette Organisation, den Abbau, Verpackungsarbeiten, Transport und Aufbau – damit sich Senioren sicher und begleitet fühlen.'
-            ],
-            [
-                'question' => 'Welche Leistungen sind im Preis enthalten?',
-                'answer' => 'In unseren Angeboten sind Beratung, Umzugsplanung, Transport, Be- und Entladen sowie die gesetzliche Versicherung enthalten. Zusätzliche Leistungen wie Verpackungsmaterial oder Montageservice können individuell ergänzt werden.'
-            ],
-            [
-                'question' => 'Was kostet ein Umzug in Eschborn?',
-                'answer' => 'Die Kosten hängen von Umfang, Entfernung, Stockwerk, Sonderwünschen und Aufwand ab. Nach einem kurzen Beratungsgespräch erstellen wir Ihnen ein transparentes, unverbindliches Angebot – zugeschnitten auf Ihre Anforderungen.'
-            ],
-            [
-                'question' => 'Wie funktioniert der Preisvergleich?',
-                'answer' => 'Wir helfen Ihnen, verschiedene Leistungsangebote und Umzugspreise transparent zu vergleichen. Dabei beraten wir Sie, welche Leistungen Sie wirklich benötigen – ohne versteckte Kosten oder unnötige Zusatzposten.'
-            ],
-            [
-                'question' => 'Kann ich Umzugskartons über Sie beziehen?',
-                'answer' => 'Ja, wir bieten stabile Umzugskartons, Kleiderboxen und Verpackungsmaterialien zur Miete oder zum Kauf an. Auf Wunsch liefern wir sie rechtzeitig vor dem Umzug zu Ihnen nach Hause.'
-            ],
-            [
-                'question' => 'Gibt es einen Ein- und Auspackservice?',
-                'answer' => 'Gerne übernehmen wir das Ein- und Auspacken Ihrer Möbel, Kleidung und Haushaltsgegenstände – sorgfältig, strukturiert und sicher. Dieser Service ist besonders bei Seniorenumzügen oder beruflich stark eingebundenen Personen beliebt.'
-            ],
-            [
-                'question' => 'Ist mein Hab und Gut versichert?',
-                'answer' => 'Ja, Ihre Umzugsgüter sind bei uns während Transport und Handling gesetzlich versichert. Auf Wunsch bieten wir zusätzliche Versicherungen für besonders wertvolle oder empfindliche Gegenstände an.'
-            ],
-            [
-                'question' => 'Gibt es spezielle Angebote für Firmenumzüge?',
-                'answer' => 'Ja, wir bieten individuelle Konzepte für Gewerbeumzüge, inklusive Abend- oder Wochenendumzügen, um Ausfallzeiten zu minimieren. Unsere Lösungen sind flexibel, effizient und auf Ihr Geschäft abgestimmt.'
-            ]
-        ],
-        [
-            'section_class' => 'faq-section'
+            'section_class' => 'faq-section',
+            'use_einzugsgebiete_template' => true,
+            'einzugsgebiete_location' => 'Eschborn'
         ]
     );
     ?>
 
     <!-- Final CTA Section -->
     <?= FinalCTA::render(
-        'Jetzt Ihren Umzug mit MUT Umzüge & Transport in Eschborn planen!',
+        'Jetzt den Umzug in Eschborn mit MUT Umzüge & Transport planen',
         [
-            'Nutzen Sie unseren professionellen Umzugsservice Eschborn, um stressfrei, organisiert und zum fairen Preis umzuziehen – egal ob privat oder gewerblich.',
-            'Kontaktieren Sie uns noch heute für ein kostenloses Beratungsgespräch oder fordern Sie direkt Ihr unverbindliches Angebot an!'
+            'Sparen Sie Zeit, Nerven und unnötige Kosten – mit einem Umzugspartner, der weiß, worauf es ankommt. <strong>Der Umzugsservice Eschborn von MUT Umzüge & Transport</strong> bietet Ihnen alles aus einer Hand. Lassen Sie sich unverbindlich beraten, vergleichen Sie Umzugspreise und sichern Sie sich Ihr persönliches Angebot.',
+            'Kontaktieren Sie uns noch heute – wir kümmern uns um Ihren Umzug, als wäre es unser eigener!'
         ],
         [
             'text' => 'JETZT RÜCKRUF ANFORDERN',

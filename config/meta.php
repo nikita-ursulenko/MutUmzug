@@ -232,5 +232,19 @@ return [
         'description' => 'Umzugsservice Kelsterbach mit MUT Umzüge & Transport. Individuelle Lösungen für Privat- und Gewerbeumzüge. Seniorenumzug, Umzugsplanung und Umzugspreise vergleichen. Professioneller Service aus Wiesbaden für effiziente Umzüge in Kelsterbach.',
         'keywords' => 'Umzugsservice Kelsterbach, Umzug Kelsterbach, Umzugsunternehmen Kelsterbach, Privatumzug Kelsterbach, Gewerbeumzug Kelsterbach, Seniorenumzug Kelsterbach, Umzugsplanung Kelsterbach, Umzugspreise Kelsterbach'
     ],
+
+    // Страница "Umzugsservice Mörfelden-Waldorf" (Einzugsgebiete)
+    '/einzugsgebiete/morfelden-waldorf/' => [
+        'title' => 'Umzugsservice Mörfelden-Waldorf – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Mörfelden-Waldorf mit MUT Umzüge & Transport. Professionelle Unterstützung für private und gewerbliche Umzüge. Umzugsplanung, Seniorenumzug und Umzugspreise vergleichen. Zuverlässiger Service aus Wiesbaden für effiziente Umzüge in Mörfelden-Waldorf.',
+        'keywords' => 'Umzugsservice Mörfelden-Waldorf, Umzug Mörfelden-Waldorf, Umzugsunternehmen Mörfelden-Waldorf, Privatumzug Mörfelden-Waldorf, Gewerbeumzug Mörfelden-Waldorf, Seniorenumzug Mörfelden-Waldorf, Umzugsplanung Mörfelden-Waldorf, Umzugspreise Mörfelden-Waldorf'
+    ],
+
+    // Страница "Umzugsservice Raunheim" (Einzugsgebiete)
+    '/einzugsgebiete/raunheim/' => [
+        'title' => 'Umzugsservice Raunheim – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Raunheim mit MUT Umzüge & Transport. Individuelle Lösungen für private und gewerbliche Umzüge. Seniorenumzug, detaillierte Umzugsplanung und Umzugspreise vergleichen. Zuverlässiger Service aus Wiesbaden für stressfreie Umzüge in Raunheim und Umgebung.',
+        'keywords' => 'Umzugsservice Raunheim, Umzug Raunheim, Umzugsunternehmen Raunheim, Privatumzug Raunheim, Gewerbeumzug Raunheim, Seniorenumzug Raunheim, Umzugsplanung Raunheim, Umzugspreise Raunheim'
+    ],
 ];
 

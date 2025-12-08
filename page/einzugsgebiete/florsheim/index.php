@@ -202,52 +202,13 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- FAQ Section -->
     <?= FAQ::render(
-        'Häufige Fragen zum Umzug in Flörsheim',
+        'FAQ zum Umzugsservice Eschborn von MUT Umzüge & Transport',
+        null,
         null,
         [
-            [
-                'question' => 'Was beinhaltet der Umzugsservice Flörsheim von MUT Umzüge & Transport?',
-                'answer' => 'Unser Umzugsservice Flörsheim umfasst alles, was Sie für einen reibungslosen Umzug benötigen. Von der Umzugsplanung bis zum sicheren Transport Ihrer Möbel und Kisten – wir kümmern uns um jeden Schritt, egal ob es sich um einen Gewerbeumzug oder einen Seniorenumzug handelt.'
-            ],
-            [
-                'question' => 'Wie kann ich die Umzugspreise vergleichen?',
-                'answer' => 'Mit MUT Umzüge & Transport können Sie ganz einfach Umzugspreise vergleichen. Wir bieten transparente Angebote, die es Ihnen ermöglichen, die besten Preise für den gewünschten Service zu finden, ohne versteckte Kosten.'
-            ],
-            [
-                'question' => 'Was muss ich bei einem Gewerbeumzug beachten?',
-                'answer' => 'Bei einem Gewerbeumzug ist es besonders wichtig, dass der Umzug schnell und effizient durchgeführt wird, um die Geschäftsabläufe nicht unnötig zu stören. MUT Umzüge & Transport hilft Ihnen bei der Umzugsplanung und sorgt für einen reibungslosen Übergang.'
-            ],
-            [
-                'question' => 'Wie läuft ein Seniorenumzug mit MUT Umzüge & Transport ab?',
-                'answer' => 'Ein Seniorenumzug erfordert besondere Sorgfalt. Wir kümmern uns um alles – vom sicheren Verpacken bis hin zum Transport. Unser Team ist auf den behutsamen Umgang mit den Habseligkeiten älterer Menschen spezialisiert.'
-            ],
-            [
-                'question' => 'Was ist in der Umzugsplanung enthalten?',
-                'answer' => 'Die Umzugsplanung bei MUT Umzüge & Transport umfasst die genaue Planung des Umzugsablaufs. Wir besprechen Ihre Wünsche, den Zeitrahmen und alles, was für einen erfolgreichen Umzug notwendig ist, damit keine Details übersehen werden.'
-            ],
-            [
-                'question' => 'Bieten Sie auch eine Umzugsberatung an?',
-                'answer' => 'Ja, wir bieten Ihnen eine umfassende Umzugsberatung. Dabei helfen wir Ihnen, die besten Entscheidungen für Ihren Umzugsservice Flörsheim zu treffen, sei es bei der Auswahl des richtigen Datums oder bei der Umzugsplanung.'
-            ],
-            [
-                'question' => 'Kann ich den Umzug auch kurzfristig buchen?',
-                'answer' => 'Ja, wir bieten auch kurzfristige Termine für Ihren Umzugsservice Flörsheim an. Kontaktieren Sie uns einfach, und wir finden eine Lösung, die zu Ihrem Zeitplan passt, auch wenn der Umzug dringend ansteht.'
-            ],
-            [
-                'question' => 'Wie viele Umzugshelfer benötige ich?',
-                'answer' => 'Die Anzahl der Umzugshelfer hängt vom Umfang des Umzugs ab. Bei einem Gewerbeumzug oder einem größeren Umzug planen wir die optimale Anzahl an Helfern in der Umzugsplanung, um den Umzug schnell und effizient durchzuführen.'
-            ],
-            [
-                'question' => 'Gibt es eine Mindestbuchungsdauer für den Umzugsservice Flörsheim?',
-                'answer' => 'Es gibt keine Mindestbuchungsdauer für unseren Umzugsservice Flörsheim, aber je früher Sie uns buchen, desto besser können wir Ihnen bei der Planung und den Preisen entgegenkommen. Wir bieten flexible Zeitrahmen, die Ihren Anforderungen entsprechen.'
-            ],
-            [
-                'question' => 'Was passiert, wenn während des Umzugs Schäden auftreten?',
-                'answer' => 'Unsere erfahrenen Mitarbeiter sorgen dafür, dass während des Umzugsservice Flörsheim keine Schäden entstehen. Sollte dennoch etwas zu Bruch gehen, ist unser Unternehmen versichert, sodass Sie sich keine Sorgen machen müssen.'
-            ]
-        ],
-        [
-            'section_class' => 'faq-section'
+            'section_class' => 'faq-section',
+            'use_einzugsgebiete_template' => true,
+            'einzugsgebiete_location' => 'Eschborn'
         ]
     );
     ?>

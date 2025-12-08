@@ -4456,13 +4456,11 @@ section {
 }
 
 .europa-umzug-features-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    list-style: disc;
+    padding-left: 25px;
+    margin: 0 0 15px 0;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+    display: block;
 
     li {
         font-family: $font-primary;
@@ -4471,19 +4469,13 @@ section {
         font-size: 16px;
         line-height: 24px;
         color: #222222;
-        padding: 0 0 0 30px;
+        padding: 0;
+        margin-bottom: 10px;
         position: relative;
+        list-style-position: outside;
 
         &::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            width: 20px;
-            height: 20px;
-            background-image: url("/assets/images/lagerhouse/svg/complete.svg");
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
+            display: none;
         }
     }
 }
@@ -4639,7 +4631,6 @@ section {
 .advantages-title {
     font-family: $font-heading;
     font-style: normal;
-    justify-content: center;
     font-weight: 700;
     font-size: 32px;
     line-height: 42px;
@@ -4649,7 +4640,7 @@ section {
     text-transform: uppercase;
     color: #0a0001;
     width: 100%;
-    max-width: 1140px;
+    max-width: 60%;
     margin: 0 auto 60px;
 
     @media (max-width: $breakpoint-mobile) {
@@ -4713,69 +4704,6 @@ section {
     }
 }
 
-/* Simple Text Section */
-.text-section {
-    padding: 60px 20px 0 20px;
-    width: 100%;
-    background-color: #f2f5f7;
-    transform: translateY(20px);
-    @media (max-width: $breakpoint-tablet) {
-        padding: 40px 20px;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        padding: 30px 15px;
-    }
-
-    .container {
-        max-width: 1140px;
-        margin: 0 auto;
-    }
-}
-
-.text-section-title {
-    font-family: $font-heading;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 32px;
-    line-height: 42px;
-    text-align: center;
-    color: #0a0001;
-    margin: 0 auto 30px;
-    max-width: 100%;
-
-    @media (max-width: $breakpoint-mobile) {
-        font-size: 24px;
-        line-height: 32px;
-        margin-bottom: 20px;
-    }
-}
-
-.text-section-content {
-    font-family: $font-primary;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 24px;
-    color: #222222;
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: center;
-
-    p {
-        margin-bottom: 20px;
-
-        &:last-child {
-            margin-bottom: 0;
-        }
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        font-size: 14px;
-        line-height: 20px;
-    }
-}
-
 /* Advantages Bottom Section - Last 2 cards in full width */
 .advantages-bottom-section {
     display: flex;
@@ -4817,7 +4745,7 @@ section {
     padding: 0px;
     width: 100%;
     margin: 0 auto;
-    gap: 0;
+    gap: 3%;
 
     @media (max-width: $breakpoint-tablet) {
         flex-direction: column;
@@ -4845,7 +4773,6 @@ section {
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    padding: 10px;
     width: 570px;
     flex: 1;
 
@@ -4950,286 +4877,6 @@ section {
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    text-align: center;
-    color: #222222;
-    margin: 0;
-
-    @media (max-width: $breakpoint-mobile) {
-        font-size: 14px;
-        line-height: 20px;
-    }
-}
-
-/* Advantages Header Section */
-.advantages-header-section {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0px 150px;
-    width: 100%;
-    background: #f2f5f7;
-
-    @media (max-width: 1440px) {
-        padding: 0px 20px;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        padding: 0px 15px;
-    }
-
-    .container {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
-        padding: 60px 0px 0px;
-        width: 100%;
-        max-width: 1140px;
-        margin: 0 auto;
-    }
-}
-
-.advantages-header-wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 0px;
-    width: 100%;
-    gap: 0;
-}
-
-.advantages-header-spacer {
-    width: 228px;
-    flex: none;
-    align-self: stretch;
-    flex-grow: 0;
-
-    &:first-child {
-        order: 0;
-    }
-
-    &:last-child {
-        order: 2;
-    }
-
-    @media (max-width: 1140px) {
-        display: none;
-    }
-}
-
-.advantages-header-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px;
-    gap: 20px;
-    width: 684px;
-    flex: 1;
-
-    @media (max-width: 1140px) {
-        width: 100%;
-        max-width: 684px;
-        margin: 0 auto;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        padding: 10px 0;
-        gap: 15px;
-    }
-}
-
-.advantages-header-title {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0px;
-    width: 100%;
-    font-family: $font-heading;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 32px;
-    line-height: 42px;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    text-transform: uppercase;
-    color: #0a0001;
-    margin: 0;
-
-    @media (max-width: $breakpoint-mobile) {
-        font-size: 24px;
-        line-height: 32px;
-    }
-}
-
-.advantages-header-subtitle-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0px 0px 25.6px;
-    width: 100%;
-}
-
-.advantages-header-subtitle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0px;
-    width: 100%;
-    font-family: $font-primary;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 24px;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    color: #222222;
-    margin: 0;
-}
-
-/* Advantages Cards Section */
-.advantages-cards-section {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0px 150px;
-    width: 100%;
-    background: #f2f5f7;
-
-    @media (max-width: 1440px) {
-        padding: 0px 20px;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        padding: 0px 15px;
-    }
-
-    .container {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: flex-start;
-        padding: 0px;
-        width: 100%;
-        max-width: 1140px;
-        margin: 0 auto;
-    }
-}
-
-.advantages-cards-wrapper {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 0px;
-    width: 100%;
-    gap: 0;
-
-    @media (max-width: $breakpoint-tablet) {
-        flex-wrap: wrap;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        flex-direction: column;
-    }
-}
-
-.advantages-card-margin {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 10px;
-    width: 285px;
-    flex: 1;
-
-    @media (max-width: 1140px) {
-        width: calc(25% - 20px);
-        min-width: 250px;
-    }
-
-    @media (max-width: $breakpoint-tablet) {
-        width: calc(50% - 20px);
-        min-width: 200px;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        width: 100%;
-        padding: 10px 0;
-    }
-}
-
-.advantages-card {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 20.8px;
-    width: 100%;
-    background: #ffffff;
-    border: 1px solid #0170b9;
-    border-radius: 15px;
-    height: 100%;
-    min-height: 149.11px;
-
-    @media (max-width: $breakpoint-mobile) {
-        padding: 20px;
-        min-height: auto;
-    }
-}
-
-.advantages-card-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0px;
-    width: 100%;
-    max-width: 265px;
-    gap: 7.44px;
-
-    @media (max-width: $breakpoint-mobile) {
-        max-width: 100%;
-        gap: 8px;
-    }
-}
-
-.advantages-card-title {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0px;
-    width: 100%;
-    font-family: $font-heading;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 20px;
-    line-height: 28px;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    color: #0a0001;
-    margin: 0;
-
-    @media (max-width: $breakpoint-mobile) {
-        font-size: 18px;
-        line-height: 26px;
-    }
-}
-
-.advantages-card-description {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0px;
-    width: 100%;
-    font-family: $font-primary;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 24px;
-    display: flex;
-    align-items: center;
     text-align: center;
     color: #222222;
     margin: 0;
@@ -6572,5 +6219,211 @@ section {
     @media (max-width: $breakpoint-mobile) {
         font-size: 12px;
         line-height: 14px;
+    }
+}
+
+/* ========================================
+   Advantages Cards Section
+   ======================================== */
+
+.advantages-cards-wrapper-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 150px;
+    width: 100%;
+    background: #f2f5f7;
+
+    @media (max-width: 1440px) {
+        padding: 0px 20px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0px 15px;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0px;
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+    }
+}
+
+.advantages-cards-header {
+    width: 100%;
+
+    padding: 5% 0;
+    text-align: center;
+    max-width: 60%;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-mobile) {
+        margin-bottom: 30px;
+    }
+}
+
+.advantages-cards-title {
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+    text-align: center;
+    color: #0a0001;
+    margin: 0 0 20px 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+        line-height: 32px;
+        margin-bottom: 15px;
+    }
+}
+
+.advantages-cards-subtitle {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    color: #222222;
+    margin: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+.advantages-cards-grid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    padding: 0px;
+    width: 100%;
+    gap: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-wrap: wrap;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+    }
+}
+
+.advantages-card-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10px;
+    width: 100%;
+    flex: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: calc(50% - 20px);
+        min-width: calc(50% - 20px);
+        flex: 0 0 calc(50% - 20px);
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+        flex: 1 1 100%;
+        padding: 10px 0;
+    }
+}
+
+.advantages-card-box {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20.8px;
+    width: 100%;
+    height: 100%;
+    min-height: 149px;
+    background: #ffffff;
+    border: 1px solid #0170b9;
+    border-radius: 15px;
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 18px;
+        min-height: auto;
+    }
+}
+
+.advantages-card-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    gap: 7.44px;
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 8px;
+    }
+}
+
+.advantages-card-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    width: 100%;
+    font-family: "Montserrat", $font-heading;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    text-align: center;
+    color: #0a0001;
+    margin: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.advantages-card-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    width: 100%;
+    font-family: "Noto Sans", $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    color: #222222;
+    margin: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 14px;
+        line-height: 20px;
     }
 }

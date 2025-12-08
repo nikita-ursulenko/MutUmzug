@@ -104,36 +104,44 @@ require_once $rootDir . '/Layout/header.php';
         ]
     ); ?>
 
-    <!-- Why Section -->
-    <section class="text-section">
-        <div class="container">
-            <h2 class="text-section-title">Warum MUT Umzüge & Transport in Ginsheim-Gustavsburg?</h2>
-            <div class="text-section-content">
-                <p>Unser Umzugsservice bietet zahlreiche Vorteile, die den Unterschied machen. Dazu gehören eine detaillierte Planung, erfahrene Teams, transparente Preisgestaltung und ein hohes Maß an Kundenorientierung.</p>
-                <p>Besonders wichtig ist uns der persönliche Kontakt – wir nehmen uns Zeit für Ihre Wünsche und Anliegen. Mit uns wissen Sie jederzeit, woran Sie sind: keine versteckten Kosten, keine Überraschungen.</p>
-            </div>
-        </div>
-    </section>
+    <!-- Benefits Section -->
+    <?= AlternatingSection::render(
+        'Warum MUT Umzüge & Transport in Ginsheim-Gustavsburg?',
+        [
+            'Unser Umzugsservice bietet zahlreiche Vorteile, die den Unterschied machen. Dazu gehören eine detaillierte Planung, erfahrene Teams, transparente Preisgestaltung und ein hohes Maß an Kundenorientierung.',
+            'Besonders wichtig ist uns der persönliche Kontakt – wir nehmen uns Zeit für Ihre Wünsche und Anliegen. Mit uns wissen Sie jederzeit, woran Sie sind: keine versteckten Kosten, keine Überraschungen.'
+        ],
+        '/assets/images/einzugsgebiete/ginsheim-gustavsburg/relocare-box-ginsheim-gustavsburg.png',
+        'right',
+        [
+            'section_class' => 'europa-umzug-benefits-section',
+            'wrapper_class' => 'europa-umzug-benefits-wrapper',
+            'image_column_class' => 'europa-umzug-benefits-image-column',
+            'text_column_class' => 'europa-umzug-benefits-text-column',
+            'title_class' => 'europa-umzug-section-title',
+            'text_class' => 'europa-umzug-benefits-text'
+        ]
+    ); ?>
 
     <!-- Advantages Section -->
     <?= Advantages::render(
-        '',
+        'Vorteile unserer Leistungen',
         null,
         [
             [
                 'icon' => '/assets/images/main/svg/delivery.svg',
-                'title' => 'Fachgerechter Transport',
-                'text' => 'Sicherer und sorgfältiger Transport Ihrer Möbel, Elektrogeräte & Wertgegenstände durch erfahrene Profis.'
+                'title' => 'Sicherer Transport',
+                'text' => 'Unsere Fachkräfte sorgen dafür, dass Ihre Einrichtung unversehrt am Ziel ankommt – mit professioneller Sicherung und sorgfältiger Handhabung.'
             ],
             [
                 'icon' => '/assets/images/main/svg/contact.svg',
                 'title' => 'Versicherungsschutz inklusive',
-                'text' => 'Ihre Möbel und Habseligkeiten sind während des gesamten Umzugs versichert – für Ihre Sicherheit.'
+                'text' => 'Ihre Güter sind bei uns automatisch versichert. Sollte doch etwas passieren, greift der gesetzliche Schutz.'
             ],
             [
                 'icon' => '/assets/images/main/svg/angebot.svg',
-                'title' => 'Steuerfrei Umziehen',
-                'text' => 'NATO- und US-Soldaten profitieren von steuerfreien Umzügen durch VAT-Formular-Unterstützung.'
+                'title' => 'Steuerfreier Umzug für NATO- & US-Soldaten',
+                'text' => 'Dank VAT Forms ermöglichen wir steuerfreie Umzüge für Soldaten – zuverlässig, sicher und günstiger.'
             ]
         ],
         [
@@ -175,62 +183,23 @@ require_once $rootDir . '/Layout/header.php';
 
     <!-- FAQ Section -->
     <?= FAQ::render(
-        'FAQ zum Umzugsservice Ginsheim-Gustavsburg von MUT Umzüge & Transport',
+        'FAQ zum Umzugsservice Eschborn von MUT Umzüge & Transport',
+        null,
         null,
         [
-            [
-                'question' => 'Was beinhaltet der Umzugsservice Ginsheim-Gustavsburg von MUT Umzüge & Transport?',
-                'answer' => 'Unser Umzugsservice Ginsheim-Gustavsburg umfasst alles, was Sie für einen reibungslosen Umzug benötigen. Von der Umzugsplanung bis zum sicheren Transport Ihrer Möbel und Kisten – wir kümmern uns um jeden Schritt, egal ob es sich um einen Gewerbeumzug oder einen Seniorenumzug handelt.'
-            ],
-            [
-                'question' => 'Wie kann ich die Umzugspreise vergleichen?',
-                'answer' => 'Mit MUT Umzüge & Transport können Sie ganz einfach Umzugspreise vergleichen. Wir bieten transparente Angebote, die es Ihnen ermöglichen, die besten Preise für den gewünschten Service zu finden, ohne versteckte Kosten.'
-            ],
-            [
-                'question' => 'Was muss ich bei einem Gewerbeumzug beachten?',
-                'answer' => 'Bei einem Gewerbeumzug ist es besonders wichtig, dass der Umzug schnell und effizient durchgeführt wird, um die Geschäftsabläufe nicht unnötig zu stören. MUT Umzüge & Transport hilft Ihnen bei der Umzugsplanung und sorgt für einen reibungslosen Übergang.'
-            ],
-            [
-                'question' => 'Wie läuft ein Seniorenumzug mit MUT Umzüge & Transport ab?',
-                'answer' => 'Ein Seniorenumzug erfordert besondere Sorgfalt. Wir kümmern uns um alles – vom sicheren Verpacken bis hin zum Transport. Unser Team ist auf den behutsamen Umgang mit den Habseligkeiten älterer Menschen spezialisiert.'
-            ],
-            [
-                'question' => 'Was ist in der Umzugsplanung enthalten?',
-                'answer' => 'Die Umzugsplanung bei MUT Umzüge & Transport umfasst die genaue Planung des Umzugsablaufs. Wir besprechen Ihre Wünsche, den Zeitrahmen und alles, was für einen erfolgreichen Umzug notwendig ist, damit keine Details übersehen werden.'
-            ],
-            [
-                'question' => 'Bieten Sie auch eine Umzugsberatung an?',
-                'answer' => 'Ja, wir bieten Ihnen eine umfassende Umzugsberatung. Dabei helfen wir Ihnen, die besten Entscheidungen für Ihren Umzugsservice Ginsheim-Gustavsburg zu treffen, sei es bei der Auswahl des richtigen Datums oder bei der Umzugsplanung.'
-            ],
-            [
-                'question' => 'Kann ich den Umzug auch kurzfristig buchen?',
-                'answer' => 'Ja, wir bieten auch kurzfristige Termine für Ihren Umzugsservice Ginsheim-Gustavsburg an. Kontaktieren Sie uns einfach, und wir finden eine Lösung, die zu Ihrem Zeitplan passt, auch wenn der Umzug dringend ansteht.'
-            ],
-            [
-                'question' => 'Wie viele Umzugshelfer benötige ich?',
-                'answer' => 'Die Anzahl der Umzugshelfer hängt vom Umfang des Umzugs ab. Bei einem Gewerbeumzug oder einem größeren Umzug planen wir die optimale Anzahl an Helfern in der Umzugsplanung, um den Umzug schnell und effizient durchzuführen.'
-            ],
-            [
-                'question' => 'Gibt es eine Mindestbuchungsdauer für den Umzugsservice Ginsheim-Gustavsburg?',
-                'answer' => 'Es gibt keine Mindestbuchungsdauer für unseren Umzugsservice Ginsheim-Gustavsburg, aber je früher Sie uns buchen, desto besser können wir Ihnen bei der Planung und den Preisen entgegenkommen. Wir bieten flexible Zeitrahmen, die Ihren Anforderungen entsprechen.'
-            ],
-            [
-                'question' => 'Was passiert, wenn während des Umzugs Schäden auftreten?',
-                'answer' => 'Unsere erfahrenen Mitarbeiter sorgen dafür, dass während des Umzugsservice Ginsheim-Gustavsburg keine Schäden entstehen. Sollte dennoch etwas zu Bruch gehen, ist unser Unternehmen versichert, sodass Sie sich keine Sorgen machen müssen.'
-            ]
-        ],
-        [
-            'section_class' => 'faq-section'
+            'section_class' => 'faq-section',
+            'use_einzugsgebiete_template' => true,
+            'einzugsgebiete_location' => 'Eschborn'
         ]
     );
     ?>
 
     <!-- Final CTA Section -->
     <?= FinalCTA::render(
-        'Jetzt Ihren Umzug mit MUT Umzüge & Transport in Ginsheim-Gustavsburg planen!',
+        'Starten Sie jetzt Ihren Umzug mit uns!',
         [
-            'Nutzen Sie unseren professionellen Umzugsservice Ginsheim-Gustavsburg, um stressfrei, organisiert und zum fairen Preis umzuziehen – egal ob privat oder gewerblich.',
-            'Kontaktieren Sie uns noch heute für ein kostenloses Beratungsgespräch oder fordern Sie direkt Ihr unverbindliches Angebot an!'
+            'Nutzen Sie den <strong>Umzugsservice Ginsheim-Gustavsburg</strong> von MUT Umzüge & Transport, um Ihren Umzug stressfrei, effizient und sorgenfrei zu gestalten. Wir beraten Sie individuell, erstellen ein faires Angebot und begleiten Sie vom ersten Gespräch bis zur letzten Kiste.',
+            '<strong>Jetzt Angebot anfordern und entspannt umziehen – mit MUT Umzüge & Transport!</strong>'
         ],
         [
             'text' => 'JETZT RÜCKRUF ANFORDERN',
