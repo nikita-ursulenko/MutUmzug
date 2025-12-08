@@ -1,0 +1,23 @@
+# Защита папки config-admin
+# Отключить листинг директорий
+Options -Indexes
+
+# Защита от просмотра служебных файлов
+<FilesMatch "\.(log|json|php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Разрешить только index.php
+<Files "index.php">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# Безопасные заголовки
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+

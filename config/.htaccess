@@ -1,0 +1,21 @@
+# Защита папки config
+# Запрещаем прямой доступ к PHP файлам конфигурации
+
+Order Deny,Allow
+Deny from all
+
+# Разрешаем доступ только через ConfigLoader
+<FilesMatch "^(ConfigLoader|SecurityHelper)\.php$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Запрещаем доступ к логам
+<FilesMatch "\.log$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Отключить листинг директорий
+Options -Indexes
+

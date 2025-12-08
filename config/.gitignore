@@ -1,0 +1,5 @@
+# Игнорируем логи и временные файлы безопасности
+admin.log
+admin.log.old
+.security/
+.security/*

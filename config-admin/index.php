@@ -1,0 +1,1777 @@
+<?php
+/**
+ * Веб-интерфейс для управления конфигами
+ * 
+ * Доступ: /config-admin/
+ * 
+ * БЕЗОПАСНОСТЬ:
+ * - CSRF защита
+ * - Валидация входных данных
+ * - Защита от path traversal
+ * - Лимит попыток входа
+ * - Логирование действий
+ */
+
+session_start();
+
+// Загружаем SecurityHelper
+require_once __DIR__ . '/../config/SecurityHelper.php';
+
+// Конфигурация безопасности
+$username = 'admin'; // ⚠️ ОБЯЗАТЕЛЬНО Поменяйте логин в продакшене!
+$password = 'admin'; // ⚠️ ОБЯЗАТЕЛЬНО Поменяйте пароль в продакшене!
+$maxLoginAttempts = 5;
+$lockoutTime = 300; // 5 минут
+
+// Обработка выхода
+if (isset($_GET['logout'])) {
+    SecurityHelper::logAction('LOGOUT', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    unset($_SESSION['config_admin']);
+    unset($_SESSION['csrf_token']);
+    header('Location: /config-admin/');
+    exit;
+}
+
+// Обработка входа
+if (isset($_POST['login'])) {
+    // Проверяем лимит попыток
+    if (!SecurityHelper::checkLoginAttempts($maxLoginAttempts, $lockoutTime)) {
+        $loginError = 'Превышен лимит попыток входа. Попробуйте позже.';
+        SecurityHelper::logAction('LOGIN_BLOCKED', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    } else {
+        // Проверяем логин и пароль (используем hash_equals для защиты от timing attacks)
+        $inputUsername = $_POST['username'] ?? '';
+        $inputPassword = $_POST['password'] ?? '';
+        
+        if (hash_equals($username, $inputUsername) && hash_equals($password, $inputPassword)) {
+            $_SESSION['config_admin'] = true;
+            SecurityHelper::resetLoginAttempts();
+            SecurityHelper::logAction('LOGIN_SUCCESS', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+            header('Location: /config-admin/');
+            exit;
+        } else {
+            SecurityHelper::recordFailedLogin();
+            $loginError = 'Неверный логин или пароль';
+        }
+    }
+}
+
+// Проверка авторизации
+if (!isset($_SESSION['config_admin'])) {
+    ?>
+    <!DOCTYPE html>
+    <html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Config Admin - Login</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body { 
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; 
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+                min-height: 100vh; 
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                padding: 1rem;
+            }
+            .login-form { 
+                background: white; 
+                padding: 2.5rem; 
+                border-radius: 16px; 
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                width: 100%;
+                max-width: 420px;
+                animation: slideUp 0.4s ease;
+            }
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .login-form h2 {
+                margin-bottom: 1.5rem;
+                color: #333;
+                font-size: 1.75rem;
+                font-weight: 700;
+                text-align: center;
+            }
+            input[type="text"],
+            input[type="password"] { 
+                width: 100%; 
+                padding: 0.875rem 1rem; 
+                margin: 0.5rem 0; 
+                border: 2px solid #dee2e6; 
+                border-radius: 8px;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+            }
+            input[type="text"]:focus,
+            input[type="password"]:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+            .form-group {
+                margin-bottom: 1rem;
+            }
+            .form-group label {
+                display: block;
+                margin-bottom: 0.5rem;
+                color: #495057;
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+            button { 
+                width: 100%; 
+                padding: 0.875rem; 
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white; 
+                border: none; 
+                border-radius: 8px; 
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 1rem;
+                margin-top: 0.5rem;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+            }
+            button:hover { 
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+            }
+            button:active {
+                transform: translateY(0);
+            }
+            .login-error {
+                background: #f8d7da;
+                color: #721c24;
+                padding: 0.875rem;
+                border-radius: 8px;
+                margin-bottom: 1rem;
+                border-left: 4px solid #dc3545;
+            }
+            @media (max-width: 480px) {
+                .login-form {
+                    padding: 2rem 1.5rem;
+                }
+                .login-form h2 {
+                    font-size: 1.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <form method="post" class="login-form">
+            <h2>Config Admin Login</h2>
+            <?php if (isset($loginError)): ?>
+                <div class="login-error">
+                    <?= htmlspecialchars($loginError) ?>
+                </div>
+            <?php endif; ?>
+            <div class="form-group">
+                <label for="username">Логин</label>
+                <input type="text" id="username" name="username" placeholder="Введите логин" required autocomplete="username" value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" placeholder="Введите пароль" required autocomplete="current-password">
+            </div>
+            <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
+            <button type="submit" name="login">Войти</button>
+        </form>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
+require_once __DIR__ . '/../config/ConfigLoader.php';
+
+$action = $_GET['action'] ?? 'list';
+$showPages = isset($_GET['pages']) || $action === 'pages';
+$pagePath = $_GET['page'] ?? '';
+
+// Валидация пути страницы (защита от path traversal)
+if (!empty($pagePath) && !SecurityHelper::validatePagePath($pagePath)) {
+    $message = "❌ Некорректный путь страницы";
+    $pagePath = '';
+    $action = 'list';
+}
+
+// Обработка сохранения мета-тегов
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
+    // CSRF защита
+    if (!isset($_POST['csrf_token']) || !SecurityHelper::validateCSRFToken($_POST['csrf_token'])) {
+        $message = "❌ Ошибка безопасности (CSRF токен неверен)";
+        SecurityHelper::logAction('CSRF_FAILED', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    } else {
+        $path = $_POST['page_path'] ?? '';
+        
+        // Валидация пути
+        if (!SecurityHelper::validatePagePath($path)) {
+            $message = "❌ Некорректный путь страницы";
+        } else {
+            $data = [
+                'title' => $_POST['title'] ?? '',
+                'description' => $_POST['description'] ?? '',
+                'keywords' => $_POST['keywords'] ?? '',
+                'og_title' => $_POST['og_title'] ?? '',
+                'og_description' => $_POST['og_description'] ?? ''
+            ];
+            
+            // Валидация данных
+            $validatedData = SecurityHelper::validateMetaData($data);
+            if ($validatedData === false) {
+                $message = "❌ Ошибка валидации данных (title и description обязательны)";
+            } else {
+                if (ConfigLoader::saveMeta($path, $validatedData)) {
+                    SecurityHelper::logAction('SAVE_META', "Path: {$path}");
+                    // Редирект для предотвращения повторной отправки формы
+                    header('Location: ?action=edit&page=' . urlencode($path) . '&tab=meta&saved=1');
+                    exit;
+                } else {
+                    $message = "❌ Ошибка при сохранении. Проверьте права на запись в config/pages/";
+                    SecurityHelper::logAction('SAVE_META_FAILED', "Path: {$path}");
+                }
+            }
+        }
+    }
+}
+
+// Обработка сохранения изображений
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_images'])) {
+    // CSRF защита
+    if (!isset($_POST['csrf_token']) || !SecurityHelper::validateCSRFToken($_POST['csrf_token'])) {
+        $message = "❌ Ошибка безопасности (CSRF токен неверен)";
+        SecurityHelper::logAction('CSRF_FAILED', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    } else {
+        $path = $_POST['page_path'] ?? '';
+        
+        // Валидация пути
+        if (!SecurityHelper::validatePagePath($path)) {
+            $message = "❌ Некорректный путь страницы";
+        } else {
+            $data = [];
+            
+            // Обрабатываем существующие изображения
+            if (isset($_POST['images_path']) && is_array($_POST['images_path'])) {
+                foreach ($_POST['images_path'] as $index => $imagePath) {
+                    if (!empty($imagePath) && isset($_POST['images_alt'][$index])) {
+                        $altText = trim($_POST['images_alt'][$index] ?? '');
+                        if (!empty($altText)) {
+                            $data[$imagePath] = $altText;
+                        }
+                    }
+                }
+            }
+            
+            // Валидация данных изображений
+            $validatedData = SecurityHelper::validateImagesData($data);
+            
+            if (ConfigLoader::saveImages($path, $validatedData)) {
+                SecurityHelper::logAction('SAVE_IMAGES', "Path: {$path}, Count: " . count($validatedData));
+                // Редирект для предотвращения повторной отправки формы
+                header('Location: ?action=edit&page=' . urlencode($path) . '&tab=images&saved=1');
+                exit;
+            } else {
+                $message = "❌ Ошибка при сохранении. Проверьте права на запись в config/pages/";
+                SecurityHelper::logAction('SAVE_IMAGES_FAILED', "Path: {$path}");
+            }
+        }
+    }
+}
+
+$pages = ConfigLoader::getAllPages();
+
+// Функция для проверки наличия активной страницы в дереве
+function hasActivePage($arr, $currentPath) {
+    foreach ($arr as $v) {
+        if (is_string($v) && $v === $currentPath) {
+            return true;
+        } elseif (is_array($v) && hasActivePage($v, $currentPath)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Функция для группировки страниц по директориям
+function buildPageTree($pages) {
+    $tree = [];
+    $priorityPages = ['/', '/kontakt/', '/ueber-uns/']; // Страницы, которые должны быть вверху
+    
+    // Сначала добавляем приоритетные страницы
+    foreach ($priorityPages as $priorityPage) {
+        if (in_array($priorityPage, $pages)) {
+            $trimmed = trim($priorityPage, '/');
+            if (empty($trimmed)) {
+                $tree['/'] = '/';
+            } else {
+                $tree[$trimmed] = $priorityPage;
+            }
+        }
+    }
+    
+    // Затем добавляем остальные страницы
+    foreach ($pages as $page) {
+        // Пропускаем уже добавленные приоритетные страницы
+        if (in_array($page, $priorityPages)) {
+            continue;
+        }
+        
+        $trimmed = trim($page, '/');
+        if (empty($trimmed)) {
+            continue; // Главная уже добавлена
+        }
+        
+        $parts = explode('/', $trimmed);
+        $current = &$tree;
+        
+        foreach ($parts as $i => $part) {
+            $isLast = ($i === count($parts) - 1);
+            
+            if ($isLast) {
+                // Это конечная страница
+                $current[$part] = $page;
+            } else {
+                // Это директория
+                if (!isset($current[$part])) {
+                    $current[$part] = [];
+                } else if (!is_array($current[$part])) {
+                    // Если это была страница, превращаем в массив
+                    $oldValue = $current[$part];
+                    $current[$part] = [];
+                    $current[$part][basename($oldValue)] = $oldValue;
+                }
+                $current = &$current[$part];
+            }
+        }
+    }
+    
+    return $tree;
+}
+
+// Функция для получения приоритета элемента (для сортировки)
+function getElementPriority($key, $value) {
+    // Главная страница - приоритет 0
+    if ($key === '/' || $value === '/') return 0;
+    // Контакт - приоритет 1
+    if ($key === 'kontakt' || $value === '/kontakt/') return 1;
+    // О нас - приоритет 2
+    if ($key === 'ueber-uns' || $value === '/ueber-uns/') return 2;
+    // Директории идут после основных страниц - приоритет 10
+    if (is_array($value)) return 10;
+    // Остальные страницы - приоритет 100
+    return 100;
+}
+
+// Функция для рендеринга дерева страниц
+function renderTree($tree, $currentPath = '', $level = 0) {
+    // Сортируем элементы: сначала главная, контакт, о нас, потом директории, потом остальные
+    uksort($tree, function($a, $b) use ($tree) {
+        $priorityA = getElementPriority($a, $tree[$a]);
+        $priorityB = getElementPriority($b, $tree[$b]);
+        if ($priorityA !== $priorityB) {
+            return $priorityA - $priorityB;
+        }
+        // Если приоритет одинаковый, сортируем по алфавиту
+        return strcasecmp($a, $b);
+    });
+    
+    foreach ($tree as $key => $value) {
+        if (is_array($value)) {
+            // Это директория
+            $folderId = 'folder_' . md5($key . $level . serialize($value));
+            $isExpanded = hasActivePage($value, $currentPath);
+            $displayName = ucfirst(str_replace('-', ' ', $key));
+            ?>
+            <div class="tree-item">
+                <div class="tree-folder <?= $isExpanded ? 'expanded active' : '' ?>" onclick="toggleFolder('<?= $folderId ?>')" data-folder="<?= $folderId ?>">
+                    <span class="tree-icon">▶</span>
+                    <span><?= htmlspecialchars($displayName) ?></span>
+                </div>
+                <div class="tree-children" id="<?= $folderId ?>" style="<?= $isExpanded ? 'max-height: 2000px;' : '' ?>">
+                    <?php renderTree($value, $currentPath, $level + 1); ?>
+                </div>
+            </div>
+            <?php
+        } else {
+            // Это страница
+            $pagePath = is_string($value) ? $value : ($key === '/' ? '/' : '/' . $key . '/');
+            $isActive = ($currentPath === $pagePath);
+            
+            // Формируем красивое имя
+            $displayNameMap = [
+                '/' => 'Главная',
+                'kontakt' => 'Контакт',
+                'ueber-uns' => 'О нас'
+            ];
+            
+            if (isset($displayNameMap[$key])) {
+                $displayName = $displayNameMap[$key];
+            } elseif ($key === '/') {
+                $displayName = 'Главная';
+            } else {
+                $name = basename(trim($pagePath, '/'));
+                $displayName = ucfirst(str_replace(['-', '_'], ' ', $name));
+            }
+            ?>
+            <div class="tree-item">
+                <a href="?action=edit&page=<?= urlencode($pagePath) ?>" class="tree-link">
+                    <div class="tree-page <?= $isActive ? 'active' : '' ?>">
+                        <span class="tree-icon">📄</span>
+                        <span><?= htmlspecialchars($displayName) ?></span>
+                    </div>
+                </a>
+            </div>
+            <?php
+        }
+    }
+}
+
+$pageTree = buildPageTree($pages);
+?>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Config Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2); 
+            display: flex; 
+            flex-direction: column; 
+            min-height: calc(100vh - 2rem);
+            overflow: hidden;
+        }
+        header { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            padding: 1.5rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { 
+            font-size: 1.75rem; 
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        header a { 
+            color: white; 
+            text-decoration: none; 
+            padding: 0.625rem 1.25rem; 
+            border-radius: 8px; 
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            font-weight: 500;
+        }
+        header a:hover { 
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .content { 
+            display: flex; 
+            flex: 1; 
+            overflow: hidden;
+        }
+        .sidebar { 
+            width: 320px; 
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            border-right: 3px solid #dee2e6; 
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+        }
+        .sidebar-header { 
+            padding: 0; 
+            border-bottom: 3px solid #dee2e6; 
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem;
+            gap: 0.5rem;
+        }
+        .sidebar-nav-button {
+            padding: 1rem 1.25rem;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #495057;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .sidebar-nav-button:hover {
+            background: #f8f9fa;
+            color: #667eea;
+            border-color: #667eea;
+            transform: translateX(4px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+        }
+        .sidebar-nav-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #5568d3;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .sidebar-nav-button.active:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #653a8f 100%);
+            color: white;
+            transform: translateX(4px);
+        }
+        .sidebar-nav-icon {
+            font-size: 1.25rem;
+        }
+        .page-tree { 
+            padding: 0.75rem; 
+            flex: 1;
+            background: #ffffff;
+        }
+        .tree-item { 
+            position: relative; 
+        }
+        .tree-folder, .tree-page { 
+            display: flex; 
+            align-items: center; 
+            padding: 0.75rem 1rem; 
+            cursor: pointer; 
+            transition: all 0.2s ease; 
+            color: #495057; 
+            font-size: 0.95rem; 
+            border-radius: 8px; 
+            margin: 4px 0;
+            border: 1px solid transparent;
+        }
+        .tree-folder { 
+            font-weight: 600; 
+            color: #667eea; 
+            padding-left: 1rem;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+        .tree-folder:hover { 
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(4px);
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.15);
+        }
+        .tree-page { 
+            font-weight: 400; 
+            padding-left: 2.5rem;
+            background: white;
+        }
+        .tree-page:hover { 
+            background: #f0f4ff;
+            border-color: #cbd5e0;
+            transform: translateX(4px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .tree-page.active { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #5568d3;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .tree-page.active:hover { 
+            background: linear-gradient(135deg, #5568d3 0%, #653a8f 100%);
+        }
+        .tree-folder.active { 
+            background: #e7f0ff;
+            border-color: #667eea;
+        }
+        .tree-icon { 
+            width: 18px; 
+            height: 18px; 
+            margin-right: 0.75rem; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 0.75rem; 
+            transition: transform 0.3s ease; 
+            flex-shrink: 0; 
+        }
+        .tree-folder .tree-icon { 
+            color: #667eea; 
+            font-weight: bold; 
+        }
+        .tree-folder.expanded .tree-icon { 
+            transform: rotate(90deg); 
+        }
+        .tree-page .tree-icon { 
+            color: #6c757d; 
+        }
+        .tree-page.active .tree-icon {
+            color: white;
+        }
+        .tree-children { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255,255,255,0.4);
+        }
+        .tree-folder.expanded + .tree-children { 
+            max-height: 2000px; 
+        }
+        .tree-link { 
+            text-decoration: none; 
+            color: inherit; 
+            display: flex; 
+            align-items: center; 
+            width: 100%; 
+        }
+        .tree-link:hover { 
+            text-decoration: none; 
+        }
+        .main-content { 
+            flex: 1; 
+            padding: 2rem; 
+            overflow-y: auto;
+            background: #ffffff;
+        }
+        .page-list { 
+            list-style: none; 
+        }
+        .page-list li { 
+            padding: 0.75rem; 
+            border-bottom: 1px solid #eee; 
+            transition: background 0.2s;
+        }
+        .page-list li:hover {
+            background: #f8f9fa;
+        }
+        .page-list a { 
+            text-decoration: none; 
+            color: #333; 
+            display: block; 
+        }
+        .form-group { 
+            margin-bottom: 1.5rem; 
+        }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.5rem; 
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.95rem;
+        }
+        .form-group input, .form-group textarea { 
+            width: 100%; 
+            padding: 0.75rem; 
+            border: 2px solid #dee2e6; 
+            border-radius: 8px; 
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-group textarea { 
+            min-height: 120px; 
+            resize: vertical; 
+        }
+        button { 
+            padding: 0.75rem 1.5rem; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+        }
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .message { 
+            padding: 1rem 1.25rem; 
+            margin-bottom: 1.5rem; 
+            border-radius: 8px;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .message.success { 
+            background: #d4edda; 
+            color: #155724; 
+            border-color: #28a745;
+        }
+        .message.error { 
+            background: #f8d7da; 
+            color: #721c24; 
+            border-color: #dc3545;
+        }
+        .tabs { 
+            border-bottom: 2px solid #dee2e6; 
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .tabs a { 
+            display: inline-block; 
+            padding: 0.875rem 1.75rem; 
+            text-decoration: none; 
+            color: #6c757d;
+            border-bottom: 3px solid transparent; 
+            margin-bottom: -2px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-radius: 8px 8px 0 0;
+        }
+        .tabs a:hover {
+            background: #f8f9fa;
+            color: #495057;
+        }
+        .tabs a.active { 
+            color: #667eea; 
+            border-bottom-color: #667eea;
+            background: #f8f9fa;
+        }
+        .image-row { 
+            display: grid; 
+            grid-template-columns: 120px 1fr; 
+            gap: 1.5rem; 
+            margin-bottom: 1.5rem; 
+            align-items: start; 
+            padding: 1.5rem; 
+            background: #f8f9fa; 
+            border-radius: 12px; 
+            border: 2px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+        .image-row:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+        .image-preview { 
+            width: 100px; 
+            height: 100px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            border: 2px solid #dee2e6; 
+            background: white; 
+            display: block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .image-info { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 0.75rem; 
+        }
+        .image-path { 
+            font-size: 0.8rem; 
+            color: #6c757d; 
+            font-family: 'Courier New', monospace; 
+            word-break: break-all; 
+            margin-top: 0.5rem; 
+            padding-top: 0.75rem; 
+            border-top: 2px solid #dee2e6;
+            line-height: 1.5;
+        }
+        .image-row input[type="text"] { 
+            padding: 0.75rem; 
+            border: 2px solid #dee2e6; 
+            border-radius: 8px; 
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .image-row input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .image-row label { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            color: #495057; 
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 280px;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 0.5rem;
+            }
+            .container {
+                border-radius: 8px;
+                min-height: calc(100vh - 1rem);
+            }
+            header {
+                padding: 1rem 1.25rem;
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            .content {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+                max-height: 300px;
+            }
+            .sidebar-header {
+                position: relative;
+            }
+            .main-content {
+                padding: 1.25rem;
+                max-height: none;
+            }
+            .image-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .image-preview {
+                width: 100%;
+                max-width: 150px;
+                margin: 0 auto;
+            }
+            .tabs {
+                flex-wrap: wrap;
+            }
+            .tabs a {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.25rem;
+            }
+            .main-content {
+                padding: 1rem;
+            }
+            .form-group input,
+            .form-group textarea {
+                padding: 0.625rem;
+                font-size: 0.9rem;
+            }
+            button {
+                width: 100%;
+                padding: 0.875rem;
+            }
+            .tree-folder,
+            .tree-page {
+                padding: 0.625rem 1rem;
+                font-size: 0.9rem;
+            }
+            .image-row {
+                padding: 1rem;
+            }
+        }
+        
+        /* Скроллбар */
+        .sidebar::-webkit-scrollbar,
+        .main-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        .sidebar::-webkit-scrollbar-track,
+        .main-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .sidebar::-webkit-scrollbar-thumb,
+        .main-content::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        .sidebar::-webkit-scrollbar-thumb:hover,
+        .main-content::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        .clearfix::after { 
+            content: ""; 
+            display: table; 
+            clear: both; 
+        }
+        
+        /* Dashboard стили */
+        .dashboard {
+            padding: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+        }
+        .stat-card:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .stat-card:nth-child(3) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .stat-card:nth-child(4) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            opacity: 0.9;
+        }
+        .stat-content {
+            flex: 1;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        .dashboard-section {
+            margin-bottom: 2.5rem;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #dee2e6;
+        }
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .quick-link-card {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+            text-decoration: none;
+            color: #495057;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .quick-link-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            text-decoration: none;
+        }
+        .quick-link-icon {
+            font-size: 1.5rem;
+        }
+        .quick-link-name {
+            flex: 1;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .quick-link-arrow {
+            color: #667eea;
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+        .quick-link-card:hover .quick-link-arrow {
+            transform: translateX(4px);
+        }
+        .recent-pages {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .recent-page-item {
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+            text-decoration: none;
+            color: #495057;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .recent-page-item:hover {
+            border-color: #667eea;
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            text-decoration: none;
+        }
+        .recent-page-info {
+            flex: 1;
+        }
+        .recent-page-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: #212529;
+        }
+        .recent-page-item:hover .recent-page-title {
+            color: #667eea;
+        }
+        .recent-page-path {
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-family: monospace;
+        }
+        .recent-page-time {
+            font-size: 0.9rem;
+            color: #6c757d;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+        .info-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        /* Адаптивность для dashboard */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .stat-card {
+                padding: 1.25rem;
+            }
+            .stat-icon {
+                font-size: 2rem;
+            }
+            .stat-value {
+                font-size: 1.75rem;
+            }
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+            .recent-page-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            .recent-page-time {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-section {
+                padding: 1.25rem;
+            }
+        }
+        
+        /* Стили для списка страниц */
+        .pages-list-view {
+            padding: 0;
+        }
+        .pages-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .pages-stat-item {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .pages-stat-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        .pages-stat-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        .pages-search {
+            margin-bottom: 2rem;
+        }
+        .pages-search-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .pages-search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .page-card {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .page-card:hover {
+            border-color: #667eea;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2);
+        }
+        .page-card-header {
+            margin-bottom: 1rem;
+        }
+        .page-card-title {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .page-card-link {
+            color: #212529;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .page-card-link:hover {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .page-card-body {
+            flex: 1;
+            margin-bottom: 1rem;
+        }
+        .page-card-path {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 1rem;
+            word-break: break-all;
+        }
+        .page-card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .page-badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffe69c;
+        }
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .badge-secondary {
+            background: #e2e3e5;
+            color: #383d41;
+            border: 1px solid #d6d8db;
+        }
+        .page-card-date {
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+        .page-card-footer {
+            padding-top: 1rem;
+            border-top: 1px solid #dee2e6;
+        }
+        .page-card-button {
+            display: inline-block;
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+        }
+        .page-card-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .pages-grid {
+                grid-template-columns: 1fr;
+            }
+            .pages-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .pages-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Config Admin</h1>
+            <a href="?logout=1" style="color: white; text-decoration: none;">Выход</a>
+        </header>
+        <div class="content">
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-nav">
+                        <a href="?" class="sidebar-nav-button <?= (!$showPages && empty($pagePath)) ? 'active' : '' ?>">
+                            <span class="sidebar-nav-icon">🏠</span>
+                            <span>Админ панель</span>
+                        </a>
+                        <a href="?action=pages" class="sidebar-nav-button <?= ($showPages && empty($pagePath)) ? 'active' : '' ?>">
+                            <span class="sidebar-nav-icon">📁</span>
+                            <span>Страницы</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="page-tree">
+                    <?php renderTree($pageTree, $pagePath); ?>
+                </div>
+            </div>
+            <div class="main-content">
+                <?php if (isset($_GET['saved'])): ?>
+                    <div class="message success">
+                        ✅ Данные успешно сохранены!
+                    </div>
+                <?php elseif (isset($message)): ?>
+                    <div class="message <?= strpos($message, '✅') !== false ? 'success' : 'error' ?>">
+                        <?= htmlspecialchars($message) ?>
+                    </div>
+                <?php endif; ?>
+                
+                <?php if ($showPages && empty($pagePath)): ?>
+                    <?php
+                    // Собираем детальную информацию о всех страницах
+                    $allPages = ConfigLoader::getAllPages();
+                    $pagesInfo = [];
+                    
+                    foreach ($allPages as $page) {
+                        $metaData = ConfigLoader::loadMeta($page);
+                        $imagesData = ConfigLoader::loadImages($page);
+                        
+                        $pagePathNormalized = ConfigLoader::normalizePath($page);
+                        $metaFile = __DIR__ . '/../config/pages' . $pagePathNormalized . 'meta.json';
+                        $imagesFile = __DIR__ . '/../config/pages' . $pagePathNormalized . 'images.json';
+                        
+                        $hasMeta = !empty($metaData);
+                        $hasImages = !empty($imagesData) && is_array($imagesData);
+                        $imagesCount = $hasImages ? count($imagesData) : 0;
+                        $lastModified = null;
+                        
+                        if (file_exists($metaFile)) {
+                            $lastModified = filemtime($metaFile);
+                        } elseif (file_exists($imagesFile)) {
+                            $lastModified = filemtime($imagesFile);
+                        }
+                        
+                        $pagesInfo[] = [
+                            'path' => $page,
+                            'title' => $metaData['title'] ?? basename(trim($page, '/')),
+                            'hasMeta' => $hasMeta,
+                            'hasImages' => $hasImages,
+                            'imagesCount' => $imagesCount,
+                            'lastModified' => $lastModified
+                        ];
+                    }
+                    
+                    // Сортируем по последнему изменению (новые сверху)
+                    usort($pagesInfo, function($a, $b) {
+                        $timeA = $a['lastModified'] ?? 0;
+                        $timeB = $b['lastModified'] ?? 0;
+                        return $timeB - $timeA;
+                    });
+                    
+                    // Подсчитываем статистику
+                    $withMeta = array_filter($pagesInfo, fn($p) => $p['hasMeta']);
+                    $withImages = array_filter($pagesInfo, fn($p) => $p['hasImages']);
+                    $totalImages = array_sum(array_column($pagesInfo, 'imagesCount'));
+                    ?>
+                    <div class="pages-list-view">
+                        <h2 style="margin-bottom: 2rem; color: #212529; font-size: 2rem; font-weight: 700;">📄 Все страницы</h2>
+                        
+                        <!-- Поиск -->
+                        <div class="pages-search">
+                            <input type="text" id="pagesSearchInput" placeholder="🔍 Поиск страниц..." class="pages-search-input">
+                        </div>
+                        
+                        <!-- Список страниц -->
+                        <div class="pages-grid" id="pagesGrid">
+                            <?php foreach ($pagesInfo as $pageInfo): ?>
+                                <div class="page-card" data-page-path="<?= htmlspecialchars($pageInfo['path']) ?>" data-page-title="<?= htmlspecialchars(strtolower($pageInfo['title'])) ?>">
+                                    <div class="page-card-header">
+                                        <h3 class="page-card-title">
+                                            <a href="?action=edit&page=<?= urlencode($pageInfo['path']) ?>" class="page-card-link">
+                                                <?= htmlspecialchars($pageInfo['title']) ?>
+                                            </a>
+                                        </h3>
+                                    </div>
+                                    <div class="page-card-body">
+                                        <div class="page-card-path"><?= htmlspecialchars(rtrim($pageInfo['path'], '/')) ?></div>
+                                        
+                                        <div class="page-card-badges">
+                                            <?php if ($pageInfo['hasMeta']): ?>
+                                                <span class="page-badge badge-success">✓ Мета-теги</span>
+                                            <?php else: ?>
+                                                <span class="page-badge badge-warning">⚠ Без мета-тегов</span>
+                                            <?php endif; ?>
+                                            
+                                            <?php if ($pageInfo['hasImages']): ?>
+                                                <span class="page-badge badge-info">🖼️ <?= $pageInfo['imagesCount'] ?> фото</span>
+                                            <?php else: ?>
+                                                <span class="page-badge badge-secondary">📷 Нет фото</span>
+                                            <?php endif; ?>
+                                        </div>
+                                        
+                                        <?php if ($pageInfo['lastModified']): ?>
+                                            <div class="page-card-date">
+                                                <small>Обновлено: <?= date('d.m.Y H:i', $pageInfo['lastModified']) ?></small>
+                                            </div>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="page-card-footer">
+                                        <a href="?action=edit&page=<?= urlencode($pageInfo['path']) ?>" class="page-card-button">
+                                            Редактировать →
+                                        </a>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        
+                        <div id="pagesNoResults" style="display: none; text-align: center; padding: 3rem; color: #6c757d;">
+                            <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">🔍 Страницы не найдены</p>
+                            <p>Попробуйте изменить поисковый запрос</p>
+                        </div>
+                    </div>
+                    
+                    <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const searchInput = document.getElementById('pagesSearchInput');
+                        const pagesGrid = document.getElementById('pagesGrid');
+                        const noResults = document.getElementById('pagesNoResults');
+                        
+                        if (searchInput) {
+                            searchInput.addEventListener('input', function(e) {
+                                const searchTerm = e.target.value.toLowerCase().trim();
+                                const cards = pagesGrid.querySelectorAll('.page-card');
+                                let visibleCount = 0;
+                                
+                                cards.forEach(card => {
+                                    const path = card.dataset.pagePath.toLowerCase();
+                                    const title = card.dataset.pageTitle;
+                                    const matches = path.includes(searchTerm) || title.includes(searchTerm);
+                                    
+                                    if (matches || !searchTerm) {
+                                        card.style.display = 'block';
+                                        visibleCount++;
+                                    } else {
+                                        card.style.display = 'none';
+                                    }
+                                });
+                                
+                                if (visibleCount === 0 && searchTerm) {
+                                    pagesGrid.style.display = 'none';
+                                    noResults.style.display = 'block';
+                                } else {
+                                    pagesGrid.style.display = 'grid';
+                                    noResults.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                    </script>
+                <?php elseif ($action === 'list' || empty($pagePath)): ?>
+                    <?php
+                    // Собираем статистику для dashboard
+                    $allPages = ConfigLoader::getAllPages();
+                    $totalPages = count($allPages);
+                    
+                    // Подсчитываем страницы с конфигами (новая структура)
+                    $pagesWithMeta = 0;
+                    $pagesWithImages = 0;
+                    $totalImages = 0;
+                    $recentPages = [];
+                    
+                    foreach ($allPages as $page) {
+                        $metaData = ConfigLoader::loadMeta($page);
+                        $imagesData = ConfigLoader::loadImages($page);
+                        
+                        if ($metaData) {
+                            $pagesWithMeta++;
+                            
+                            // Получаем дату изменения meta.json
+                            $pagePathNormalized = ConfigLoader::normalizePath($page);
+                            $metaFile = __DIR__ . '/../config/pages' . $pagePathNormalized . 'meta.json';
+                            if (file_exists($metaFile)) {
+                                $recentPages[] = [
+                                    'path' => $page,
+                                    'time' => filemtime($metaFile),
+                                    'title' => $metaData['title'] ?? basename($page)
+                                ];
+                            }
+                        }
+                        
+                        if ($imagesData && is_array($imagesData)) {
+                            $pagesWithImages++;
+                            $totalImages += count($imagesData);
+                        }
+                    }
+                    
+                    // Сортируем по дате изменения
+                    usort($recentPages, function($a, $b) {
+                        return $b['time'] - $a['time'];
+                    });
+                    $recentPages = array_slice($recentPages, 0, 5);
+                    
+                    // Подсчитываем страницы без конфигов
+                    $pagesWithoutConfig = $totalPages - $pagesWithMeta;
+                    
+                    ?>
+                    <div class="dashboard">
+                        <h2 style="margin-bottom: 2rem; color: #212529; font-size: 2rem; font-weight: 700;">📊 Панель управления</h2>
+                        
+                        <!-- Статистика -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">📄</div>
+                                <div class="stat-content">
+                                    <div class="stat-value"><?= $totalPages ?></div>
+                                    <div class="stat-label">Всего страниц</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">✅</div>
+                                <div class="stat-content">
+                                    <div class="stat-value"><?= $pagesWithMeta ?></div>
+                                    <div class="stat-label">С конфигурацией</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">🖼️</div>
+                                <div class="stat-content">
+                                    <div class="stat-value"><?= $totalImages ?></div>
+                                    <div class="stat-label">Изображений</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">⚠️</div>
+                                <div class="stat-content">
+                                    <div class="stat-value"><?= $pagesWithoutConfig ?></div>
+                                    <div class="stat-label">Без конфигурации</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Недавно измененные -->
+                        <?php if (!empty($recentPages)): ?>
+                        <div class="dashboard-section">
+                            <h3 class="section-title">🕒 Недавно измененные</h3>
+                            <div class="recent-pages">
+                                <?php foreach ($recentPages as $recent): ?>
+                                    <a href="?action=edit&page=<?= urlencode($recent['path']) ?>" class="recent-page-item">
+                                        <div class="recent-page-info">
+                                            <div class="recent-page-title"><?= htmlspecialchars($recent['title']) ?></div>
+                                            <div class="recent-page-path"><?= htmlspecialchars($recent['path']) ?></div>
+                                        </div>
+                                        <div class="recent-page-time"><?= date('d.m.Y H:i', $recent['time']) ?></div>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+                        
+                        <!-- Начать работу -->
+                        <div class="dashboard-section">
+                            <h3 class="section-title">🚀 Начать работу</h3>
+                            <p style="color: #6c757d; margin-bottom: 1rem;">Выберите страницу из списка слева для редактирования мета-тегов и изображений.</p>
+                            <div class="info-box">
+                                <strong>💡 Совет:</strong> Используйте поиск или навигацию в боковом меню для быстрого доступа к нужной странице.
+                            </div>
+                        </div>
+                    </div>
+                <?php else: ?>
+                    <?php
+                    // Загружаем данные только если они еще не загружены (после сохранения)
+                    if (!isset($metaData)) {
+                        $metaData = ConfigLoader::loadMeta($pagePath);
+                    }
+                    if (!isset($imagesData)) {
+                        $imagesData = ConfigLoader::loadImages($pagePath);
+                    }
+                    $tab = $_GET['tab'] ?? 'meta';
+                    ?>
+                    
+                    <h2>Редактирование: <?= htmlspecialchars($pagePath) ?></h2>
+                    
+                    <div class="tabs">
+                        <a href="?action=edit&page=<?= urlencode($pagePath) ?>&tab=meta" class="<?= $tab === 'meta' ? 'active' : '' ?>">
+                            Мета-теги
+                        </a>
+                        <a href="?action=edit&page=<?= urlencode($pagePath) ?>&tab=images" class="<?= $tab === 'images' ? 'active' : '' ?>">
+                            Изображения
+                        </a>
+                    </div>
+                    
+                    <?php if ($tab === 'meta'): ?>
+                        <form method="post">
+                            <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
+                            <input type="hidden" name="page_path" value="<?= htmlspecialchars($pagePath) ?>">
+                            
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" name="title" value="<?= htmlspecialchars($metaData['title'] ?? '') ?>" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea name="description" required><?= htmlspecialchars($metaData['description'] ?? '') ?></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Keywords</label>
+                                <input type="text" name="keywords" value="<?= htmlspecialchars($metaData['keywords'] ?? '') ?>">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>OG Title (опционально)</label>
+                                <input type="text" name="og_title" value="<?= htmlspecialchars($metaData['og_title'] ?? '') ?>">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>OG Description (опционально)</label>
+                                <textarea name="og_description"><?= htmlspecialchars($metaData['og_description'] ?? '') ?></textarea>
+                            </div>
+                            
+                            <button type="submit" name="save_meta">💾 Сохранить</button>
+                        </form>
+                    <?php else: ?>
+                        <form method="post">
+                            <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
+                            <input type="hidden" name="page_path" value="<?= htmlspecialchars($pagePath) ?>">
+                            
+                            <?php if (!empty($imagesData)): ?>
+                                <div id="imagesContainer">
+                                    <?php $imgIndex = 0; foreach ($imagesData as $imgPath => $altText): ?>
+                                        <?php 
+                                        // Определяем корень проекта (одна директория выше config-admin)
+                                        $projectRoot = realpath(__DIR__ . '/..');
+                                        
+                                        // Нормализуем путь к изображению (добавляем / в начале если нет)
+                                        $normalizedImgPath = $imgPath;
+                                        if (!empty($normalizedImgPath) && $normalizedImgPath[0] !== '/') {
+                                            $normalizedImgPath = '/' . $normalizedImgPath;
+                                        }
+                                        
+                                        // Проверяем существование файла
+                                        $fullImagePath = $projectRoot && $normalizedImgPath ? realpath($projectRoot . $normalizedImgPath) : false;
+                                        $imageExists = $fullImagePath !== false && file_exists($fullImagePath);
+                                        
+                                        // Определяем базовый URL для превью изображений
+                                        // $_SERVER['HTTP_HOST'] уже содержит порт если он не стандартный
+                                        $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https://' : 'http://';
+                                        $host = $_SERVER['HTTP_HOST'] ?? 'mut-umzug.de';
+                                        // HTTP_HOST уже содержит порт если он не стандартный, не добавляем повторно
+                                        $baseUrl = $protocol . $host;
+                                        $imageUrl = $baseUrl . $normalizedImgPath;
+                                        
+                                        // Для отладки (можно убрать после проверки)
+                                        $debugInfo = false; // Поставить true для отладки
+                                        ?>
+                                        <div class="image-row">
+                                            <div>
+                                                <!-- Всегда пытаемся показать изображение через URL -->
+                                                <img src="<?= htmlspecialchars($imageUrl) ?>" alt="Preview" class="image-preview" 
+                                                     onerror="this.style.display='none'; var errorDiv = this.nextElementSibling; if(errorDiv) { errorDiv.style.display='flex'; errorDiv.innerHTML='Ошибка загрузки<br><small>' + '<?= htmlspecialchars($imageUrl) ?>' + '</small>'; }">
+                                                <div class="image-preview" style="display: none; align-items: center; justify-content: center; color: #999; font-size: 0.8rem; text-align: center; padding: 0.5rem; background: #f0f0f0; min-height: 100px;">
+                                                    Ошибка загрузки
+                                                </div>
+                                            </div>
+                                            <div class="image-info">
+                                                <label>Alt текст</label>
+                                                <input type="text" name="images_alt[<?= $imgIndex ?>]" value="<?= htmlspecialchars($altText) ?>" placeholder="Alt текст для изображения">
+                                                <div class="image-path" title="URL: <?= htmlspecialchars($imageUrl) ?>">
+                                                    <?= htmlspecialchars($imgPath) ?>
+                                                </div>
+                                                <input type="hidden" name="images_path[<?= $imgIndex ?>]" value="<?= htmlspecialchars($imgPath) ?>">
+                                            </div>
+                                        </div>
+                                    <?php $imgIndex++; endforeach; ?>
+                                </div>
+                            <?php else: ?>
+                                <p style="color: #6c757d; padding: 2rem; text-align: center; background: #f8f9fa; border-radius: 8px;">
+                                    Нет изображений для этой страницы
+                                </p>
+                            <?php endif; ?>
+                            
+                            <?php if (!empty($imagesData)): ?>
+                                <button type="submit" name="save_images" style="margin-top: 1rem;">💾 Сохранить изменения</button>
+                            <?php endif; ?>
+                        </form>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleFolder(folderId) {
+            const folder = document.querySelector(`[data-folder="${folderId}"]`);
+            const children = document.getElementById(folderId);
+            
+            if (folder.classList.contains('expanded')) {
+                folder.classList.remove('expanded');
+                children.style.maxHeight = '0';
+            } else {
+                folder.classList.add('expanded');
+                children.style.maxHeight = children.scrollHeight + 'px';
+            }
+        }
+        
+        // Автоматически открываем директории с активной страницей
+        document.addEventListener('DOMContentLoaded', function() {
+            const activePage = document.querySelector('.tree-page.active');
+            if (activePage) {
+                let parent = activePage.closest('.tree-children');
+                while (parent) {
+                    parent.style.maxHeight = parent.scrollHeight + 'px';
+                    const folder = parent.previousElementSibling;
+                    if (folder && folder.classList.contains('tree-folder')) {
+                        folder.classList.add('expanded');
+                    }
+                    parent = parent.parentElement.closest('.tree-children');
+                }
+            }
+            
+            // Разворачиваем все папки при загрузке (опционально)
+            // document.querySelectorAll('.tree-folder').forEach(f => f.classList.add('expanded'));
+        });
+    </script>
+</body>
+</html>
+

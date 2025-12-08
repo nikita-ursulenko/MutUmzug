@@ -7,8 +7,12 @@
 
 header('Content-Type: application/xml; charset=utf-8');
 
-// Базовый URL сайта
-$baseUrl = 'https://mut-umzug.de';
+// Базовый URL сайта - определяется автоматически или через переменную окружения
+// Можно переопределить через переменную окружения BASE_URL
+$baseUrl = getenv('BASE_URL') ?: (
+    (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://') . 
+    ($_SERVER['HTTP_HOST'] ?? 'mut-umzug.de')
+);
 
 // Получаем текущую дату в формате W3C
 $currentDate = date('c');
@@ -40,7 +44,7 @@ $pages[] = [
 ];
 
 // Сканируем папку page/
-function scanPages($dir, $basePath = '') {
+function scanPages($dir, $basePath = '', $baseUrl = 'https://mut-umzug.de') {
     $pages = [];
     $items = scandir($dir);
     
@@ -55,14 +59,14 @@ function scanPages($dir, $basePath = '') {
             if (file_exists($indexFile)) {
                 $pagePath = $basePath . '/' . $item;
                 $pages[] = [
-                    'loc' => 'https://mut-umzug.de' . $pagePath . '/',
+                    'loc' => $baseUrl . $pagePath . '/',
                     'lastmod' => date('c', filemtime($indexFile)),
                     'changefreq' => getChangeFreq($pagePath . '/'),
                     'priority' => getPriority($pagePath . '/')
                 ];
             }
             // Рекурсивно сканируем поддиректории
-            $subPages = scanPages($path, $basePath . '/' . $item);
+            $subPages = scanPages($path, $basePath . '/' . $item, $baseUrl);
             $pages = array_merge($pages, $subPages);
         }
     }
@@ -70,8 +74,8 @@ function scanPages($dir, $basePath = '') {
     return $pages;
 }
 
-// Сканируем страницы
-$additionalPages = scanPages(__DIR__ . '/page');
+// Сканируем страницы (передаем $baseUrl в функцию)
+$additionalPages = scanPages(__DIR__ . '/page', '', $baseUrl);
 $pages = array_merge($pages, $additionalPages);
 
 // Генерируем XML

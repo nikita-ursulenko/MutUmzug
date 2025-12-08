@@ -35,56 +35,76 @@ if (!isset($page_path)) {
     }
 }
 
-// Загружаем конфигурацию мета-тегов
-$metaConfig = [];
-if (file_exists(__DIR__ . '/../config/meta.php')) {
-    $metaConfig = require __DIR__ . '/../config/meta.php';
-    
-    // Если мета-теги не заданы на странице, загружаем из конфига
-    if (!isset($page_title) && isset($metaConfig[$page_path]['title'])) {
-        $page_title = $metaConfig[$page_path]['title'];
-    }
-    
-    if (!isset($page_description) && isset($metaConfig[$page_path]['description'])) {
-        $page_description = $metaConfig[$page_path]['description'];
-    }
-    
-    if (!isset($page_keywords) && isset($metaConfig[$page_path]['keywords'])) {
-        $page_keywords = $metaConfig[$page_path]['keywords'];
-    }
-    
-    // Загружаем Open Graph мета-теги из конфига (если не заданы на странице)
-    if (!isset($page_og_title) && isset($metaConfig[$page_path]['og_title'])) {
-        $page_og_title = $metaConfig[$page_path]['og_title'];
-    }
-    
-    if (!isset($page_og_description) && isset($metaConfig[$page_path]['og_description'])) {
-        $page_og_description = $metaConfig[$page_path]['og_description'];
+// Загружаем ConfigLoader
+if (file_exists(__DIR__ . '/../config/ConfigLoader.php')) {
+    require_once __DIR__ . '/../config/ConfigLoader.php';
+}
+
+// Загружаем конфигурацию мета-тегов (новая или старая структура)
+$metaData = null;
+if (class_exists('ConfigLoader')) {
+    $metaData = ConfigLoader::loadMeta($page_path);
+} else {
+    // Fallback к старой структуре
+    if (file_exists(__DIR__ . '/../config/meta.php')) {
+        $metaConfig = require __DIR__ . '/../config/meta.php';
+        if (isset($metaConfig[$page_path])) {
+            $metaData = $metaConfig[$page_path];
+        }
     }
 }
 
-// Загружаем конфигурацию изображений
-$imagesConfig = [];
-if (file_exists(__DIR__ . '/../config/images.php')) {
-    $imagesConfig = require __DIR__ . '/../config/images.php';
-    
-    // Объединяем конфигурацию: общие изображения + изображения текущей страницы
-    $pageImages = [];
-    
-    // Сначала добавляем общие изображения (*)
-    if (isset($imagesConfig['*'])) {
-        $pageImages = array_merge($pageImages, $imagesConfig['*']);
+// Если мета-теги не заданы на странице, загружаем из конфига
+if ($metaData !== null) {
+    if (!isset($page_title) && isset($metaData['title'])) {
+        $page_title = $metaData['title'];
     }
     
-    // Затем добавляем изображения для текущей страницы (переопределяют общие)
-    if (isset($imagesConfig[$page_path])) {
-        $pageImages = array_merge($pageImages, $imagesConfig[$page_path]);
+    if (!isset($page_description) && isset($metaData['description'])) {
+        $page_description = $metaData['description'];
     }
     
-    // Передаем конфигурацию в компонент Image
-    if (class_exists('Image')) {
-        Image::setPageImages($pageImages);
+    if (!isset($page_keywords) && isset($metaData['keywords'])) {
+        $page_keywords = $metaData['keywords'];
     }
+    
+    // Загружаем Open Graph мета-теги из конфига (если не заданы на странице)
+    if (!isset($page_og_title) && isset($metaData['og_title'])) {
+        $page_og_title = $metaData['og_title'];
+    }
+    
+    if (!isset($page_og_description) && isset($metaData['og_description'])) {
+        $page_og_description = $metaData['og_description'];
+    }
+}
+
+// Загружаем конфигурацию изображений (новая или старая структура)
+$pageImages = [];
+if (class_exists('ConfigLoader')) {
+    $imagesData = ConfigLoader::loadImages($page_path);
+    if ($imagesData !== null) {
+        $pageImages = $imagesData;
+    }
+} else {
+    // Fallback к старой структуре
+    if (file_exists(__DIR__ . '/../config/images.php')) {
+        $imagesConfig = require __DIR__ . '/../config/images.php';
+        
+        // Сначала добавляем общие изображения (*)
+        if (isset($imagesConfig['*'])) {
+            $pageImages = array_merge($pageImages, $imagesConfig['*']);
+        }
+        
+        // Затем добавляем изображения для текущей страницы (переопределяют общие)
+        if (isset($imagesConfig[$page_path])) {
+            $pageImages = array_merge($pageImages, $imagesConfig[$page_path]);
+        }
+    }
+}
+
+// Передаем конфигурацию в компонент Image
+if (!empty($pageImages) && class_exists('Image')) {
+    Image::setPageImages($pageImages);
 }
 
 // Значения по умолчанию (используются только если не заданы в конфиге и на странице)
