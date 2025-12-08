@@ -137,14 +137,19 @@ require_once $rootDir . '/Layout/header.php';
         null,
         [
             [
-                'icon' => '/assets/images/main/svg/delivery.svg',
+                'icon' => '/assets/images/main/svg/angebot.svg',
                 'title' => 'Transportschutz garantiert',
                 'text' => 'Ihre Möbel und persönlichen Gegenstände werden mit größter Sorgfalt behandelt – und sind während des Transports selbstverständlich versichert.'
             ],
             [
-                'icon' => '/assets/images/main/svg/angebot.svg',
+                'icon' => '/assets/images/main/svg/contact.svg',
                 'title' => 'Steuerfreier Umzug für NATO- und US-Angehörige',
                 'text' => 'Dank VAT-Formularen ermöglichen wir steuerfreie Umzüge für internationale Kunden, insbesondere für NATO- und US-Soldaten.'
+            ],
+            [
+                'icon' => '/assets/images/main/svg/delivery.svg',
+                'title' => 'Versicherte Leistungen inklusive',
+                'text' => 'Sie genießen umfassenden Versicherungsschutz während des gesamten Umzugs – für maximale Sicherheit.'
             ]
         ],
         [

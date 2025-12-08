@@ -246,5 +246,12 @@ return [
         'description' => 'Umzugsservice Raunheim mit MUT Umzüge & Transport. Individuelle Lösungen für private und gewerbliche Umzüge. Seniorenumzug, detaillierte Umzugsplanung und Umzugspreise vergleichen. Zuverlässiger Service aus Wiesbaden für stressfreie Umzüge in Raunheim und Umgebung.',
         'keywords' => 'Umzugsservice Raunheim, Umzug Raunheim, Umzugsunternehmen Raunheim, Privatumzug Raunheim, Gewerbeumzug Raunheim, Seniorenumzug Raunheim, Umzugsplanung Raunheim, Umzugspreise Raunheim'
     ],
+
+    // Страница "Umzugsservice Rüsselsheim" (Einzugsgebiete)
+    '/einzugsgebiete/russelsheim/' => [
+        'title' => 'Umzugsservice Rüsselsheim – MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Rüsselsheim mit MUT Umzüge & Transport. Ihre Experten für stressfreie Umzüge. Individuelle Lösungen für Privatpersonen und Firmenkunden. Professioneller Service aus Wiesbaden für Umzüge in Rüsselsheim und Umgebung.',
+        'keywords' => 'Umzugsservice Rüsselsheim, Umzug Rüsselsheim, Umzugsunternehmen Rüsselsheim, Privatumzug Rüsselsheim, Gewerbeumzug Rüsselsheim, Seniorenumzug Rüsselsheim, Umzugsplanung Rüsselsheim, Umzugspreise Rüsselsheim'
+    ],
 ];
 

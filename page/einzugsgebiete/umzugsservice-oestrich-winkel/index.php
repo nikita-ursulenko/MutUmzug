@@ -151,7 +151,7 @@ require_once $rootDir . '/Layout/header.php';
         null,
         [
             [
-                'icon' => '/assets/images/main/svg/delivery.svg',
+                'icon' => '/assets/images/main/svg/angebot.svg',
                 'title' => 'Professioneller Transport',
                 'text' => 'Unsere Profis behandeln Ihr Umzugsgut mit größter Sorgfalt und Erfahrung – für eine sichere Ankunft am Zielort.'
             ],
@@ -161,7 +161,7 @@ require_once $rootDir . '/Layout/header.php';
                 'text' => 'Im Schadensfall sind Ihre Gegenstände gesetzlich versichert – für Ihre Sicherheit und Ihr Vertrauen.'
             ],
             [
-                'icon' => '/assets/images/main/svg/angebot.svg',
+                'icon' => '/assets/images/main/svg/delivery.svg',
                 'title' => 'Steuerfreier Umzug',
                 'text' => 'Dank Umsatzsteuerformular ermöglichen wir steuerfreie Umzüge für Berechtigte – ideal für internationale Haushalte in Oestrich-Winkel und Umgebung.'
             ]

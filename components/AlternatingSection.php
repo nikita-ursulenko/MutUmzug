@@ -123,20 +123,35 @@ class AlternatingSection
         // Валидация позиции изображения
         $image_position = in_array($image_position, ['left', 'right']) ? $image_position : 'left';
 
+        // Проверка, разрешен ли HTML
+        $allow_html = !empty($options['allow_html']);
+        
         // Обработка текста
         $text_html = '';
         if (is_array($text)) {
             foreach ($text as $paragraph) {
-                $text_html .= '<p>' . $paragraph . '</p>';
+                if ($allow_html) {
+                    $text_html .= '<p>' . $paragraph . '</p>';
+                } else {
+                    $text_html .= '<p>' . htmlspecialchars($paragraph) . '</p>';
+                }
             }
         } else {
-            $text_html = '<p>' . $text . '</p>';
+            if ($allow_html) {
+                $text_html = '<p>' . $text . '</p>';
+            } else {
+                $text_html = '<p>' . htmlspecialchars($text) . '</p>';
+            }
         }
 
         // Обработка подзаголовка перед списком
         $list_subtitle_html = '';
         if (!empty($options['list_subtitle'])) {
-            $list_subtitle_html = '<p class="' . htmlspecialchars($options['list_subtitle_class']) . '">' . htmlspecialchars($options['list_subtitle']) . '</p>';
+            if ($allow_html) {
+                $list_subtitle_html = '<p class="' . htmlspecialchars($options['list_subtitle_class']) . '">' . $options['list_subtitle'] . '</p>';
+            } else {
+                $list_subtitle_html = '<p class="' . htmlspecialchars($options['list_subtitle_class']) . '">' . htmlspecialchars($options['list_subtitle']) . '</p>';
+            }
         }
 
         // Обработка списка
@@ -144,7 +159,11 @@ class AlternatingSection
         if (!empty($options['list']) && is_array($options['list'])) {
             $list_html = '<ul class="' . htmlspecialchars($options['list_class']) . '">';
             foreach ($options['list'] as $item) {
-                $list_html .= '<li>' . htmlspecialchars($item) . '</li>';
+                if ($allow_html) {
+                    $list_html .= '<li>' . $item . '</li>';
+                } else {
+                    $list_html .= '<li>' . htmlspecialchars($item) . '</li>';
+                }
             }
             $list_html .= '</ul>';
         }

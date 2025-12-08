@@ -135,7 +135,7 @@ require_once $rootDir . '/Layout/header.php';
         null,
         [
             [
-                'icon' => '/assets/images/main/svg/delivery.svg',
+                'icon' => '/assets/images/main/svg/angebot.svg',
                 'title' => 'Sicherer Transport',
                 'text' => 'Wir garantieren, dass Ihre Möbel unversehrt am Zielort ankommen – mit Sorgfalt und Expertise.'
             ],
@@ -145,7 +145,7 @@ require_once $rootDir . '/Layout/header.php';
                 'text' => 'Im unwahrscheinlichen Fall eines Schadens sind Ihre Gegenstände versichert – ganz ohne Aufpreis.'
             ],
             [
-                'icon' => '/assets/images/main/svg/angebot.svg',
+                'icon' => '/assets/images/main/svg/delivery.svg',
                 'title' => 'Steuerfreie Umzüge',
                 'text' => 'NATO- und US-Militärangehörige profitieren von steuerfreien Umzügen durch VAT-Formularregelungen.'
             ]
