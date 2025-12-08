@@ -4639,9 +4639,9 @@ section {
     text-align: center;
     text-transform: uppercase;
     color: #0a0001;
-    width: 100%;
-    max-width: 60%;
-    margin: 0 auto 60px;
+    width: 500px;
+    margin: auto;
+    padding-bottom: 60px;
 
     @media (max-width: $breakpoint-mobile) {
         font-size: 24px;

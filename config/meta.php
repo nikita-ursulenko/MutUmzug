@@ -253,5 +253,11 @@ return [
         'description' => 'Umzugsservice Rüsselsheim mit MUT Umzüge & Transport. Ihre Experten für stressfreie Umzüge. Individuelle Lösungen für Privatpersonen und Firmenkunden. Professioneller Service aus Wiesbaden für Umzüge in Rüsselsheim und Umgebung.',
         'keywords' => 'Umzugsservice Rüsselsheim, Umzug Rüsselsheim, Umzugsunternehmen Rüsselsheim, Privatumzug Rüsselsheim, Gewerbeumzug Rüsselsheim, Seniorenumzug Rüsselsheim, Umzugsplanung Rüsselsheim, Umzugspreise Rüsselsheim'
     ],
+    // Страница "Umzugsservice Trebur" (Einzugsgebiete)
+    '/einzugsgebiete/trebur/' => [
+        'title' => 'Umzugsservice Trebur – Zuverlässige Umzugshilfe für Privat und Gewerbe | MUT Umzüge & Transport',
+        'description' => 'Umzugsservice Trebur mit MUT Umzüge & Transport aus Wiesbaden. Zuverlässige Umzugshilfe für Privat und Gewerbe. Passgenaue Lösungen für Familien, Senioren und Unternehmen. Professionelle Umzugsplanung und sicherer Transport.',
+        'keywords' => 'Umzugsservice Trebur, Umzug Trebur, Umzugsunternehmen Trebur, Privatumzug Trebur, Gewerbeumzug Trebur, Seniorenumzug Trebur, Umzugsplanung Trebur, Umzugspreise Trebur'
+    ],
 ];
 
