@@ -1,0 +1,9 @@
+# Разрешаем доступ к изображениям OG
+# Эти файлы должны быть доступны для Open Graph тегов
+
+Order Allow,Deny
+Allow from all
+
+# Отключить листинг директорий
+Options -Indexes
+

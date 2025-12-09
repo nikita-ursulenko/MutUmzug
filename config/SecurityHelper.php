@@ -94,6 +94,15 @@ class SecurityHelper {
             $validated['og_description'] = substr(trim($data['og_description']), 0, 160);
         }
         
+        // OG Image - опциональное (путь к изображению)
+        if (isset($data['og_image']) && !empty($data['og_image'])) {
+            $ogImage = trim($data['og_image']);
+            // Проверяем что путь начинается с / и не содержит опасных символов
+            if (preg_match('/^\/[a-zA-Z0-9\/._-]+$/', $ogImage)) {
+                $validated['og_image'] = $ogImage;
+            }
+        }
+        
         return $validated;
     }
     

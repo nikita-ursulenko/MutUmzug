@@ -226,8 +226,8 @@ if (!empty($pagePath) && !SecurityHelper::validatePagePath($pagePath)) {
     $action = 'list';
 }
 
-// Обработка сохранения мета-тегов
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
+// Обработка сброса OG image
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reset_og_image'])) {
     // CSRF защита
     if (!isset($_POST['csrf_token']) || !SecurityHelper::validateCSRFToken($_POST['csrf_token'])) {
         $message = "❌ Ошибка безопасности (CSRF токен неверен)";
@@ -239,29 +239,120 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
         if (!SecurityHelper::validatePagePath($path)) {
             $message = "❌ Некорректный путь страницы";
         } else {
-            $data = [
-                'title' => $_POST['title'] ?? '',
-                'description' => $_POST['description'] ?? '',
-                'keywords' => $_POST['keywords'] ?? '',
-                'og_title' => $_POST['og_title'] ?? '',
-                'og_description' => $_POST['og_description'] ?? ''
-            ];
-            
-            // Валидация данных
-            $validatedData = SecurityHelper::validateMetaData($data);
-            if ($validatedData === false) {
-                $message = "❌ Ошибка валидации данных (title и description обязательны)";
-            } else {
-                if (ConfigLoader::saveMeta($path, $validatedData)) {
-                    SecurityHelper::logAction('SAVE_META', "Path: {$path}");
-                    // Редирект для предотвращения повторной отправки формы
+            // Загружаем текущие данные
+            $metaData = ConfigLoader::loadMeta($path);
+            if ($metaData) {
+                // Удаляем og_image из конфига
+                unset($metaData['og_image']);
+                if (ConfigLoader::saveMeta($path, $metaData)) {
+                    SecurityHelper::logAction('RESET_OG_IMAGE', "Path: {$path}");
                     header('Location: ?action=edit&page=' . urlencode($path) . '&tab=meta&saved=1');
                     exit;
                 } else {
-                    $message = "❌ Ошибка при сохранении. Проверьте права на запись в config/pages/";
-                    SecurityHelper::logAction('SAVE_META_FAILED', "Path: {$path}");
+                    $message = "❌ Ошибка при сбросе OG image";
                 }
             }
+        }
+    }
+}
+
+// Обработка сохранения мета-тегов
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
+    // CSRF защита
+    if (!isset($_POST['csrf_token']) || !SecurityHelper::validateCSRFToken($_POST['csrf_token'])) {
+        $message = "❌ Ошибка безопасности (CSRF токен неверен)";
+        SecurityHelper::logAction('CSRF_FAILED', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    } else {
+        $path = $_POST['page_path'] ?? '';
+        
+            // Валидация пути
+            if (!SecurityHelper::validatePagePath($path)) {
+                $message = "❌ Некорректный путь страницы";
+            } else {
+                // Обработка загрузки OG image
+                $ogImagePath = '';
+                if (!empty($_POST['og_image'])) {
+                    // Используем указанный путь
+                    $ogImagePath = trim($_POST['og_image']);
+                } elseif (isset($_FILES['og_image_file']) && $_FILES['og_image_file']['error'] === UPLOAD_ERR_OK) {
+                    // Загружаем файл
+                    $uploadDir = __DIR__ . '/../assets/images/og/';
+                    if (!is_dir($uploadDir)) {
+                        @mkdir($uploadDir, 0755, true);
+                    }
+                    
+                    $file = $_FILES['og_image_file'];
+                    $allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml'];
+                    $maxSize = 5 * 1024 * 1024; // 5MB
+                    
+                    // Валидация типа файла
+                    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                    $mimeType = finfo_file($finfo, $file['tmp_name']);
+                    finfo_close($finfo);
+                    
+                    if (!in_array($mimeType, $allowedTypes)) {
+                        $message = "❌ Неподдерживаемый тип файла. Разрешены: JPG, PNG, GIF, WebP, SVG";
+                    } elseif ($file['size'] > $maxSize) {
+                        $message = "❌ Файл слишком большой. Максимальный размер: 5MB";
+                    } else {
+                        // Генерируем уникальное имя файла на основе пути страницы
+                        $pathHash = md5($path);
+                        $extension = pathinfo($file['name'], PATHINFO_EXTENSION) ?: 'jpg';
+                        // Очищаем extension от опасных символов
+                        $extension = preg_replace('/[^a-zA-Z0-9]/', '', strtolower($extension));
+                        if (empty($extension)) {
+                            // Определяем расширение по MIME типу
+                            $mimeToExt = [
+                                'image/jpeg' => 'jpg',
+                                'image/jpg' => 'jpg',
+                                'image/png' => 'png',
+                                'image/gif' => 'gif',
+                                'image/webp' => 'webp',
+                                'image/svg+xml' => 'svg'
+                            ];
+                            $extension = $mimeToExt[$mimeType] ?? 'jpg';
+                        }
+                        $fileName = 'og_' . $pathHash . '_' . time() . '.' . $extension;
+                        $targetPath = $uploadDir . $fileName;
+                        
+                        if (move_uploaded_file($file['tmp_name'], $targetPath)) {
+                            $ogImagePath = '/assets/images/og/' . $fileName;
+                            SecurityHelper::logAction('OG_IMAGE_UPLOADED', "Path: {$path}, File: {$fileName}");
+                        } else {
+                            $message = "❌ Ошибка при загрузке файла. Проверьте права на запись в assets/images/og/";
+                        }
+                    }
+                }
+                
+                // Если была ошибка загрузки, не продолжаем сохранение
+                if (!empty($message) && (isset($_FILES['og_image_file']) && $_FILES['og_image_file']['error'] === UPLOAD_ERR_OK)) {
+                    // Ошибка уже установлена выше
+                } else {
+                    $data = [
+                        'title' => $_POST['title'] ?? '',
+                        'description' => $_POST['description'] ?? '',
+                        'keywords' => $_POST['keywords'] ?? '',
+                        'og_title' => $_POST['og_title'] ?? '',
+                        'og_description' => $_POST['og_description'] ?? '',
+                        'og_image' => $ogImagePath
+                    ];
+                    
+                    // Валидация данных
+                    $validatedData = SecurityHelper::validateMetaData($data);
+                    if ($validatedData === false) {
+                        $message = "❌ Ошибка валидации данных (title и description обязательны)";
+                    } else {
+                        if (ConfigLoader::saveMeta($path, $validatedData)) {
+                            SecurityHelper::logAction('SAVE_META', "Path: {$path}");
+                            // Редирект для предотвращения повторной отправки формы
+                            header('Location: ?action=edit&page=' . urlencode($path) . '&tab=meta&saved=1');
+                            exit;
+                        } else {
+                            $message = "❌ Ошибка при сохранении. Проверьте права на запись в config/pages/";
+                            SecurityHelper::logAction('SAVE_META_FAILED', "Path: {$path}");
+                        }
+                    }
+                }
         }
     }
 }
@@ -863,6 +954,24 @@ $pageTree = buildPageTree($pages);
             font-size: 0.9rem; 
             font-weight: 600; 
             color: #495057; 
+        }
+        input[type="file"] {
+            cursor: pointer;
+        }
+        input[type="file"]::file-selector-button {
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        input[type="file"]::file-selector-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
         }
         
         /* Адаптивность */
@@ -1548,11 +1657,17 @@ $pageTree = buildPageTree($pages);
                                        !empty($metaData['description']);
                         
                         // Проверяем наличие OG тегов
-                        $hasOG = !empty($metaData['og_title']) || 
-                                !empty($metaData['og_description']) || 
-                                !empty($metaData['og_image']);
+                        // OG image по умолчанию одинаковая для всех: '/assets/images/logo-v2.svg'
+                        // Но можно задать индивидуальную og_image для каждой страницы
+                        $hasOGTitle = !empty($metaData['og_title']);
+                        $hasOGDescription = !empty($metaData['og_description']);
+                        $hasOGImage = !empty($metaData['og_image']); // Индивидуальная og_image (не дефолтная)
                         
-                        // Полная конфигурация = базовые мета + OG теги
+                        // OG считается настроенным, если есть хотя бы один из явно заданных OG тегов
+                        // (дефолтная og_image не считается, так как она одинаковая для всех)
+                        $hasOG = $hasOGTitle || $hasOGDescription || $hasOGImage;
+                        
+                        // Полная конфигурация = базовые мета + OG теги (хотя бы один)
                         $hasCompleteConfig = $hasBasicMeta && $hasOG;
                         
                         if ($metaData) {
@@ -1680,7 +1795,7 @@ $pageTree = buildPageTree($pages);
                     </div>
                     
                     <?php if ($tab === 'meta'): ?>
-                        <form method="post">
+                        <form method="post" enctype="multipart/form-data">
                             <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
                             <input type="hidden" name="page_path" value="<?= htmlspecialchars($pagePath) ?>">
                             
@@ -1707,6 +1822,75 @@ $pageTree = buildPageTree($pages);
                             <div class="form-group">
                                 <label>OG Description (опционально)</label>
                                 <textarea name="og_description"><?= htmlspecialchars($metaData['og_description'] ?? '') ?></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>OG Image (опционально)</label>
+                                
+                                <?php 
+                                $currentOGImage = $metaData['og_image'] ?? '';
+                                $defaultOGImage = '/assets/images/logo-v2.svg';
+                                $displayOGImage = !empty($currentOGImage) ? $currentOGImage : $defaultOGImage;
+                                $baseUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? 'mut-umzug.de');
+                                $ogImageUrl = $baseUrl . $displayOGImage;
+                                ?>
+                                
+                                <!-- Превью текущего OG image -->
+                                <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border: 2px solid #dee2e6;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <img src="<?= htmlspecialchars($ogImageUrl) ?>" alt="OG Image Preview" 
+                                             style="width: 120px; height: 120px; object-fit: cover; border-radius: 6px; border: 2px solid #dee2e6;"
+                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        <div style="display: none; width: 120px; height: 120px; align-items: center; justify-content: center; background: #e9ecef; border-radius: 6px; color: #6c757d; font-size: 0.85rem; text-align: center; padding: 0.5rem;">
+                                            Ошибка загрузки
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600; margin-bottom: 0.25rem; color: #495057;">Текущее изображение:</div>
+                                            <div style="font-family: monospace; font-size: 0.85rem; color: #6c757d; word-break: break-all;">
+                                                <?= htmlspecialchars($displayOGImage) ?>
+                                            </div>
+                                            <?php if (empty($currentOGImage)): ?>
+                                                <div style="font-size: 0.8rem; color: #6c757d; margin-top: 0.25rem;">(дефолтное)</div>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Загрузка нового файла -->
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Загрузить новое изображение:</label>
+                                    <input type="file" name="og_image_file" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp,image/svg+xml" 
+                                           style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; background: white; cursor: pointer;">
+                                    <small style="display: block; margin-top: 0.5rem; color: #6c757d; font-size: 0.85rem;">
+                                        Поддерживаемые форматы: JPG, PNG, GIF, WebP, SVG. Максимальный размер: 5MB
+                                    </small>
+                                </div>
+                                
+                                <!-- Или указать путь вручную -->
+                                <div style="border-top: 2px solid #dee2e6; padding-top: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Или указать путь к существующему изображению:</label>
+                                    <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                                        <input type="text" name="og_image" value="<?= htmlspecialchars($currentOGImage) ?>" 
+                                               placeholder="/assets/images/custom-og-image.jpg" 
+                                               style="flex: 1; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px;">
+                                        <?php if (!empty($currentOGImage)): ?>
+                                        <form method="post" style="margin: 0;" onsubmit="return confirm('Сбросить OG image к дефолтной?');">
+                                            <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
+                                            <input type="hidden" name="page_path" value="<?= htmlspecialchars($pagePath) ?>">
+                                            <button type="submit" name="reset_og_image" 
+                                                    style="padding: 0.75rem 1.25rem; background: #dc3545; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; white-space: nowrap; transition: all 0.3s ease;"
+                                                    onmouseover="this.style.background='#c82333'; this.style.transform='translateY(-2px)'"
+                                                    onmouseout="this.style.background='#dc3545'; this.style.transform='translateY(0)'">
+                                                🔄 Сбросить
+                                            </button>
+                                        </form>
+                                        <?php endif; ?>
+                                    </div>
+                                    <small style="display: block; margin-top: 0.5rem; color: #6c757d; font-size: 0.85rem;">
+                                        💡 Если не указано, будет использоваться дефолтная: <code>/assets/images/logo-v2.svg</code>
+                                        <br>Путь от корня сайта, например: <code>/assets/images/custom-og-image.jpg</code>
+                                    </small>
+                                </div>
                             </div>
                             
                             <button type="submit" name="save_meta">💾 Сохранить</button>

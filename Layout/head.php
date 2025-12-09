@@ -76,6 +76,11 @@ if ($metaData !== null) {
     if (!isset($page_og_description) && isset($metaData['og_description'])) {
         $page_og_description = $metaData['og_description'];
     }
+    
+    // Загружаем Open Graph image из конфига (если не задана на странице)
+    if (!isset($page_og_image) && isset($metaData['og_image'])) {
+        $page_og_image = $metaData['og_image'];
+    }
 }
 
 // Загружаем конфигурацию изображений (новая или старая структура)
