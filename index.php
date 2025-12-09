@@ -10,6 +10,7 @@ require_once __DIR__ . '/components/ClientLogos.php';
 require_once __DIR__ . '/components/TrustedServices.php';
 require_once __DIR__ . '/components/MissionSection.php';
 require_once __DIR__ . '/components/AboutStatsSection.php';
+require_once __DIR__ . '/components/TestimonialsSection.php';
 
 // Мета-теги автоматически загружаются из config/meta.php
 
@@ -174,10 +175,10 @@ require_once __DIR__ . '/Layout/header.php';
                 'value' => '98%',
                 'description' => 'Unsere Kunden schätzen uns für Zuverlässigkeit, Schnelligkeit und stressfreien Service.',
                 'avatars' => [
-                    ['image' => '/assets/images/main/white.png', 'type' => 'image'],
-                    ['image' => '/assets/images/main/white.png', 'type' => 'image'],
-                    ['image' => '/assets/images/main/white.png', 'type' => 'image'],
-                    ['image' => '/assets/images/main/white.png', 'type' => 'image'],
+                    ['image' => '/assets/images/main/avatar/black1.jpg', 'type' => 'image'],
+                    ['image' => '/assets/images/main/avatar/black2.jpg', 'type' => 'image'],
+                    ['image' => '/assets/images/main/avatar/black3.jpg', 'type' => 'image'],
+                    ['image' => '/assets/images/main/avatar/bleck4.jpg', 'type' => 'image'],
                     ['type' => 'heart']
                 ],
                 'type' => 'black'
@@ -185,6 +186,47 @@ require_once __DIR__ . '/Layout/header.php';
         ],
         [
             'section_class' => 'about-stats-section'
+        ]
+    );
+    ?>
+
+    <?= TestimonialsSection::render(
+        'Von Kunden vertraut',
+        'Vertrauen von Familien und Unternehmen gleichermaßen',
+        [
+            [
+                'text' => 'Ich war besorgt über Schäden, aber jedes Stück kam genau so an, wie es losging. Ich empfehle mit Vertrauen! Die Umzugshelfer waren pünktlich und höflich.',
+                'name' => 'Michael Kee',
+                'location' => 'Seattle, WA',
+                'avatar' => '/assets/images/main/avatar/mihael.png',
+                'type' => 'text'
+            ],
+            [
+                'text' => 'Ich hatte Angst vor dem Umzug, aber sie haben es so einfach gemacht. Alles kam sicher und pünktlich an. Das Team war respektvoll und hilfsbereit.',
+                'name' => 'Jessica Leo',
+                'location' => 'Austin, TX',
+                'avatar' => '/assets/images/main/avatar/jessica.png',
+                'type' => 'text'
+            ],
+            [
+                'text' => 'Absolut professionell und zuverlässig! Das Team hat unseren gesamten Umzug reibungslos durchgeführt. Alles wurde sorgfältig behandelt und pünktlich geliefert. Sehr empfehlenswert!',
+                'name' => 'Derrick Warner',
+                'location' => 'New York, NY',
+                'avatar' => '/assets/images/main/avatar/derrick.png',
+                'video_image' => '/assets/images/main/client.jpg',
+                'type' => 'video'
+            ],
+            [
+                'text' => 'Das Team war freundlich, schnell und unglaublich organisiert. Sie haben unsere großen Möbel mit Leichtigkeit bewegt und keinen einzigen Kratzer hinterlassen.',
+                'name' => 'Aiden T',
+                'location' => 'Boston, MA',
+                'avatar' => '/assets/images/main/avatar/aiden.png',
+                'type' => 'text'
+            ]
+        ],
+        [
+            'section_class' => 'testimonials-section',
+            'client_image' => '/assets/images/main/client.jpg'
         ]
     );
     ?>
