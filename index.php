@@ -9,6 +9,7 @@ require_once __DIR__ . '/components/FinalCTA.php';
 require_once __DIR__ . '/components/ClientLogos.php';
 require_once __DIR__ . '/components/TrustedServices.php';
 require_once __DIR__ . '/components/MissionSection.php';
+require_once __DIR__ . '/components/AboutStatsSection.php';
 
 // Мета-теги автоматически загружаются из config/meta.php
 
@@ -143,6 +144,47 @@ require_once __DIR__ . '/Layout/header.php';
         '/assets/images/main/left-image.jpg',
         [
             'section_class' => 'mission-section'
+        ]
+    );
+    ?>
+
+    <?= AboutStatsSection::render(
+        'Über uns',
+        'MUT Umzüge & Transport ist Ihr zuverlässiges Umzugsunternehmen Wiesbaden und Partner für stressfreie Umzüge. Mit Sitz in Wiesbaden bieten wir umfassende Umzugsservices, die auf Ihre individuellen Bedürfnisse abgestimmt sind. Egal, ob Sie innerhalb der Stadt oder überregional umziehen – wir sind darauf spezialisiert, Ihnen den Umzug so angenehm wie möglich zu gestalten. Unser Team unterstützt Sie bei allen Aufgaben, vom sorgfältigen Möbeltransport bis hin zur Planung und Durchführung. Dank jahrelanger Erfahrung und einer persönlichen Betreuung sorgen wir dafür, dass Ihr Umzug reibungslos verläuft. Vertrauen Sie auf unsere Expertise und überlassen Sie uns die Arbeit – für einen entspannten und gut organisierten Neuanfang.',
+        [
+            [
+                'label' => 'Umzüge abgeschlossen',
+                'value' => '1,500+',
+                'description' => 'Von lokalen Wohnungen bis hin zu großen Büroumzügen haben wir erfolgreich Tausende von Kunden umgezogen.',
+                'image' => '/assets/images/main/bus-box.png',
+                'type' => 'blue'
+            ],
+            [
+                'label' => 'Erfahrung in der Branche',
+                'value' => '10+ Jahre',
+                'description' => 'Ein Jahrzehnt Expertise bedeutet, dass Sie in sicheren und erfahrenen Händen sind.',
+                'image' => '/assets/images/main/smile-box.jpg',
+                'type' => 'white'
+            ],
+            [
+                'image' => '/assets/images/main/people-box.jpg'
+            ],
+            [
+                'label' => 'Kundenzufriedenheit',
+                'value' => '98%',
+                'description' => 'Unsere Kunden schätzen uns für Zuverlässigkeit, Schnelligkeit und stressfreien Service.',
+                'avatars' => [
+                    ['image' => '/assets/images/main/white.png', 'type' => 'image'],
+                    ['image' => '/assets/images/main/white.png', 'type' => 'image'],
+                    ['image' => '/assets/images/main/white.png', 'type' => 'image'],
+                    ['image' => '/assets/images/main/white.png', 'type' => 'image'],
+                    ['type' => 'heart']
+                ],
+                'type' => 'black'
+            ]
+        ],
+        [
+            'section_class' => 'about-stats-section'
         ]
     );
     ?>
