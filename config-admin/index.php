@@ -19,7 +19,16 @@ require_once __DIR__ . '/../config/SecurityHelper.php';
 
 // Конфигурация безопасности
 $username = 'admin'; // ⚠️ ОБЯЗАТЕЛЬНО Поменяйте логин в продакшене!
-$password = 'admin'; // ⚠️ ОБЯЗАТЕЛЬНО Поменяйте пароль в продакшене!
+
+// Пароль хранится в виде хеша для безопасности
+// Для генерации нового хеша выполните: php -r "echo password_hash('ваш-пароль', PASSWORD_DEFAULT);"
+// Текущий пароль: 'admin' (для продакшена ОБЯЗАТЕЛЬНО измените!)
+$passwordHash = '$2y$10$0ic1IUgH8WruIUbiivqsMe25gMPUvIgjC4PCjaiL5y2rGCAFHYmXa'; // Хеш от 'admin'
+
+// Если нужно вернуться к plain text (не рекомендуется):
+// $usePlainText = false; // false = использовать хеш, true = plain text (НЕ рекомендуется!)
+$usePlainText = false;
+
 $maxLoginAttempts = 5;
 $lockoutTime = 300; // 5 минут
 
@@ -39,11 +48,23 @@ if (isset($_POST['login'])) {
         $loginError = 'Превышен лимит попыток входа. Попробуйте позже.';
         SecurityHelper::logAction('LOGIN_BLOCKED', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
     } else {
-        // Проверяем логин и пароль (используем hash_equals для защиты от timing attacks)
+        // Проверяем логин и пароль
         $inputUsername = $_POST['username'] ?? '';
         $inputPassword = $_POST['password'] ?? '';
         
-        if (hash_equals($username, $inputUsername) && hash_equals($password, $inputPassword)) {
+        // Проверка логина (используем hash_equals для защиты от timing attacks)
+        $usernameValid = hash_equals($username, $inputUsername);
+        
+        // Проверка пароля (безопасное сравнение через password_verify или hash_equals)
+        if ($usePlainText) {
+            // Режим plain text (НЕ рекомендуется, только для обратной совместимости)
+            $passwordValid = hash_equals($passwordHash, $inputPassword);
+        } else {
+            // Режим хеширования (рекомендуется) - защита от утечки пароля
+            $passwordValid = password_verify($inputPassword, $passwordHash);
+        }
+        
+        if ($usernameValid && $passwordValid) {
             $_SESSION['config_admin'] = true;
             SecurityHelper::resetLoginAttempts();
             SecurityHelper::logAction('LOGIN_SUCCESS', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
@@ -1515,13 +1536,31 @@ $pageTree = buildPageTree($pages);
                     $pagesWithImages = 0;
                     $totalImages = 0;
                     $recentPages = [];
+                    $pagesWithCompleteConfig = 0; // Страницы с полной конфигурацией (включая OG)
                     
                     foreach ($allPages as $page) {
                         $metaData = ConfigLoader::loadMeta($page);
                         $imagesData = ConfigLoader::loadImages($page);
                         
+                        // Проверяем наличие базовых мета-тегов
+                        $hasBasicMeta = !empty($metaData) && 
+                                       !empty($metaData['title']) && 
+                                       !empty($metaData['description']);
+                        
+                        // Проверяем наличие OG тегов
+                        $hasOG = !empty($metaData['og_title']) || 
+                                !empty($metaData['og_description']) || 
+                                !empty($metaData['og_image']);
+                        
+                        // Полная конфигурация = базовые мета + OG теги
+                        $hasCompleteConfig = $hasBasicMeta && $hasOG;
+                        
                         if ($metaData) {
                             $pagesWithMeta++;
+                            
+                            if ($hasCompleteConfig) {
+                                $pagesWithCompleteConfig++;
+                            }
                             
                             // Получаем дату изменения meta.json
                             $pagePathNormalized = ConfigLoader::normalizePath($page);
@@ -1547,8 +1586,8 @@ $pageTree = buildPageTree($pages);
                     });
                     $recentPages = array_slice($recentPages, 0, 5);
                     
-                    // Подсчитываем страницы без конфигов
-                    $pagesWithoutConfig = $totalPages - $pagesWithMeta;
+                    // Подсчитываем страницы без полной конфигурации (нет OG тегов или базовых мета)
+                    $pagesWithoutConfig = $totalPages - $pagesWithCompleteConfig;
                     
                     ?>
                     <div class="dashboard">
@@ -1567,8 +1606,8 @@ $pageTree = buildPageTree($pages);
                             <div class="stat-card">
                                 <div class="stat-icon">✅</div>
                                 <div class="stat-content">
-                                    <div class="stat-value"><?= $pagesWithMeta ?></div>
-                                    <div class="stat-label">С конфигурацией</div>
+                                    <div class="stat-value"><?= $pagesWithCompleteConfig ?></div>
+                                    <div class="stat-label">С полной конфигурацией</div>
                                 </div>
                             </div>
                             
@@ -1584,7 +1623,8 @@ $pageTree = buildPageTree($pages);
                                 <div class="stat-icon">⚠️</div>
                                 <div class="stat-content">
                                     <div class="stat-value"><?= $pagesWithoutConfig ?></div>
-                                    <div class="stat-label">Без конфигурации</div>
+                                    <div class="stat-label">Без полной конфигурации</div>
+                                    <div style="font-size: 0.75rem; opacity: 0.8; margin-top: 0.25rem;">(нет OG или мета-тегов)</div>
                                 </div>
                             </div>
                         </div>
