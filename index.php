@@ -6,6 +6,9 @@ require_once __DIR__ . '/components/ProcessSteps.php';
 require_once __DIR__ . '/components/Reviews.php';
 require_once __DIR__ . '/components/FAQ.php';
 require_once __DIR__ . '/components/FinalCTA.php';
+require_once __DIR__ . '/components/ClientLogos.php';
+require_once __DIR__ . '/components/TrustedServices.php';
+require_once __DIR__ . '/components/MissionSection.php';
 
 // Мета-теги автоматически загружаются из config/meta.php
 
@@ -16,31 +19,133 @@ require_once __DIR__ . '/Layout/header.php';
 
 <main class="main-content">
     <section class="hero-section">
-        <div class="hero-background-overlay"></div>
-        <div class="hero-wrapper">
-            <div class="hero-content">
-                <div class="hero-left">
-                    <h2 class="hero-small-title">Umzüge in Wiesbaden</h2>
-                    <h1 class="hero-main-title">Ihr zuverlässiges Umzugsunternehmen <strong>Wiesbaden</strong></h1>
+        <div class="hero-decoration"></div>
+        <div class="hero-container">
+            <div class="hero-content-wrapper">
+                <div class="hero-badge">
+                    <span>Umzüge in Wiesbaden</span>
+                </div>
+                <div class="hero-heading">
+                    <div class="hero-heading-inner">
+                        <h1 class="hero-title">Ihr zuverlässiges Umzugsunternehmen <strong>Wiesbaden</strong></h1>
+                        <div class="hero-ratings">
+                            <?= Image::render('/assets/images/main/svg/myhammer-bewertung.svg', null, ['class' => 'rating-image']); ?>
+                            <?= Image::render('/assets/images/main/svg/google-bewertung.svg', null, ['class' => 'rating-image']); ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-description-wrapper">
                     <div class="hero-description">
-                        <p>Verlassen Sie sich auf MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen <a href="#" class="hero-link">Wiesbaden</a>. Ob <a href="#" class="hero-link">Umzug</a>, <a href="#" class="hero-link">Möbeltransport</a> oder umfassender Umzugsservice – wir stehen Ihnen bei jedem Schritt zur Seite und sorgen für einen reibungslosen Ablauf.</p>
+                        <p>Verlassen Sie sich auf MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen Wiesbaden. Ob Umzug, Möbeltransport oder umfassender Umzugsservice – wir stehen Ihnen bei jedem Schritt zur Seite und sorgen für einen reibungslosen Ablauf.</p>
                     </div>
-                    <div class="hero-ratings">
-                        <div class="rating-image">
-                            <?= Image::render('/assets/images/main/svg/myhammer-bewertung.svg'); ?>
-                        </div>
-                        <div class="rating-image">
-                            <?= Image::render('/assets/images/main/svg/google-bewertung.svg'); ?>
-                        </div>
+                </div>
+                <div class="hero-cta-wrapper">
+                    <a href="/kontakt/" class="hero-cta-button">JETZT UMZUG PLANEN</a>
+                    <a href="/kontakt/" class="hero-secondary-link">
+                        <span>RÜCKRUF ANFORDERN</span>
+                        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 6H15M15 6L10.5 1.5M15 6L10.5 10.5" stroke="#0E0E0E" stroke-width="1.5"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-images-wrapper">
+                <div class="hero-images-column hero-images-column-left">
+                    <div class="hero-image-item">
+                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider1.jpg');"></div>
+                        <div class="hero-image-overlay"></div>
                     </div>
-                    <div class="hero-buttons">
-                        <?= Button::render('JETZT UMZUG PLANEN', '/kontakt/', 'accent'); ?>
-                        <?= Button::render('RÜCKRUF ANFORDERN', '/kontakt/', 'primary'); ?>
+                    <div class="hero-image-item">
+                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider2.jpg');"></div>
+                        <div class="hero-image-overlay"></div>
+                    </div>
+                    <div class="hero-image-item">
+                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider3.jpg');"></div>
+                        <div class="hero-image-overlay"></div>
+                    </div>
+                </div>
+                <div class="hero-images-column hero-images-column-right">
+                    <div class="hero-image-item">
+                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider4.jpg');"></div>
+                        <div class="hero-image-overlay"></div>
+                    </div>
+                    <div class="hero-image-item">
+                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider5.jpg');"></div>
+                        <div class="hero-image-overlay"></div>
+                    </div>
+                    <div class="hero-image-item">
+                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider6.jpg');"></div>
+                        <div class="hero-image-overlay"></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <?= ClientLogos::render(
+        'Schließen Sie sich den 110+ zufriedenen Kunden an, die uns gewählt haben.',
+        [
+            '/assets/images/client-image/client-image.svg',
+            '/assets/images/client-image/client-image2.svg',
+            '/assets/images/client-image/client-image3.svg',
+            '/assets/images/client-image/client-image4.svg',
+            '/assets/images/client-image/client-image.svg',
+            '/assets/images/client-image/client-image2.svg',
+            '/assets/images/client-image/client-image3.svg',
+            '/assets/images/client-image/client-image4.svg'
+        ],
+        [
+            'section_class' => 'client-logos-section'
+        ]
+    );
+    ?>
+
+    <?= TrustedServices::render(
+        'Warum uns wählen',
+        'Zuverlässige Umzugsunternehmen, die Ihnen Seelenfrieden bieten',
+        [
+            [
+                'title' => '1. Umzugsservice',
+                'icon' => '/assets/images/main/mutatori/delivery.svg',
+                'description' => 'Unser Umzugsservice stellt sicher, dass Ihre Möbel am alten Ort fachgerecht abgebaut und am neuen Ort wieder aufgebaut werden. Sie können sich entspannen, während wir alles sicher und schnell für Sie erledigen.'
+            ],
+            [
+                'title' => '2. Entsorgung / Entrümpelung',
+                'icon' => '/assets/images/main/mutatori/trash.svg',
+                'description' => 'Unser Entrümpelungsservice schafft schnell und zuverlässig Platz – wir übernehmen die fachgerechte Sortierung, Entsorgung und den Abtransport von nicht mehr benötigten Gegenständen.'
+            ],
+            [
+                'title' => '3. Verpackungsservice',
+                'icon' => '/assets/images/main/mutatori/box.svg',
+                'description' => 'Mit unserem Verpackungsservice verpacken wir Ihre Möbel und Gegenstände sicher und professionell für den Umzug. So bleibt alles bestens geschützt, und Sie sparen Zeit und Mühe.'
+            ],
+            [
+                'title' => '4. Wohnungsräumung / Endreinigung',
+                'icon' => '/assets/images/main/mutatori/clean.svg',
+                'description' => 'Unser Service für Wohnungsräumung und Endreinigung sorgt dafür, dass Ihre alte Wohnung fachgerecht geräumt und gereinigt wird. Wir übernehmen die komplette Entsorgung und Reinigung, damit Sie sich entspannt auf Ihren neuen Lebensabschnitt freuen können.'
+            ],
+            [
+                'title' => '5. Renovierung',
+                'icon' => '/assets/images/main/mutatori/painting.svg',
+                'description' => 'Egal ob kleinere Ausbesserungen oder umfassende Modernisierungen – wir unterstützen Sie bei Ihrer Renovierung schnell, sauber und zuverlässig. Unser Team sorgt dafür, dass alles bereit für den nächsten Schritt ist.'
+            ]
+        ],
+        [
+            'section_class' => 'trusted-services-section'
+        ]
+    );
+    ?>
+
+    <?= MissionSection::render(
+        'Was wir bieten',
+        'Unsere Mission',
+        'Unser Ziel bei MUT Umzüge & Transport ist es, jedem Kunden einen sorgenfreien und angenehmen Umzug zu ermöglichen. Wir wissen, dass ein Umzug viele Herausforderungen mit sich bringt – vom Verpacken der Möbel bis zum Möbeltransport und dem sicheren Ankommen am neuen Ort. Als erfahrene Umzugsfirma legen wir daher besonderen Wert darauf, unseren Kunden eine vollständige Unterstützung zu bieten, die auf Ihre Wünsche abgestimmt ist. Unsere Mission ist es, Ihnen nicht nur durch unseren umfassenden Umzugsservice die Arbeit abzunehmen, sondern auch durch eine transparente, freundliche und respektvolle Zusammenarbeit. Wir sehen uns nicht nur als Umzugsunternehmen Wiesbaden, sondern als zuverlässiger Partner, der Ihnen bei jedem Schritt zur Seite steht – damit Sie entspannt ankommen und sich im neuen Zuhause wohlfühlen können.',
+        '/assets/images/main/left-image.jpg',
+        [
+            'section_class' => 'mission-section'
+        ]
+    );
+    ?>
 
     <section class="services-section">
         <div class="container">
