@@ -5389,20 +5389,12 @@ section {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 200px 80px 0px;
     isolation: isolate;
     width: 100%;
     background: #f3f1ef;
     position: relative;
     overflow: hidden;
-
-    @media (max-width: $breakpoint-tablet) {
-        padding: 150px 40px 0px;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        padding: 120px 20px 0px;
-    }
+    padding-top: 150px;
 }
 
 .about-hero-decoration {
@@ -5442,7 +5434,6 @@ section {
     padding: 0px;
     gap: 100px;
     width: 100%;
-    max-width: 1440px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
@@ -5460,17 +5451,11 @@ section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 0px 76px;
     gap: 20px;
     width: 100%;
     box-sizing: border-box;
 
-    @media (max-width: $breakpoint-tablet) {
-        padding: 0px 40px;
-    }
-
     @media (max-width: $breakpoint-mobile) {
-        padding: 0px 20px;
         gap: 15px;
     }
 }
@@ -5502,7 +5487,7 @@ section {
     font-family: "Inter Tight", sans-serif;
     font-style: normal;
     font-weight: 500;
-    font-size: 80px;
+    font-size: 60px;
     line-height: 96px;
     color: #0e0e0e;
     margin: 0;
