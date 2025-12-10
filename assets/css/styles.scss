@@ -364,19 +364,42 @@ ul {
     font-size: 16px;
     line-height: 21px;
     color: #0e0e0e;
+    position: relative;
     text-decoration: none;
     display: flex;
     align-items: center;
     transition: color 0.3s ease;
     white-space: nowrap;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 100%;
+        height: 2px;
+        background: #d4a52c;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.25s ease;
+    }
+
     &:hover {
         color: #0170b9;
-    }
-}
 
-.menu-item:first-child .menu-link {
-    text-decoration-line: underline;
-    color: #000000;
+        &::after {
+            transform: scaleX(1);
+        }
+    }
+
+    &.active {
+        color: #0170b9;
+
+        &::after {
+            transform: scaleX(1);
+            background: #d4a52c;
+        }
+    }
 }
 
 .menu-arrow {
@@ -388,8 +411,12 @@ ul {
 }
 
 .menu-has-children {
+    position: relative;
+
     &:hover .sub-menu {
         display: block;
+        opacity: 1;
+        visibility: visible;
     }
 
     &:hover .menu-arrow {
@@ -399,15 +426,31 @@ ul {
 
 .sub-menu {
     display: none;
+    opacity: 0;
+    visibility: hidden;
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     left: 0;
     background-color: $color-white;
     min-width: 200px;
     box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.08);
     border-radius: 10px;
-    padding: 10px 0;
+    padding: 15px 0;
     z-index: 1000;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+    margin-top: 8px;
+
+    // Добавляем псевдоэлемент сверху для моста при наведении
+    &::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 0;
+        right: 0;
+        height: 8px;
+    }
 
     li {
         border-bottom: 1px solid #f0f0f0;
@@ -415,6 +458,16 @@ ul {
         &:last-child {
             border-bottom: none;
         }
+    }
+
+    // Добавляем псевдоэлемент для моста между меню и подменю
+    &::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: 0;
+        width: 100%;
+        height: 5px;
     }
 
     a {
@@ -7130,82 +7183,6 @@ section {
                 color: $color-primary;
             }
         }
-
-        .menu-has-children {
-            position: relative;
-
-            > .menu-link {
-                padding-right: 3.125rem;
-                position: relative;
-
-                &::after {
-                    content: "";
-                    position: absolute;
-                    right: 1.25rem;
-                    top: 50%;
-                    transform: translateY(-50%) rotate(45deg);
-                    width: 0.5rem;
-                    height: 0.5rem;
-                    border-right: 2px solid $color-black;
-                    border-bottom: 2px solid $color-black;
-                    transition:
-                        transform 0.3s ease,
-                        border-color 0.3s ease;
-                }
-            }
-
-            &.active {
-                > .menu-link {
-                    color: $color-primary;
-                }
-
-                > .menu-link::after {
-                    transform: translateY(-50%) rotate(225deg);
-                    border-color: $color-primary;
-                }
-            }
-
-            .sub-menu {
-                position: static;
-                box-shadow: none;
-                padding: 0;
-                background-color: transparent;
-                min-width: auto;
-                width: 100%;
-                list-style: none;
-                overflow: hidden;
-                max-height: 0;
-                transition: max-height 0.3s ease;
-                opacity: 0;
-                visibility: hidden;
-
-                li {
-                    border-bottom: 1px solid $color-border;
-                    border-left: none;
-
-                    &:last-child {
-                        border-bottom: none;
-                    }
-                }
-
-                a {
-                    padding: 10px 0 10px 40px;
-                    color: $color-text;
-                    text-transform: none;
-                    font-weight: 400;
-
-                    &:hover {
-                        color: $color-primary;
-                    }
-                }
-            }
-
-            &.active .sub-menu {
-                max-height: 2000px;
-                opacity: 1;
-                visibility: visible;
-            }
-        }
     }
 
     .about-content,
@@ -9868,21 +9845,17 @@ section {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0px 80px;
     gap: 100px;
     width: 100%;
-    max-width: 1440px;
     height: auto;
     margin: 0 auto;
     box-sizing: border-box;
 
     @media (max-width: $breakpoint-tablet) {
-        padding: 0px 40px;
         gap: 60px;
     }
 
     @media (max-width: $breakpoint-mobile) {
-        padding: 0px 20px;
         gap: 40px;
     }
 }
@@ -11199,5 +11172,314 @@ section {
         &:hover {
             background: #0170b9;
         }
+    }
+}
+
+// Other Services Section
+.other-services-section {
+    background: #0e0e0e;
+    width: 100%;
+}
+
+.other-services-container {
+    margin: 0 auto;
+    width: 100%;
+}
+
+.other-services-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 391.68px;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.other-services-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 19.8px;
+    width: 100%;
+    max-width: 540.3px;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+        padding-bottom: 4%;
+    }
+}
+
+.other-services-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 20px;
+    width: fit-content;
+    height: 36px;
+    background: #f3f1ef;
+    border-radius: 100px;
+
+    span {
+        width: fit-content;
+        height: 20px;
+        font-family: "Inter Tight", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        display: flex;
+        align-items: center;
+        color: #0e0e0e;
+    }
+}
+
+.other-services-title {
+    width: 100%;
+    height: auto;
+    min-height: 70px;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 58px;
+    line-height: 70px;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+
+    @media (max-width: 1400px) {
+        font-size: 48px;
+        line-height: 58px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 42px;
+        line-height: 52px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 32px;
+        line-height: 40px;
+        min-height: auto;
+    }
+}
+
+.other-services-description {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 17.3px 10px 0px;
+    width: 100%;
+    max-width: 540.3px;
+    height: auto;
+
+    p {
+        width: 100%;
+        max-width: 523px;
+        height: auto;
+        min-height: 76px;
+        font-family: "Inter Tight", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 25px;
+        display: flex;
+        align-items: center;
+        color: #f3f1ef;
+
+        @media (max-width: $breakpoint-tablet) {
+            font-size: 16px;
+            line-height: 22px;
+            min-height: auto;
+        }
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 15px;
+            line-height: 21px;
+            padding: 0;
+        }
+    }
+}
+
+.other-services-button {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 30px;
+    width: fit-content;
+    min-width: 199px;
+    max-width: 360px;
+    height: 56px;
+    background: #0170b9;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    span {
+        font-family: "Inter Tight", sans-serif;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 19px;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: #ffffff;
+    }
+
+    &:hover {
+        background: #015a94;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: max-content;
+        max-width: 100%;
+    }
+}
+
+.other-services-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 14.94px;
+    width: 100%;
+    max-width: 537.74px;
+    height: auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+    }
+}
+
+.other-services-grid-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 14.94px;
+    width: 100%;
+    height: auto;
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 14.94px;
+    }
+}
+
+.other-services-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 7.46863px;
+    gap: 8px;
+    width: 100%;
+    max-width: 261.4px;
+    height: auto;
+    min-height: 292.53px;
+    background: #ffffff;
+    border-radius: 14.9373px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: calc(50% - 7.47px);
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        max-width: 100%;
+    }
+}
+
+.other-services-card-image-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    position: relative;
+    width: 100%;
+    height: 152.87px;
+    border-radius: 11.2029px;
+    overflow: hidden;
+
+    @media (max-width: $breakpoint-mobile) {
+        height: 200px;
+    }
+}
+
+.other-services-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 11.2029px;
+    z-index: 0;
+}
+
+.other-services-card-overlay {
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    top: 0%;
+    bottom: 0%;
+    background: #0e0e0e;
+    opacity: 0.2;
+    border-radius: 11.2029px;
+    z-index: 1;
+}
+
+.other-services-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14.4145px 14.9373px 14.9373px;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    z-index: 0;
+}
+
+.other-services-card-title {
+    width: 100%;
+    height: auto;
+    min-height: 20px;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
+    color: #0e0e0e;
+    margin: 0;
+}
+
+.other-services-card-description {
+    width: 100%;
+    height: auto;
+    min-height: 57px;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 19px;
+    display: flex;
+    align-items: center;
+    color: #4a4a4a;
+    margin: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: auto;
     }
 }

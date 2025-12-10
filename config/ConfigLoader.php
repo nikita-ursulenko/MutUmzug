@@ -1,12 +1,10 @@
 <?php
 /**
- * ConfigLoader - Умный загрузчик конфигураций
+ * ConfigLoader - Загрузчик конфигураций
  * 
- * Поддерживает:
- * 1. Старую структуру (config/meta.php, config/images.php) - для обратной совместимости
- * 2. Новую структуру (config/pages/{path}/meta.json и images.json) - удобное управление
- * 
- * Приоритет: новая структура > старая структура
+ * Загружает конфигурации из JSON файлов:
+ * - config/pages/{path}/meta.json - мета-теги
+ * - config/pages/{path}/images.json - alt-тексты для изображений
  */
 
 class ConfigLoader {
@@ -21,19 +19,13 @@ class ConfigLoader {
         // Нормализуем путь
         $pagePath = self::normalizePath($pagePath);
         
-        // 1. Пытаемся загрузить из новой структуры (JSON файлы)
+        // Загружаем из JSON файлов
         $jsonPath = __DIR__ . '/pages' . $pagePath . 'meta.json';
         if (file_exists($jsonPath)) {
             $data = json_decode(file_get_contents($jsonPath), true);
             if ($data !== null && is_array($data)) {
                 return $data;
             }
-        }
-        
-        // 2. Загружаем из старой структуры (PHP массив)
-        $metaConfig = self::loadLegacyMeta();
-        if (isset($metaConfig[$pagePath])) {
-            return $metaConfig[$pagePath];
         }
         
         return null;
@@ -49,24 +41,13 @@ class ConfigLoader {
         // Нормализуем путь
         $pagePath = self::normalizePath($pagePath);
         
-        // 1. Пытаемся загрузить из новой структуры (JSON файлы)
+        // Загружаем из JSON файлов
         $jsonPath = __DIR__ . '/pages' . $pagePath . 'images.json';
         if (file_exists($jsonPath)) {
             $data = json_decode(file_get_contents($jsonPath), true);
             if ($data !== null && is_array($data)) {
                 return $data;
             }
-        }
-        
-        // 2. Загружаем из старой структуры (PHP массив)
-        $imagesConfig = self::loadLegacyImages();
-        if (isset($imagesConfig[$pagePath])) {
-            return $imagesConfig[$pagePath];
-        }
-        
-        // 3. Проверяем общие изображения (*)
-        if (isset($imagesConfig['*'])) {
-            return $imagesConfig['*'];
         }
         
         return null;
@@ -184,7 +165,7 @@ class ConfigLoader {
     public static function getAllPages() {
         $pages = [];
         
-        // Из новой структуры
+        // Из JSON структуры
         $pagesDir = __DIR__ . '/pages';
         if (is_dir($pagesDir)) {
             $iterator = new RecursiveIteratorIterator(
@@ -208,60 +189,169 @@ class ConfigLoader {
             }
         }
         
-        // Из старой структуры
-        $legacyMeta = self::loadLegacyMeta();
-        foreach (array_keys($legacyMeta) as $path) {
-            $pages[$path] = true;
-        }
-        
         ksort($pages);
         return array_keys($pages);
     }
     
     /**
-     * Загружает старую структуру мета-тегов (для обратной совместимости)
+     * Автоматически находит все изображения, используемые через Image::render() в коде страницы
      * 
-     * @return array
+     * @param string $pagePath Путь страницы
+     * @return array Массив путей к изображениям (ключ = путь, значение = '')
      */
-    private static function loadLegacyMeta() {
-        static $cache = null;
+    public static function scanImagesFromCode($pagePath) {
+        $images = [];
+        $projectRoot = realpath(__DIR__ . '/..');
         
-        if ($cache === null) {
-            $metaFile = __DIR__ . '/meta.php';
-            if (file_exists($metaFile)) {
-                $cache = require $metaFile;
-                if (!is_array($cache)) {
-                    $cache = [];
-                }
-            } else {
-                $cache = [];
+        if ($projectRoot === false) {
+            return $images;
+        }
+        
+        // Определяем файл страницы
+        $pagePath = self::normalizePath($pagePath);
+        
+        $phpFiles = [];
+        
+        // Для главной страницы - index.php
+        if ($pagePath === '/') {
+            $indexFile = $projectRoot . '/index.php';
+            if (file_exists($indexFile)) {
+                $phpFiles[] = $indexFile;
+            }
+        } else {
+            // Для других страниц - page/{path}/index.php
+            $cleanPath = trim($pagePath, '/');
+            $pageFile = $projectRoot . '/page/' . $cleanPath . '/index.php';
+            if (file_exists($pageFile)) {
+                $phpFiles[] = $pageFile;
             }
         }
         
-        return $cache;
-    }
-    
-    /**
-     * Загружает старую структуру изображений (для обратной совместимости)
-     * 
-     * @return array
-     */
-    private static function loadLegacyImages() {
-        static $cache = null;
-        
-        if ($cache === null) {
-            $imagesFile = __DIR__ . '/images.php';
-            if (file_exists($imagesFile)) {
-                $cache = require $imagesFile;
-                if (!is_array($cache)) {
-                    $cache = [];
+        // Сканируем компоненты, которые действительно используются на этой странице
+        // Находим все require_once/require/include в файле страницы
+        if (!empty($phpFiles)) {
+            $pageFileContent = @file_get_contents($phpFiles[0]);
+            if ($pageFileContent !== false) {
+                $usedComponents = [];
+                
+                // Универсальный паттерн: ищем все строки, содержащие /components/ и имя файла .php
+                // в контексте require_once/require/include
+                // Варианты:
+                // - require_once $rootDir . '/components/Component.php';
+                // - require_once __DIR__ . '/../components/Component.php';
+                // - require_once dirname(__DIR__) . '/components/Component.php';
+                
+                // Паттерн для поиска строк с /components/ComponentName.php
+                // Ищем строку которая содержит require/include И /components/ И .php
+                $lines = explode("\n", $pageFileContent);
+                foreach ($lines as $line) {
+                    $line = trim($line);
+                    // Проверяем что это require/include строка и содержит /components/
+                    if ((strpos($line, 'require_once') !== false || 
+                         strpos($line, 'require') !== false || 
+                         strpos($line, 'include') !== false) &&
+                        strpos($line, '/components/') !== false &&
+                        strpos($line, '.php') !== false) {
+                        
+                        // Извлекаем имя файла компонента
+                        if (preg_match('/\/components\/([a-zA-Z0-9_\/\-]+\.php)/', $line, $matches)) {
+                            $componentPath = $matches[1];
+                            $componentFile = $projectRoot . '/components/' . $componentPath;
+                            if (file_exists($componentFile) && !in_array($componentFile, $usedComponents)) {
+                                $usedComponents[] = $componentFile;
+                            }
+                        }
+                    }
                 }
-            } else {
-                $cache = [];
+                
+                // Добавляем найденные компоненты к списку файлов для сканирования
+                if (!empty($usedComponents)) {
+                    $phpFiles = array_merge($phpFiles, $usedComponents);
+                }
             }
         }
         
-        return $cache;
+        // Сканируем каждый PHP файл
+        foreach ($phpFiles as $filePath) {
+            $content = @file_get_contents($filePath);
+            if ($content === false) {
+                continue;
+            }
+            
+            // Ищем все вызовы Image::render(...)
+            // Важно: проверяем что это реальный вызов функции, а не комментарий
+            // Поддерживаем разные варианты:
+            // - Image::render('/path/to/image.jpg')
+            // - Image::render('/path/to/image.jpg', 'alt')
+            // - Image::render('/path/to/image.jpg', null, [...])
+            // - Image::render("/path/to/image.jpg")
+            
+            // Улучшенный паттерн: ищем Image::render( и затем первую строку в кавычках (одинарных или двойных)
+            // Поддерживаем экранированные кавычки внутри строки
+            // Важно: не находим в комментариях (уже проверяем существование файла)
+            $pattern = '/Image::render\s*\(\s*(["\'])((?:(?<=\\\\)\1|(?!\1).)*?)\1/s';
+            if (preg_match_all($pattern, $content, $matches, PREG_SET_ORDER)) {
+                foreach ($matches as $match) {
+                    $imagePath = $match[2]; // Второй элемент - содержимое строки без кавычек
+                    
+                    // Раскодируем экранированные символы
+                    $imagePath = stripcslashes($imagePath);
+                    
+                    // Пропускаем пустые пути
+                    if (empty($imagePath)) {
+                        continue;
+                    }
+                    
+                    // Нормализуем путь (добавляем / в начале если нет)
+                    if ($imagePath[0] !== '/') {
+                        $imagePath = '/' . $imagePath;
+                    }
+                    
+                    // Проверяем что путь выглядит как путь к изображению (содержит /assets/ или /images/)
+                    if (!empty($imagePath) && (strpos($imagePath, '/assets/') === 0 || strpos($imagePath, '/images/') === 0)) {
+                        // КРИТИЧНО: проверяем существование файла перед добавлением
+                        // Это исключает ложные срабатывания из комментариев или примеров
+                        $fullImagePath = $projectRoot . $imagePath;
+                        if (file_exists($fullImagePath) && is_file($fullImagePath)) {
+                            $images[$imagePath] = '';
+                        }
+                    }
+                }
+            }
+            
+            // Дополнительно: ищем пути к изображениям в массивах (например, 'image' => '/path/to/image.jpg')
+            // Это помогает находить изображения, которые передаются через массивы в компоненты
+            $arrayPattern = '/(?:["\']image["\']|["\']img["\'])\s*=>\s*(["\'])((?:(?<=\\\\)\1|(?!\1).)*?)\1/s';
+            if (preg_match_all($arrayPattern, $content, $arrayMatches, PREG_SET_ORDER)) {
+                foreach ($arrayMatches as $match) {
+                    $imagePath = $match[2]; // Второй элемент - содержимое строки без кавычек
+                    
+                    // Раскодируем экранированные символы
+                    $imagePath = stripcslashes($imagePath);
+                    
+                    // Пропускаем пустые пути
+                    if (empty($imagePath)) {
+                        continue;
+                    }
+                    
+                    // Нормализуем путь (добавляем / в начале если нет)
+                    if ($imagePath[0] !== '/') {
+                        $imagePath = '/' . $imagePath;
+                    }
+                    
+                    // Проверяем что путь выглядит как путь к изображению (содержит /assets/ или /images/)
+                    if (!empty($imagePath) && (strpos($imagePath, '/assets/') === 0 || strpos($imagePath, '/images/') === 0)) {
+                        // КРИТИЧНО: проверяем существование файла перед добавлением
+                        $fullImagePath = $projectRoot . $imagePath;
+                        if (file_exists($fullImagePath) && is_file($fullImagePath)) {
+                            $images[$imagePath] = '';
+                        }
+                    }
+                }
+            }
+        }
+        
+        return $images;
     }
     
     /**

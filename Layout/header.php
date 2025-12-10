@@ -1,5 +1,19 @@
 <?php
 require_once __DIR__ . '/../components/Image.php';
+
+// Определяем активный пункт меню
+$currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';
+
+$isHome     = $currentPath === '/' || $currentPath === '';
+$isAbout    = strpos($currentPath, '/ueber-uns/') === 0;
+$isServices = strpos($currentPath, '/lagerhaus/') === 0;
+$isLocation = strpos($currentPath, '/location/') === 0;
+$isKontakt  = strpos($currentPath, '/kontakt/') === 0;
+
+// Функция для вывода класса active
+function menu_active($condition) {
+    return $condition ? ' active' : '';
+}
 ?>
 <body>
     <header class="site-header ">
@@ -12,19 +26,17 @@ require_once __DIR__ . '/../components/Image.php';
                 </div>
                 <nav class="main-navigation">
                     <ul class="nav-menu">
-                        <li class="menu-item"><a href="/" class="menu-link">HOME</a></li>
-                        <li class="menu-item"><a href="/ueber-uns/" class="menu-link">ÜBER UNS</a></li>
-                        <li class="menu-item"><a href="/lagerhaus/" class="menu-link">SERVICES</a></li>
+                        <li class="menu-item"><a href="/" class="menu-link<?= menu_active($isHome); ?>">HOME</a></li>
+                        <li class="menu-item"><a href="/ueber-uns/" class="menu-link<?= menu_active($isAbout); ?>">ÜBER UNS</a></li>
                         <li class="menu-item menu-has-children">
-                            <a href="#" class="menu-link">PAGES <span class="menu-arrow">▼</span></a>
+                            <a href="#" class="menu-link services-menu-link<?= menu_active($isServices); ?>">SERVICES <span class="menu-arrow">▼</span></a>
                             <ul class="sub-menu">
-                                <li><a href="/lagerhaus/lagerhaus2/">LAGERHAUS</a></li>
-                                <li><a href="/lagerhaus/auslandsumzug-2/">FIRMENUMZUG</a></li>
-                                <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">EUROPAWEITER UMZUG</a></li>
-                                <li><a href="/einzugsgebiete/umzugsservice-frankfurt/">EINZUGSGEBIETE</a></li>
+                                <li><a href="/lagerhaus/" class="<?= menu_active($currentPath === '/lagerhaus/' || $currentPath === '/lagerhaus'); ?>">SERVICE</a></li>
+                                <li><a href="/lagerhaus/umzug/" class="<?= menu_active(strpos($currentPath, '/lagerhaus/umzug/') === 0); ?>">UMZUG</a></li>
                             </ul>
                         </li>
-                        <li class="menu-item"><a href="/kontakt/" class="menu-link">KONTAKT</a></li>
+                        <li class="menu-item"><a href="/location/" class="menu-link<?= menu_active($isLocation); ?>">LOCATION</a></li>
+                        <li class="menu-item"><a href="/kontakt/" class="menu-link<?= menu_active($isKontakt); ?>">KONTAKT</a></li>
                     </ul>
                 </nav>
                 <div class="header-cta">
@@ -40,19 +52,17 @@ require_once __DIR__ . '/../components/Image.php';
             </div>
             <nav class="main-navigation-mobile">
                 <ul class="nav-menu">
-                    <li class="menu-item"><a href="/" class="menu-link">HOME</a></li>
-                    <li class="menu-item"><a href="/ueber-uns/" class="menu-link">ÜBER UNS</a></li>
-                    <li class="menu-item"><a href="/lagerhaus/" class="menu-link">SERVICES</a></li>
+                    <li class="menu-item"><a href="/" class="menu-link<?= menu_active($isHome); ?>">HOME</a></li>
+                    <li class="menu-item"><a href="/ueber-uns/" class="menu-link<?= menu_active($isAbout); ?>">ÜBER UNS</a></li>
                     <li class="menu-item menu-has-children">
-                        <a href="#" class="menu-link">PAGES <span class="menu-arrow">▼</span></a>
+                        <a href="#" class="menu-link services-menu-link<?= menu_active($isServices); ?>">SERVICES <span class="menu-arrow">▼</span></a>
                         <ul class="sub-menu">
-                            <li><a href="/lagerhaus/lagerhaus2/">LAGERHAUS</a></li>
-                            <li><a href="/lagerhaus/auslandsumzug-2/">FIRMENUMZUG</a></li>
-                            <li><a href="/lagerhaus/umzugsservice-frankfurt-2/">EUROPAWEITER UMZUG</a></li>
-                            <li><a href="/einzugsgebiete/umzugsservice-frankfurt/">EINZUGSGEBIETE</a></li>
+                            <li><a href="/lagerhaus/" class="<?= menu_active($currentPath === '/lagerhaus/' || $currentPath === '/lagerhaus'); ?>">SERVICE</a></li>
+                            <li><a href="/lagerhaus/umzug/" class="<?= menu_active(strpos($currentPath, '/lagerhaus/umzug/') === 0); ?>">UMZUG</a></li>
                         </ul>
                     </li>
-                    <li class="menu-item"><a href="/kontakt/" class="menu-link">KONTAKT</a></li>
+                    <li class="menu-item"><a href="/location/" class="menu-link<?= menu_active($isLocation); ?>">LOCATION</a></li>
+                    <li class="menu-item"><a href="/kontakt/" class="menu-link<?= menu_active($isKontakt); ?>">KONTAKT</a></li>
                 </ul>
             </nav>
         </div>
@@ -69,7 +79,7 @@ require_once __DIR__ . '/../components/Image.php';
                     menuToggle.classList.toggle('active');
                 });
 
-                // Обработка подменю
+                // Обработка подменю для мобильной версии
                 const menuItemsWithChildren = navigation.querySelectorAll('.menu-has-children > .menu-link');
                 menuItemsWithChildren.forEach(link => {
                     link.addEventListener('click', function(e) {
@@ -91,6 +101,46 @@ require_once __DIR__ . '/../components/Image.php';
                     });
                 });
             }
+
+            // Обработка клика на SERVICES для десктопной версии - не переходить по ссылке, только открывать меню
+            const servicesLinks = document.querySelectorAll('.services-menu-link');
+            servicesLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // На десктопе меню открывается через hover, поэтому просто предотвращаем переход
+                    if (window.innerWidth > 921) {
+                        e.preventDefault();
+                    }
+                });
+            });
+
+            // Улучшение работы dropdown меню на десктопе
+            const menuItemsWithDropdown = document.querySelectorAll('.menu-has-children');
+            menuItemsWithDropdown.forEach(item => {
+                let hideTimeout;
+
+                item.addEventListener('mouseenter', function() {
+                    clearTimeout(hideTimeout);
+                    const subMenu = this.querySelector('.sub-menu');
+                    if (subMenu) {
+                        subMenu.style.display = 'block';
+                        setTimeout(() => {
+                            subMenu.style.opacity = '1';
+                            subMenu.style.visibility = 'visible';
+                        }, 10);
+                    }
+                });
+
+                item.addEventListener('mouseleave', function() {
+                    const subMenu = this.querySelector('.sub-menu');
+                    if (subMenu) {
+                        subMenu.style.opacity = '0';
+                        subMenu.style.visibility = 'hidden';
+                        hideTimeout = setTimeout(() => {
+                            subMenu.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
         });
     </script>
 

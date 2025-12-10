@@ -8,6 +8,8 @@ $rootDir = dirname(dirname(dirname(__DIR__)));
 // Подключаем компоненты
 require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/UmzugContentSection.php';
+require_once $rootDir . '/components/OtherServicesSection.php';
+require_once $rootDir . '/components/ContactForm.php';
 
 // Мета-теги автоматически загружаются из config/pages/lagerhaus/umzug/meta.json
 
@@ -251,6 +253,57 @@ require_once $rootDir . '/Layout/header.php';
             </div>
         </div>
     </section>
+
+    <?= OtherServicesSection::render(
+        'Verbundener Service',
+        'Andere Dienstleistungen',
+        'Erkunden Sie unser vollständiges Angebot an Umzugsdienstleistungen, die auf jede Anforderung zugeschnitten sind – von lokalen Umzügen bis hin zu sicherer Lagerung und professioneller Verpackung.',
+        'Alle Dienstleistungen ansehen',
+        '/lagerhaus/',
+        [
+            [
+                'image' => '/assets/images/lagerhouse/umzug/cta_black.jpg',
+                'title' => 'Geschäftsumzüge',
+                'description' => 'Professionelle Büro- und Geschäftsumzüge mit minimaler Ausfallzeit.',
+                'link' => '/lagerhaus/'
+            ],
+            [
+                'image' => '/assets/images/lagerhouse/umzug/cta_black.jpg',
+                'title' => 'Geschäftsumzüge',
+                'description' => 'Professionelle Büro- und Geschäftsumzüge mit minimaler Ausfallzeit.',
+                'link' => '/lagerhaus/'
+            ],
+            [
+                'image' => '/assets/images/lagerhouse/umzug/cta_black.jpg',
+                'title' => 'Geschäftsumzüge',
+                'description' => 'Professionelle Büro- und Geschäftsumzüge mit minimaler Ausfallzeit.',
+                'link' => '/lagerhaus/'
+            ],
+            [
+                'image' => '/assets/images/lagerhouse/umzug/cta_black.jpg',
+                'title' => 'Geschäftsumzüge',
+                'description' => 'Professionelle Büro- und Geschäftsumzüge mit minimaler Ausfallzeit.',
+                'link' => '/lagerhaus/'
+            ]
+        ],
+        [
+            'section_class' => 'other-services-section'
+        ]
+    ); ?>
+
+        <?= ContactForm::render(
+            'Kontaktieren Sie uns',
+            'Senden Sie uns Ihre Anfrage – wir melden uns zeitnah zurück und besprechen alle Details zu Ihrem Umzug.',
+            [
+                'address' => 'Chisinau, Republic of Moldova',
+                'phone' => '061 123 456',
+                'email' => 'example123@gmail.com'
+            ],
+            [
+                'section_class' => 'contact-form-section'
+            ]
+        );
+        ?>
 </main>
 
 <?php

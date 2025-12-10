@@ -894,6 +894,14 @@ $pageTree = buildPageTree($pages);
             border-bottom-color: #667eea;
             background: #f8f9fa;
         }
+        .image-section-title {
+            margin: 1.5rem 0 0.75rem;
+            padding: 0.35rem 0;
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 700;
+            color: #343a40;
+            letter-spacing: 0.2px;
+        }
         .image-row { 
             display: grid; 
             grid-template-columns: 120px 1fr; 
@@ -1775,8 +1783,24 @@ $pageTree = buildPageTree($pages);
                         $metaData = ConfigLoader::loadMeta($pagePath);
                     }
                     if (!isset($imagesData)) {
-                        $imagesData = ConfigLoader::loadImages($pagePath);
+                        $imagesData = ConfigLoader::loadImages($pagePath) ?? [];
                     }
+                    
+                    // Автоматически сканируем изображения из кода
+                    $scannedImages = ConfigLoader::scanImagesFromCode($pagePath);
+                    
+                    // Объединяем: сначала изображения из конфига (сохраняем их alt-тексты), затем найденные из кода
+                    $allImages = $imagesData; // Начинаем с конфига
+                    foreach ($scannedImages as $imgPath => $emptyAlt) {
+                        // Добавляем найденные изображения, если их еще нет в конфиге
+                        if (!isset($allImages[$imgPath])) {
+                            $allImages[$imgPath] = ''; // Пустой alt для новых
+                        }
+                    }
+                    
+                    // Помечаем какие изображения новые (найдены в коде, но нет в конфиге)
+                    $newImages = array_diff_key($scannedImages, $imagesData);
+                    
                     $tab = $_GET['tab'] ?? 'meta';
                     ?>
                     
@@ -1897,53 +1921,110 @@ $pageTree = buildPageTree($pages);
                             <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
                             <input type="hidden" name="page_path" value="<?= htmlspecialchars($pagePath) ?>">
                             
-                            <?php if (!empty($imagesData)): ?>
-                                <div id="imagesContainer">
-                                    <?php $imgIndex = 0; foreach ($imagesData as $imgPath => $altText): ?>
-                                        <?php 
-                                        // Определяем корень проекта (одна директория выше config-admin)
-                                        $projectRoot = realpath(__DIR__ . '/..');
-                                        
-                                        // Нормализуем путь к изображению (добавляем / в начале если нет)
-                                        $normalizedImgPath = $imgPath;
-                                        if (!empty($normalizedImgPath) && $normalizedImgPath[0] !== '/') {
-                                            $normalizedImgPath = '/' . $normalizedImgPath;
-                                        }
-                                        
-                                        // Проверяем существование файла
-                                        $fullImagePath = $projectRoot && $normalizedImgPath ? realpath($projectRoot . $normalizedImgPath) : false;
-                                        $imageExists = $fullImagePath !== false && file_exists($fullImagePath);
-                                        
-                                        // Определяем базовый URL для превью изображений
-                                        // $_SERVER['HTTP_HOST'] уже содержит порт если он не стандартный
-                                        $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https://' : 'http://';
-                                        $host = $_SERVER['HTTP_HOST'] ?? 'mut-umzug.de';
-                                        // HTTP_HOST уже содержит порт если он не стандартный, не добавляем повторно
-                                        $baseUrl = $protocol . $host;
-                                        $imageUrl = $baseUrl . $normalizedImgPath;
-                                        
-                                        // Для отладки (можно убрать после проверки)
-                                        $debugInfo = false; // Поставить true для отладки
-                                        ?>
-                                        <div class="image-row">
-                                            <div>
-                                                <!-- Всегда пытаемся показать изображение через URL -->
-                                                <img src="<?= htmlspecialchars($imageUrl) ?>" alt="Preview" class="image-preview" 
-                                                     onerror="this.style.display='none'; var errorDiv = this.nextElementSibling; if(errorDiv) { errorDiv.style.display='flex'; errorDiv.innerHTML='Ошибка загрузки<br><small>' + '<?= htmlspecialchars($imageUrl) ?>' + '</small>'; }">
-                                                <div class="image-preview" style="display: none; align-items: center; justify-content: center; color: #999; font-size: 0.8rem; text-align: center; padding: 0.5rem; background: #f0f0f0; min-height: 100px;">
-                                                    Ошибка загрузки
-                                                </div>
+                            <?php if (!empty($newImages)): ?>
+                                <div style="background: #d1ecf1; border-left: 4px solid #0c5460; padding: 1rem; margin-bottom: 1.5rem; border-radius: 8px;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                        <strong style="color: #0c5460;">🔍 Автоматически найдено изображений: <?= count($newImages) ?></strong>
+                                    </div>
+                                    <p style="color: #0c5460; margin: 0; font-size: 0.9rem;">
+                                        Следующие изображения используются через <code>Image::render()</code> в коде, но еще не добавлены в конфигурацию. 
+                                        Отредактируйте alt-тексты и нажмите "Сохранить", чтобы добавить их в конфигурацию.
+                                    </p>
+                                </div>
+                            <?php endif; ?>
+                            
+                            <?php if (!empty($allImages)): ?>
+                                <?php
+                                // Группируем изображения по секциям: Header / Body / Footer
+                                $headerKeys = ['/assets/images/logo-v2.svg'];
+                                $footerKeys = [
+                                    '/assets/images/footer_logo.svg',
+                                    '/assets/images/develop.svg',
+                                    '/assets/images/facebook.svg',
+                                    '/assets/images/linkedin.svg',
+                                    '/assets/images/twitter.svg',
+                                ];
+
+                                $sections = ['header' => [], 'body' => [], 'footer' => []];
+                                foreach ($allImages as $imgPath => $altText) {
+                                    // Проверяем является ли изображение новым (найдено автоматически)
+                                    $isNew = isset($newImages[$imgPath]);
+                                    if (in_array($imgPath, $headerKeys, true)) {
+                                        $sections['header'][$imgPath] = $altText;
+                                    } elseif (in_array($imgPath, $footerKeys, true)) {
+                                        $sections['footer'][$imgPath] = $altText;
+                                    } else {
+                                        $sections['body'][$imgPath] = $altText;
+                                    }
+                                }
+
+                                // Рендер строки изображения
+                                $renderImageRow = function($imgPath, $altText, &$imgIndex, $isNew = false) use ($newImages) {
+                                    $projectRoot = realpath(__DIR__ . '/..');
+                                    $normalizedImgPath = $imgPath;
+                                    if (!empty($normalizedImgPath) && $normalizedImgPath[0] !== '/') {
+                                        $normalizedImgPath = '/' . $normalizedImgPath;
+                                    }
+                                    $fullImagePath = $projectRoot && $normalizedImgPath ? realpath($projectRoot . $normalizedImgPath) : false;
+                                    $imageExists = $fullImagePath !== false && file_exists($fullImagePath);
+
+                                    $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https://' : 'http://';
+                                    $host = $_SERVER['HTTP_HOST'] ?? 'mut-umzug.de';
+                                    $baseUrl = $protocol . $host;
+                                    $imageUrl = $baseUrl . $normalizedImgPath;
+                                    
+                                    // Проверяем является ли изображение новым
+                                    $isNewImage = $isNew || isset($newImages[$imgPath]);
+                                    ?>
+                                    <div class="image-row" <?= $isNewImage ? 'style="border-left: 4px solid #28a745; background: #f0fff4; position: relative;"' : '' ?>>
+                                        <?php if ($isNewImage): ?>
+                                            <div style="position: absolute; top: 0.5rem; right: 0.5rem; background: #28a745; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; z-index: 10;">
+                                                НОВОЕ
                                             </div>
-                                            <div class="image-info">
-                                                <label>Alt текст</label>
-                                                <input type="text" name="images_alt[<?= $imgIndex ?>]" value="<?= htmlspecialchars($altText) ?>" placeholder="Alt текст для изображения">
-                                                <div class="image-path" title="URL: <?= htmlspecialchars($imageUrl) ?>">
-                                                    <?= htmlspecialchars($imgPath) ?>
-                                                </div>
-                                                <input type="hidden" name="images_path[<?= $imgIndex ?>]" value="<?= htmlspecialchars($imgPath) ?>">
+                                        <?php endif; ?>
+                                        <div>
+                                            <img src="<?= htmlspecialchars($imageUrl) ?>" alt="Preview" class="image-preview"
+                                                 onerror="this.style.display='none'; var errorDiv = this.nextElementSibling; if(errorDiv) { errorDiv.style.display='flex'; errorDiv.innerHTML='Ошибка загрузки<br><small>' + '<?= htmlspecialchars($imageUrl) ?>' + '</small>'; }">
+                                            <div class="image-preview" style="display: none; align-items: center; justify-content: center; color: #999; font-size: 0.8rem; text-align: center; padding: 0.5rem; background: #f0f0f0; min-height: 100px;">
+                                                Ошибка загрузки
                                             </div>
                                         </div>
-                                    <?php $imgIndex++; endforeach; ?>
+                                        <div class="image-info">
+                                            <label>Alt текст</label>
+                                            <input type="text" name="images_alt[<?= $imgIndex ?>]" value="<?= htmlspecialchars($altText) ?>" placeholder="Alt текст для изображения">
+                                            <div class="image-path" title="URL: <?= htmlspecialchars($imageUrl) ?>">
+                                                <?= htmlspecialchars($imgPath) ?>
+                                            </div>
+                                            <input type="hidden" name="images_path[<?= $imgIndex ?>]" value="<?= htmlspecialchars($imgPath) ?>">
+                                        </div>
+                                    </div>
+                                    <?php
+                                    $imgIndex++;
+                                };
+                                ?>
+                                <div id="imagesContainer">
+                                    <?php $imgIndex = 0; ?>
+
+                                    <?php if (!empty($sections['header'])): ?>
+                                        <div class="image-section-title">Header</div>
+                                        <?php foreach ($sections['header'] as $imgPath => $altText): ?>
+                                            <?php $renderImageRow($imgPath, $altText, $imgIndex, isset($newImages[$imgPath])); ?>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+
+                                    <?php if (!empty($sections['body'])): ?>
+                                        <div class="image-section-title">Body</div>
+                                        <?php foreach ($sections['body'] as $imgPath => $altText): ?>
+                                            <?php $renderImageRow($imgPath, $altText, $imgIndex, isset($newImages[$imgPath])); ?>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+
+                                    <?php if (!empty($sections['footer'])): ?>
+                                        <div class="image-section-title">Footer</div>
+                                        <?php foreach ($sections['footer'] as $imgPath => $altText): ?>
+                                            <?php $renderImageRow($imgPath, $altText, $imgIndex, isset($newImages[$imgPath])); ?>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
                                 </div>
                             <?php else: ?>
                                 <p style="color: #6c757d; padding: 2rem; text-align: center; background: #f8f9fa; border-radius: 8px;">
@@ -1951,8 +2032,13 @@ $pageTree = buildPageTree($pages);
                                 </p>
                             <?php endif; ?>
                             
-                            <?php if (!empty($imagesData)): ?>
+                            <?php if (!empty($allImages)): ?>
                                 <button type="submit" name="save_images" style="margin-top: 1rem;">💾 Сохранить изменения</button>
+                                <?php if (!empty($newImages)): ?>
+                                    <small style="display: block; margin-top: 0.5rem; color: #6c757d; font-size: 0.85rem;">
+                                        💡 После сохранения все найденные изображения будут добавлены в конфигурацию.
+                                    </small>
+                                <?php endif; ?>
                             <?php endif; ?>
                         </form>
                     <?php endif; ?>
