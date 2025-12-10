@@ -215,6 +215,82 @@ if (!isset($_SESSION['config_admin'])) {
 
 require_once __DIR__ . '/../config/ConfigLoader.php';
 
+/**
+ * Определяет MIME-тип файла с использованием нескольких методов
+ * @param string $filePath Путь к файлу
+ * @param string|null $originalName Оригинальное имя файла (для определения по расширению)
+ * @return string MIME-тип файла
+ */
+function getMimeType($filePath, $originalName = null) {
+    // Метод 1: fileinfo расширение (если доступно)
+    if (function_exists('finfo_open')) {
+        $finfo = @finfo_open(FILEINFO_MIME_TYPE);
+        if ($finfo) {
+            $mimeType = @finfo_file($finfo, $filePath);
+            @finfo_close($finfo);
+            if ($mimeType && $mimeType !== 'application/octet-stream') {
+                return $mimeType;
+            }
+        }
+    }
+    
+    // Метод 2: mime_content_type (устаревший, но иногда доступен)
+    if (function_exists('mime_content_type')) {
+        $mimeType = @mime_content_type($filePath);
+        if ($mimeType && $mimeType !== 'application/octet-stream') {
+            return $mimeType;
+        }
+    }
+    
+    // Метод 3: По магическим байтам (для изображений)
+    if (file_exists($filePath) && is_readable($filePath)) {
+        $handle = @fopen($filePath, 'rb');
+        if ($handle) {
+            $bytes = @fread($handle, 12);
+            @fclose($handle);
+            
+            if ($bytes) {
+                // PNG: начинается с 89 50 4E 47 0D 0A 1A 0A
+                if (bin2hex(substr($bytes, 0, 8)) === '89504e470d0a1a0a') {
+                    return 'image/png';
+                }
+                // JPEG: начинается с FF D8 FF
+                if (substr($bytes, 0, 3) === "\xFF\xD8\xFF") {
+                    return 'image/jpeg';
+                }
+                // ICO: начинается с 00 00 01 00
+                if (substr($bytes, 0, 4) === "\x00\x00\x01\x00") {
+                    return 'image/x-icon';
+                }
+                // GIF: начинается с GIF87a или GIF89a
+                if (substr($bytes, 0, 6) === 'GIF87a' || substr($bytes, 0, 6) === 'GIF89a') {
+                    return 'image/gif';
+                }
+            }
+        }
+    }
+    
+    // Метод 4: По расширению файла (последний fallback)
+    if ($originalName) {
+        $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+        $extensionMap = [
+            'png' => 'image/png',
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'svg' => 'image/svg+xml',
+            'ico' => 'image/x-icon',
+        ];
+        if (isset($extensionMap[$extension])) {
+            return $extensionMap[$extension];
+        }
+    }
+    
+    // По умолчанию
+    return 'application/octet-stream';
+}
+
 $action = $_GET['action'] ?? 'list';
 $showPages = isset($_GET['pages']) || $action === 'pages';
 $showContacts = isset($_GET['contacts']) || $action === 'contacts';
@@ -289,9 +365,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
                     $maxSize = 5 * 1024 * 1024; // 5MB
                     
                     // Валидация типа файла
-                    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-                    $mimeType = finfo_file($finfo, $file['tmp_name']);
-                    finfo_close($finfo);
+                    $mimeType = getMimeType($file['tmp_name'], $file['name']);
                     
                     if (!in_array($mimeType, $allowedTypes)) {
                         $message = "❌ Неподдерживаемый тип файла. Разрешены: JPG, PNG, GIF, WebP, SVG";
@@ -360,6 +434,110 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
     }
 }
 
+/**
+ * Изменяет размер изображения используя доступные PHP расширения
+ * @param string $sourceFile Путь к исходному файлу
+ * @param string $targetFile Путь к целевому файлу
+ * @param int $width Ширина
+ * @param int $height Высота
+ * @return bool Успех операции
+ */
+function resizeImage($sourceFile, $targetFile, $width, $height) {
+    // Метод 1: Imagick (предпочтительно)
+    if (extension_loaded('imagick')) {
+        try {
+            $image = new Imagick($sourceFile);
+            $image->setImageFormat('png');
+            $image->setImageBackgroundColor(new ImagickPixel('transparent'));
+            
+            // Изменяем размер с сохранением пропорций
+            $image->resizeImage($width, $height, Imagick::FILTER_LANCZOS, 1, true);
+            
+            // Обрезаем до нужного размера (если нужно)
+            $image->setImagePage($width, $height, 0, 0);
+            $image->setImageExtent($width, $height);
+            
+            $result = $image->writeImage($targetFile);
+            $image->clear();
+            $image->destroy();
+            
+            if ($result) {
+                return true;
+            }
+        } catch (Exception $e) {
+            // Продолжаем к следующему методу
+        }
+    }
+    
+    // Метод 2: GD Library (fallback)
+    if (extension_loaded('gd')) {
+        $mimeType = getMimeType($sourceFile);
+        
+        // Загружаем исходное изображение
+        $sourceImage = null;
+        if ($mimeType === 'image/png' || $mimeType === 'image/x-png') {
+            $sourceImage = @imagecreatefrompng($sourceFile);
+        } elseif (in_array($mimeType, ['image/jpeg', 'image/jpg'])) {
+            $sourceImage = @imagecreatefromjpeg($sourceFile);
+        } elseif ($mimeType === 'image/gif') {
+            $sourceImage = @imagecreatefromgif($sourceFile);
+        }
+        
+        if (!$sourceImage) {
+            return false;
+        }
+        
+        // Получаем размеры исходного изображения
+        $sourceWidth = imagesx($sourceImage);
+        $sourceHeight = imagesy($sourceImage);
+        
+        // Создаем новое изображение
+        $targetImage = imagecreatetruecolor($width, $height);
+        
+        // Включаем прозрачность для PNG
+        imagealphablending($targetImage, false);
+        imagesavealpha($targetImage, true);
+        $transparent = imagecolorallocatealpha($targetImage, 255, 255, 255, 127);
+        imagefill($targetImage, 0, 0, $transparent);
+        
+        // Масштабируем с сохранением пропорций
+        $ratio = min($width / $sourceWidth, $height / $sourceHeight);
+        $newWidth = (int)($sourceWidth * $ratio);
+        $newHeight = (int)($sourceHeight * $ratio);
+        
+        // Центрируем
+        $x = (int)(($width - $newWidth) / 2);
+        $y = (int)(($height - $newHeight) / 2);
+        
+        imagecopyresampled($targetImage, $sourceImage, $x, $y, 0, 0, $newWidth, $newHeight, $sourceWidth, $sourceHeight);
+        
+        // Сохраняем PNG
+        $result = imagepng($targetImage, $targetFile, 9);
+        
+        imagedestroy($sourceImage);
+        imagedestroy($targetImage);
+        
+        return $result;
+    }
+    
+    return false;
+}
+
+/**
+ * Создает ICO файл из PNG (простое копирование PNG как ICO)
+ * @param string $pngFile Путь к PNG файлу
+ * @param string $icoFile Путь к создаваемому ICO файлу
+ * @return bool Успех операции
+ */
+function createIcoFromPng($pngFile, $icoFile) {
+    // Простое решение: копируем PNG как ICO
+    // Большинство браузеров примут PNG с расширением .ico
+    if (file_exists($pngFile)) {
+        return copy($pngFile, $icoFile);
+    }
+    return false;
+}
+
 // Функция для генерации всех размеров favicon из PNG файла
 function generateFaviconSet($sourceFile, $projectRoot) {
     $errors = [];
@@ -370,15 +548,15 @@ function generateFaviconSet($sourceFile, $projectRoot) {
         return ['success' => false, 'error' => "Исходный файл не найден или недоступен: {$sourceFile}"];
     }
     
-    // Проверяем наличие ImageMagick
-    $magickCommand = shell_exec('which magick') ?: shell_exec('which convert');
-    if (!$magickCommand) {
-        return ['success' => false, 'error' => 'ImageMagick не установлен. Установите ImageMagick для генерации favicon.'];
+    // Проверяем наличие PHP расширений для работы с изображениями
+    $hasImagick = extension_loaded('imagick');
+    $hasGD = extension_loaded('gd');
+    
+    if (!$hasImagick && !$hasGD) {
+        return ['success' => false, 'error' => 'Не найдены PHP расширения для работы с изображениями. Требуется Imagick или GD extension.'];
     }
     
-    $magickCommand = trim($magickCommand);
-    
-    // Нормализуем пути (realpath для правильной обработки путей с пробелами)
+    // Нормализуем пути
     $sourceFileReal = realpath($sourceFile);
     if (!$sourceFileReal) {
         $sourceFileReal = $sourceFile;
@@ -389,9 +567,7 @@ function generateFaviconSet($sourceFile, $projectRoot) {
     }
     
     // Проверяем MIME тип исходного файла
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mimeType = finfo_file($finfo, $sourceFileReal);
-    finfo_close($finfo);
+    $mimeType = getMimeType($sourceFileReal, basename($sourceFile));
     
     if (!in_array($mimeType, ['image/png', 'image/jpeg', 'image/jpg'])) {
         return ['success' => false, 'error' => "Неподдерживаемый тип файла: {$mimeType}. Требуется PNG или JPEG."];
@@ -399,72 +575,40 @@ function generateFaviconSet($sourceFile, $projectRoot) {
     
     // Размеры для генерации
     $sizes = [
-        ['size' => '16x16', 'file' => 'favicon-16x16.png'],
-        ['size' => '32x32', 'file' => 'favicon-32x32.png'],
-        ['size' => '180x180', 'file' => 'apple-touch-icon.png'],
-        ['size' => '192x192', 'file' => 'android-chrome-192x192.png'],
-        ['size' => '512x512', 'file' => 'android-chrome-512x512.png']
+        ['width' => 16, 'height' => 16, 'file' => 'favicon-16x16.png'],
+        ['width' => 32, 'height' => 32, 'file' => 'favicon-32x32.png'],
+        ['width' => 180, 'height' => 180, 'file' => 'apple-touch-icon.png'],
+        ['width' => 192, 'height' => 192, 'file' => 'android-chrome-192x192.png'],
+        ['width' => 512, 'height' => 512, 'file' => 'android-chrome-512x512.png']
     ];
     
     // Генерируем PNG файлы разных размеров
     foreach ($sizes as $item) {
         $targetFile = $projectRootReal . '/' . $item['file'];
         
-        // Используем правильную команду с правильными экранированием путей
-        // Для ImageMagick используем array для аргументов, чтобы избежать проблем с пробелами
-        $command = sprintf(
-            '%s %s -resize %s -background transparent -gravity center -extent %s %s 2>&1',
-            escapeshellarg($magickCommand),
-            escapeshellarg($sourceFileReal),
-            escapeshellarg($item['size']),
-            escapeshellarg($item['size']),
-            escapeshellarg($targetFile)
-        );
-        
-        $output = [];
-        $returnVar = 0;
-        exec($command, $output, $returnVar);
-        
-        if ($returnVar === 0 && file_exists($targetFile) && filesize($targetFile) > 0) {
-            $generatedFiles[] = $item['file'];
+        if (resizeImage($sourceFileReal, $targetFile, $item['width'], $item['height'])) {
+            if (file_exists($targetFile) && filesize($targetFile) > 0) {
+                $generatedFiles[] = $item['file'];
+            } else {
+                $errors[] = "Ошибка генерации {$item['file']}: файл не создан";
+            }
         } else {
-            $errorMsg = !empty($output) ? implode(' ', $output) : "Unknown error (return code: {$returnVar})";
-            $errors[] = "Ошибка генерации {$item['file']}: {$errorMsg}";
+            $errors[] = "Ошибка генерации {$item['file']}: не удалось изменить размер изображения";
         }
     }
     
-    // Генерируем ICO файл (многослойный, с разными размерами)
+    // Генерируем ICO файл (используем 32x32 PNG как основу)
     $icoFile = $projectRootReal . '/favicon.ico';
-    
-    // Пробуем создать ICO из уже созданного 32x32 PNG (самый простой способ)
     $favicon32 = $projectRootReal . '/favicon-32x32.png';
+    
     if (file_exists($favicon32) && filesize($favicon32) > 0) {
-        $icoCommand = sprintf(
-            '%s %s %s 2>&1',
-            escapeshellarg($magickCommand),
-            escapeshellarg($favicon32),
-            escapeshellarg($icoFile)
-        );
-        exec($icoCommand, $icoOutput, $icoReturnVar);
-        
-        if ($icoReturnVar === 0 && file_exists($icoFile) && filesize($icoFile) > 0) {
+        if (createIcoFromPng($favicon32, $icoFile)) {
             $generatedFiles[] = 'favicon.ico';
         } else {
-            // Fallback: создаем ICO напрямую из исходного файла
-            $icoFallbackCmd = sprintf(
-                '%s %s -resize 32x32 -background transparent -gravity center -extent 32x32 %s 2>&1',
-                escapeshellarg($magickCommand),
-                escapeshellarg($sourceFileReal),
-                escapeshellarg($icoFile)
-            );
-            exec($icoFallbackCmd, $icoFallbackOutput, $icoFallbackReturn);
-            if ($icoFallbackReturn === 0 && file_exists($icoFile) && filesize($icoFile) > 0) {
-                $generatedFiles[] = 'favicon.ico';
-            } else {
-                $errorMsg = !empty($icoFallbackOutput) ? implode(' ', $icoFallbackOutput) : "Unknown error";
-                $errors[] = "Ошибка генерации favicon.ico: {$errorMsg}";
-            }
+            $errors[] = "Ошибка генерации favicon.ico: не удалось создать ICO файл";
         }
+    } else {
+        $errors[] = "Ошибка генерации favicon.ico: отсутствует favicon-32x32.png";
     }
     
     // Создаем site.webmanifest
@@ -503,9 +647,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_favicon'])) {
             $file = $_FILES['favicon_file'];
             
             // Проверка типа файла
-            $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            $mimeType = finfo_file($finfo, $file['tmp_name']);
-            finfo_close($finfo);
+            $mimeType = getMimeType($file['tmp_name'], $file['name']);
+            
+            // Fallback: используем тип из $_FILES, если функция вернула общий тип
+            if ($mimeType === 'application/octet-stream' && !empty($file['type'])) {
+                $mimeType = $file['type'];
+            }
             
             // Разрешенные типы для favicon (приоритет на PNG для генерации всех размеров)
             $allowedMimes = [
@@ -553,37 +700,57 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_favicon'])) {
                         }
                     }
                     
-                    // Если файл не PNG или не удалось скопировать, конвертируем
+                    // Если файл не PNG или не удалось скопировать, конвертируем в PNG
                     if (!$tempFile || ($tempFile && !file_exists($tempFile))) {
-                        $magickCommand = shell_exec('which magick') ?: shell_exec('which convert');
-                        if ($magickCommand) {
-                            $magickCommand = trim($magickCommand);
-                            // Создаем новый temp файл если его нет
-                            if (!$tempFile) {
-                                $tempFile = $tempDir . DIRECTORY_SEPARATOR . 'favicon_' . time() . '_' . mt_rand(1000, 9999) . '.png';
+                        // Создаем новый temp файл если его нет
+                        if (!$tempFile) {
+                            $tempFile = $tempDir . DIRECTORY_SEPARATOR . 'favicon_' . time() . '_' . mt_rand(1000, 9999) . '.png';
+                        }
+                        
+                        // Конвертируем используя PHP расширения
+                        $convertSuccess = false;
+                        
+                        // Метод 1: Imagick
+                        if (extension_loaded('imagick')) {
+                            try {
+                                $image = new Imagick($file['tmp_name']);
+                                $image->setImageFormat('png');
+                                $image->setImageBackgroundColor(new ImagickPixel('transparent'));
+                                $result = $image->writeImage($tempFile);
+                                $image->clear();
+                                $image->destroy();
+                                if ($result && file_exists($tempFile) && filesize($tempFile) > 0) {
+                                    $convertSuccess = true;
+                                }
+                            } catch (Exception $e) {
+                                // Продолжаем к следующему методу
+                            }
+                        }
+                        
+                        // Метод 2: GD Library
+                        if (!$convertSuccess && extension_loaded('gd')) {
+                            $sourceImage = null;
+                            if (in_array($mimeType, ['image/jpeg', 'image/jpg'])) {
+                                $sourceImage = @imagecreatefromjpeg($file['tmp_name']);
+                            } elseif ($mimeType === 'image/gif') {
+                                $sourceImage = @imagecreatefromgif($file['tmp_name']);
+                            } elseif ($mimeType === 'image/png') {
+                                $sourceImage = @imagecreatefrompng($file['tmp_name']);
                             }
                             
-                            // Используем realpath для исходного файла
-                            $sourceReal = realpath($file['tmp_name']);
-                            if (!$sourceReal) {
-                                $sourceReal = $file['tmp_name'];
+                            if ($sourceImage) {
+                                $result = imagepng($sourceImage, $tempFile, 9);
+                                imagedestroy($sourceImage);
+                                if ($result && file_exists($tempFile) && filesize($tempFile) > 0) {
+                                    $convertSuccess = true;
+                                }
                             }
-                            
-                            $command = sprintf(
-                                '%s %s %s 2>&1',
-                                escapeshellarg($magickCommand),
-                                escapeshellarg($sourceReal),
-                                escapeshellarg($tempFile)
-                            );
-                            exec($command, $output, $returnVar);
-                            if ($returnVar !== 0 || !file_exists($tempFile) || filesize($tempFile) === 0) {
-                                $errorMsg = !empty($output) ? implode(' ', $output) : "Unknown error";
-                                $message = "❌ Ошибка конвертации файла: {$errorMsg}";
-                                @unlink($tempFile);
-                                $tempFile = null;
-                            }
-                        } else {
-                            $message = "❌ ImageMagick не установлен. Загрузите PNG файл или установите ImageMagick.";
+                        }
+                        
+                        if (!$convertSuccess) {
+                            $message = "❌ Не удалось конвертировать файл в PNG. Убедитесь, что установлено расширение Imagick или GD.";
+                            @unlink($tempFile);
+                            $tempFile = null;
                         }
                     }
                     
