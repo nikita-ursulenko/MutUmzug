@@ -59,7 +59,7 @@ class TestimonialsSection {
         // Generate HTML
         $html = '<section class="' . $sectionClass . '">';
         $html .= '<div class="testimonials-wrapper">';
-        $html .= '<div class="testimonials-container">';
+        $html .= '<div class="testimonials-container container">';
         
         // Header with badge, title and navigation
         $html .= '<div class="testimonials-header">';

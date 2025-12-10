@@ -2,22 +2,23 @@
 /**
  * ProcessSteps Component
  * 
+ * Компонент для отображения секции с шагами процесса работы
+ * 
  * Usage:
  * ProcessSteps::render(
- *     'Заголовок секции',
- *     'Описание секции',
+ *     'WAS WIR TUN',
+ *     'Bei MUT Umzüge & Transport bieten wir Ihnen...',
  *     [
  *         [
- *             'icon' => '/assets/images/main/svg/angebot.svg',
- *             'title' => 'Заголовок шага',
- *             'description' => 'Описание шага'
+ *             'icon' => '/assets/images/main/task.svg',
+ *             'title' => 'Angebot anfragen',
+ *             'description' => 'Füllen Sie in nur 90 Sekunden unser kurzes Formular aus, um ein kostenloses Angebot zu erhalten. Ganz einfach und schnell!'
  *         ],
  *         ...
  *     ],
  *     [
- *         'text' => 'Текст кнопки',
- *         'href' => '/kontakt/',
- *         'color' => 'accent'
+ *         'button_text' => 'Angebot anfordern',
+ *         'button_href' => '/kontakt/'
  *     ]
  * );
  */
@@ -25,16 +26,15 @@ class ProcessSteps {
     /**
      * Render process steps section component
      * 
-     * @param string $title - Section title (required)
-     * @param string $description - Section description (required)
-     * @param array $steps - Array of steps, each containing 'icon', 'title', 'description' (required)
-     * @param array|null $cta - CTA button config: ['text' => string, 'href' => string, 'color' => string] (optional)
+     * @param string $badge - Текст бейджа (например, "WAS WIR TUN")
+     * @param string $description - Описание секции
+     * @param array $steps - Массив шагов, каждый содержит 'icon', 'title', 'description'
+     * @param array|null $options - Дополнительные опции (button_text, button_href)
      * @return string - HTML section
      */
-    public static function render($title, $description, $steps = [], $cta = null) {
+    public static function render($badge = '', $description = '', $steps = [], $options = null) {
         // Require dependencies
         require_once __DIR__ . '/Image.php';
-        require_once __DIR__ . '/Button.php';
         
         // Helper function for escaping
         if (!function_exists('esc_html')) {
@@ -43,10 +43,13 @@ class ProcessSteps {
             }
         }
         
-        // Escape title
-        $escapedTitle = esc_html($title);
-        // Description can contain HTML (like <br> tags), so we output it as-is
-        $escapedDescription = $description;
+        // Get options
+        $buttonText = !empty($options['button_text']) ? esc_html($options['button_text']) : 'Angebot anfordern';
+        $buttonHref = !empty($options['button_href']) ? esc_html($options['button_href']) : '/kontakt/';
+        
+        // Escape text
+        $escapedBadge = esc_html($badge);
+        $escapedDescription = $description; // Can contain HTML
         
         // Build steps HTML
         $stepsHTML = '';
@@ -55,44 +58,72 @@ class ProcessSteps {
             $stepTitle = !empty($step['title']) ? esc_html($step['title']) : '';
             $stepDescription = !empty($step['description']) ? esc_html($step['description']) : '';
             
-            $stepsHTML .= '<div class="process-step">';
+            $stepsHTML .= '<div class="process-steps-card">';
+            $stepsHTML .= '<div class="process-steps-card-inner">';
+            
             if ($stepIcon) {
-                $stepsHTML .= '<div class="process-icon">' . Image::render($stepIcon) . '</div>';
+                $stepsHTML .= '<div class="process-steps-icon">';
+                $stepsHTML .= Image::render($stepIcon, '', ['class' => 'process-steps-icon-img']);
+                $stepsHTML .= '</div>';
             }
+            
+            $stepsHTML .= '<div class="process-steps-content">';
+            
             if ($stepTitle) {
-                $stepsHTML .= '<h3 class="process-title">' . $stepTitle . '</h3>';
+                $stepsHTML .= '<h3 class="process-steps-title">' . $stepTitle . '</h3>';
             }
+            
             if ($stepDescription) {
-                $stepsHTML .= '<p class="process-description">' . $stepDescription . '</p>';
+                $stepsHTML .= '<p class="process-steps-description">' . esc_html($stepDescription) . '</p>';
             }
-            $stepsHTML .= '</div>';
+            
+            $stepsHTML .= '</div>'; // .process-steps-content
+            $stepsHTML .= '</div>'; // .process-steps-card-inner
+            $stepsHTML .= '</div>'; // .process-steps-card
         }
         
         // Build CTA button HTML
         $ctaHTML = '';
-        if ($cta && !empty($cta['text'])) {
-            $ctaText = $cta['text'];
-            $ctaHref = !empty($cta['href']) ? $cta['href'] : '/kontakt/';
-            $ctaColor = !empty($cta['color']) ? $cta['color'] : 'accent';
-            
-            $ctaHTML = '<div class="process-cta">';
-            $ctaHTML .= Button::render($ctaText, $ctaHref, $ctaColor);
+        if ($buttonText) {
+            $ctaHTML = '<div class="process-steps-cta">';
+            $ctaHTML .= '<a href="' . $buttonHref . '" class="process-steps-button">';
+            $ctaHTML .= '<span>' . $buttonText . '</span>';
+            $ctaHTML .= '</a>';
             $ctaHTML .= '</div>';
         }
         
         // Build final HTML
-        $html = '<section class="process-section">';
-        $html .= '<div class="container">';
-        $html .= '<h2 class="section-title">' . $escapedTitle . '</h2>';
-        $html .= '<p class="section-description">' . $escapedDescription . '</p>';
-        $html .= '<div class="process-steps">' . $stepsHTML . '</div>';
+        $html = '<section class="process-steps-section">';
+        $html .= '<div class="process-steps-wrapper">';
+        $html .= '<div class="process-steps-container">';
+        $html .= '<div class="process-steps-header">';
+        
+        if ($escapedBadge) {
+            $html .= '<div class="process-steps-badge">';
+            $html .= '<span>' . $escapedBadge . '</span>';
+            $html .= '</div>';
+        }
+        
+        if ($escapedDescription) {
+            $html .= '<div class="process-steps-description-text">';
+            $html .= '<p>' . $escapedDescription . '</p>';
+            $html .= '</div>';
+        }
+        
+        $html .= '</div>'; // .process-steps-header
+        
+        $html .= '<div class="process-steps-grid">';
+        $html .= $stepsHTML;
+        $html .= '</div>'; // .process-steps-grid
+        
         if ($ctaHTML) {
             $html .= $ctaHTML;
         }
-        $html .= '</div>';
+        
+        $html .= '</div>'; // .process-steps-container
+        $html .= '</div>'; // .process-steps-wrapper
         $html .= '</section>';
         
         return $html;
     }
 }
-

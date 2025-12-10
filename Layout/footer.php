@@ -1,36 +1,66 @@
+<?php
+require_once __DIR__ . '/../components/Image.php';
+?>
     <footer class="site-footer">
-        <div class="footer-contact">
-            <div class="container">
-                <div class="footer-contact-wrapper">
-                    <div class="footer-contact-left">
-                        <h2 class="footer-title">KONTAKTANFRAGE</h2>
-                        <p class="footer-description">Wenn Sie einen Firmenumzug planen und einen professionellen Partner suchen, der Sie bei jedem Schritt unterstützt, dann zögern Sie nicht, uns zu kontaktieren. Unser erfahrenes Team steht Ihnen gerne zur Verfügung, um Ihre Fragen zu beantworten und Ihnen ein individuelles Angebot für Ihren Firmenumzug zu erstellen.</p>
-                    </div>
-                    <div class="footer-contact-right">
-                        <div class="footer-contact-info-wrapper">
-                            <p class="footer-contact-info">E-Mail: info@mut-umzug.de</p>
-                            <p class="footer-contact-info">Rufen Sie uns an unter: +49 61113702579</p>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <?php echo Image::render('/assets/images/footer_logo.svg'); ?>
                         </div>
-                        <?php echo Button::render('ODER EINFACH HIER KLICKEN', '/kontakt/', 'primary'); ?>
+                        <div class="footer-newsletter">
+                            <h3 class="footer-newsletter-title">Abonnieren Sie unseren Newsletter.</h3>
+                            <form class="footer-newsletter-form" action="#" method="POST">
+                                <input type="email" class="footer-newsletter-input" placeholder="Geben Sie Ihre E-Mail-Adresse ein" required>
+                                <button type="submit" class="footer-newsletter-button">Abonnieren!</button>
+                            </form>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <div class="footer-bottom-wrapper">
-                    <div class="footer-logo">
-                        <?php echo Image::render('/assets/images/footer_logo.svg'); ?>
-                    </div>
-                    <div class="footer-bottom-right">
-                        <p class="footer-info">MUT Umzüge & Transport | Mainzer Straße 97 | 65189 Wiesbaden | Telefon: +49 61113702579 | Email: info@mut-umzug.de</p>
-                        <p class="footer-copyright">Erstellt von vogelfrei-solutions.de 2025</p>
+                    <div class="footer-right">
+                        <h3 class="footer-nav-title">Seiten</h3>
+                        <div class="footer-nav-links">
+                            <div class="footer-nav-column">
+                                <a href="/" class="footer-nav-link">Startseite</a>
+                                <a href="/ueber-uns/" class="footer-nav-link">Über uns</a>
+                                <a href="/services/" class="footer-nav-link">Services</a>
+                            </div>
+                            <div class="footer-nav-column">
+                                <a href="/einzugsgebiete/" class="footer-nav-link">Standorte</a>
+                                <a href="/kontakt/" class="footer-nav-link">Kontakt</a>
+                                <a href="/datenschutz/" class="footer-nav-link">Datenschutzerklärung</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="footer-divider"></div>
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        <span>Gestaltet von </span>
+                        <a href="https://webestica.com" target="_blank" rel="noopener">Webestica</a>
+                        <span>, unterstützt von </span>
+                        <a href="https://webflow.com" target="_blank" rel="noopener">Webflow</a>
+                        <span> Entwickelt von </span>
+                        <?php echo Image::render('/assets/images/develop.svg', '', ['class' => 'footer-develop-logo']); ?>
+                        <a href="https://sykors.media" target="_blank" rel="noopener">Sykors Media</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" target="_blank" rel="noopener">
+                            <?php echo Image::render('/assets/images/facebook.svg', '', ['class' => 'footer-social-icon']); ?>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#" class="footer-social-link" target="_blank" rel="noopener">
+                            <?php echo Image::render('/assets/images/linkedin.svg', '', ['class' => 'footer-social-icon']); ?>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="#" class="footer-social-link" target="_blank" rel="noopener">
+                            <?php echo Image::render('/assets/images/twitter.svg', '', ['class' => 'footer-social-icon']); ?>
+                            <span>Twitter</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
-    </footer>
 
     <script>
         // Testimonials Carousel
@@ -138,5 +168,3 @@
     </script>
 </body>
 </html>
-
-

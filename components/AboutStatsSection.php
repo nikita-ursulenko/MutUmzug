@@ -50,11 +50,11 @@ class AboutStatsSection {
         
         // Generate HTML
         $html = '<section class="' . $sectionClass . '">';
-        $html .= '<div class="about-stats-wrapper">';
+        $html .= '<div class="about-stats-wrapper container">';
         $html .= '<div class="about-stats-container">';
         
         // Header
-        $html .= '<div class="about-stats-header">';
+        $html .= '<div class="about-stats-header container">';
         
         // Badge
         if (!empty($escapedBadge)) {

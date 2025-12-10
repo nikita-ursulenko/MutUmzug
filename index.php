@@ -209,7 +209,7 @@ require_once __DIR__ . '/Layout/header.php';
                 'type' => 'text'
             ],
             [
-                'text' => 'Absolut professionell und zuverlässig! Das Team hat unseren gesamten Umzug reibungslos durchgeführt. Alles wurde sorgfältig behandelt und pünktlich geliefert. Sehr empfehlenswert!',
+                'text' => 'Absolut professionell und zuverlässig! Das Team hat unseren gesamten Umzug reibungslos durchgeführt. Alles wurde sorgfältig behandelt und pünktlich geliefert.',
                 'name' => 'Derrick Warner',
                 'location' => 'New York, NY',
                 'avatar' => '/assets/images/main/avatar/derrick.png',
@@ -231,185 +231,38 @@ require_once __DIR__ . '/Layout/header.php';
     );
     ?>
 
-    <section class="services-section">
-        <div class="container">
-            <h2 class="section-title">Umzugsunternehmen Wiesbaden <br> <strong>Unsere Leistungen</strong></h2>
-            <p class="section-description">Unsere umfassenden Leistungen sorgen dafür, dass Ihr Umzug von der Verpackung bis zur internationalen Logistik reibungslos und stressfrei für Sie abläuft.</p>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <figure class="service-image">
-                        <?= Image::render('/assets/images/main/main-entsorg.jpg'); ?>
-                    </figure>
-                    <div class="service-content">
-                        <h3 class="service-title">Umzugsservice</h3>
-                        <p class="service-description">Unser Umzugsservice sorgt dafür, dass Ihre Möbel am neuen Ort fachgerecht ab- und wieder aufgebaut werden. Sie können sich entspannt zurücklehnen, während wir alles sicher und schnell für Sie erledigen.</p>
-                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <figure class="service-image">
-                        <?= Image::render('/assets/images/main/main-services.jpg'); ?>
-                    </figure>
-                    <div class="service-content">
-                        <h3 class="service-title">Entsorgung</h3>
-                        <p class="service-description">Unser Entrümpelungsservice schafft schnell und zuverlässig Platz – Wir übernehmen die fachgerechte Sortierung, Entsorgung und den Abtransport von nicht mehr benötigten Gegenständen.</p>
-                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'accent'); ?>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <figure class="service-image">
-                        <?= Image::render('/assets/images/main/main-verpack.jpg'); ?>
-                    </figure>
-                    <div class="service-content">
-                        <h3 class="service-title">Verpackungsservice</h3>
-                        <p class="service-description">Mit unserem Verpackungsservice verpacken wir Ihre Möbel und Gegenstände sicher und professionell für den Umzug. So sind all Ihre Sachen bestens geschützt, und Sie sparen Zeit und Mühe.</p>
-                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <figure class="service-image">
-                        <?= Image::render('/assets/images/main/main-entrum.jpg'); ?>
-                    </figure>
-                    <div class="service-content">
-                        <h3 class="service-title">Entrümpelung</h3>
-                        <p class="service-description">Mit unserem Entrümpelungsservice schaffen wir schnell und zuverlässig Ordnung. Ob alte Möbel, Elektrogeräte oder sonstiger Hausrat – wir kümmern uns um die fachgerechte Sortierung und Entsorgung.</p>
-                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'primary'); ?>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <figure class="service-image">
-                        <?= Image::render('/assets/images/main/main-renov.jpg'); ?>
-                    </figure>
-                    <div class="service-content">
-                        <h3 class="service-title">Renovierung</h3>
-                        <p class="service-description">Egal ob kleinere Ausbesserungen oder umfassende Modernisierungen – wir unterstützen Sie bei Ihrer Renovierung schnell, sauber und zuverlässig. Unser Team sorgt dafür, dass alles bereit für den nächsten Schritt ist.</p>
-                        <?= Button::render('JETZT ANFRAGEN!', '/kontakt/', 'accent'); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-wrapper">
-                <div class="cta-background-overlay"></div>
-                <div class="cta-content">
-                    <h2 class="cta-title">NEUES ZUHAUSE, LEICHT GEMACHT! ANGEBOT EINHOLEN!</h2>
-                    <div class="cta-button-wrapper">
-                        <?= Button::render('UMZUG ANFRAGEN', '/kontakt/', 'accent'); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="about-section">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-image">
-                    <?= Image::render('/assets/images/main/main-about.jpg'); ?>
-                </div>
-                <div class="about-text">
-                    <h2 class="section-title">Über uns</h2>
-                    <p>MUT Umzüge & Transport ist Ihr zuverlässiges Umzugsunternehmen Wiesbaden und Partner für stressfreie Umzüge. Mit Sitz in Wiesbaden bieten wir umfassende Umzugsservices, die auf Ihre individuellen Bedürfnisse abgestimmt sind. Egal, ob Sie innerhalb der Stadt oder überregional umziehen – wir sind darauf spezialisiert, Ihnen den Umzug so angenehm wie möglich zu gestalten.</p>
-                    <p>Unser Team unterstützt Sie bei allen Aufgaben, vom sorgfältigen Möbeltransport bis hin zur Planung und Durchführung. Dank jahrelanger Erfahrung und einer persönlichen Betreuung sorgen wir dafür, dass Ihr Umzug reibungslos verläuft. Vertrauen Sie auf unsere Expertise und überlassen Sie uns die Arbeit – für einen entspannten und gut organisierten Neuanfang.</p>
-                    <?= Button::render('MEHR ERFAHREN', '/ueber-uns/', 'primary'); ?>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="mission-section">
-        <div class="mission-wrapper">
-            <div class="container">
-                <div class="mission-content">
-                    <div class="mission-image">
-                        <?= Image::render('/assets/images/main/main-mission.jpg'); ?>
-                    </div>
-                    <div class="mission-text">
-                        <h2 class="mission-title">Unsere Mission</h2>
-                        <div class="mission-description">
-                            <p>Unser Ziel bei MUT Umzüge & Transport ist es, jedem Kunden einen sorgenfreien und angenehmen Umzug zu ermöglichen. Wir wissen, dass ein Umzug viele Herausforderungen mit sich bringt – vom Verpacken der Möbel bis zum Möbeltransport und dem sicheren Ankommen am neuen Ort. Als erfahrene Umzugsfirma legen wir daher besonderen Wert darauf, unseren Kunden eine vollständige Unterstützung zu bieten, die auf Ihre Wünsche abgestimmt ist.</p>
-                            <p>Unsere Mission ist es, Ihnen nicht nur durch unseren umfassenden Umzugsservice die Arbeit abzunehmen, sondern auch durch eine transparente, freundliche und respektvolle Zusammenarbeit. Wir sehen uns nicht nur als Umzugsunternehmen Wiesbaden, sondern als zuverlässiger Partner, der Ihnen bei jedem Schritt zur Seite steht – damit Sie entspannt ankommen und sich im neuen Zuhause wohlfühlen können.</p>
-                        </div>
-                        <div class="mission-button-wrapper">
-                            <?= Button::render('MEHR ERFAHREN', '/kontakt/', 'accent'); ?>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <?= Reviews::render(
-        'Rezensionen',
-        'Lesen Sie, was unsere Kunden über ihren Umzug mit MUT Umzüge berichten, und überzeugen Sie sich von unserem zuverlässigen Service.',
-        [
-            [
-                'text' => 'Absolut zuverlässig und professionell!<br>Mein Umzug war stressfrei und perfekt organisiert. Das Team war pünktlich, freundlich und effizient. Ich bin begeistert von diesem Service!',
-                'author' => 'URBS'
-            ],
-            [
-                'text' => 'Hervorragender Service von Anfang bis Ende!<br>Alle meine Möbel wurden sicher und ohne Schäden transportiert.<br>Die Mitarbeiter waren äußerst hilfsbereit und kompetent.<br>Ich empfehle MUT Umzüge jedem weiter!',
-                'author' => 'FAM. ADAMS'
-            ],
-            [
-                'text' => 'Von der Planung bis zur Umsetzung einfach perfekt!<br>Das Team war stets pünktlich und sorgfältig im Umgang mit meinen Sachen.<br>Ich hatte keinen Grund zur Sorge.',
-                'author' => 'INKA'
-            ]
-        ],
-        [
-            'section_class' => 'reviews-section'
-        ]
-    );
-    ?>
-
     <?= ProcessSteps::render(
-        'Was wir tun',
-        'Bei MUT Umzüge & Transport bieten wir Ihnen als erfahrenes Umzugsunternehmen Wiesbaden alles, was Sie für einen reibungslosen Umzug benötigen. Unser Service reicht von der ersten Planung bis hin zum abschließenden Möbeltransport in Ihr neues Zuhause. Unser engagiertes Team übernimmt jede Phase des Umzugsprozesses – angefangen bei der Verpackung Ihrer Gegenstände bis hin zur Organisation des Transports. Ob kleiner Haushalt oder großer Firmenumzug, wir stellen sicher, dass jedes Detail berücksichtigt wird und Ihre Besitztümer sicher und wohlbehalten ankommen. 
-            <br><br> Zusätzlich zur reinen Transportleistung bieten wir Ihnen verschiedene Umzugsservices, die genau auf Ihre Bedürfnisse zugeschnitten sind. Unsere flexiblen Angebote machen uns zur idealen Umzugsfirma für jeden Umzug. Sie können sicher sein, dass MUT Umzüge & Transport Ihnen den gesamten Ablauf erleichtert, sodass Sie sich entspannt auf Ihren neuen Lebensabschnitt freuen können.',
+        'WAS WIR TUN',
+        'Bei MUT Umzüge & Transport bieten wir Ihnen als erfahrenes Umzugsunternehmen Wiesbaden alles, was Sie für einen reibungslosen Umzug benötigen. Unser Service reicht von der ersten Planung bis hin zum abschließenden Möbeltransport in Ihr neues Zuhause. Unser engagiertes Team übernimmt jede Phase des Umzugsprozesses – angefangen bei der Verpackung Ihrer Gegenstände bis hin zur Organisation des Transports. Ob kleiner Haushalt oder großer Firmenumzug, wir stellen sicher, dass jedes Detail berücksichtigt wird und Ihre Besitztümer sicher und wohlbehalten ankommen. Zusätzlich zur reinen Transportleistung bieten wir Ihnen verschiedene Umzugsservices, die genau auf Ihre Bedürfnisse zugeschnitten sind. Unsere flexiblen Angebote machen uns zur idealen Umzugsfirma für jeden Umzug. Sie können sicher sein, dass MUT Umzüge & Transport Ihnen den gesamten Ablauf erleichtert, sodass Sie sich entspannt auf Ihren neuen Lebensabschnitt freuen können.',
         [
             [
-                'icon' => '/assets/images/main/svg/angebot.svg',
+                'icon' => '/assets/images/main/task.svg',
                 'title' => 'Angebot anfragen',
                 'description' => 'Füllen Sie in nur 90 Sekunden unser kurzes Formular aus, um ein kostenloses Angebot zu erhalten. Ganz einfach und schnell!'
             ],
             [
-                'icon' => '/assets/images/main/svg/contact.svg',
+                'icon' => '/assets/images/main/phone.svg',
                 'title' => 'Beratungsgespräch',
                 'description' => 'Wir rufen Sie zurück und besprechen mit Ihnen alle Details für Ihren perfekten Umzug.'
             ],
             [
-                'icon' => '/assets/images/main/svg/delivery.svg',
+                'icon' => '/assets/images/main/delivery.svg',
                 'title' => 'Ihr Umzug',
                 'description' => 'Sobald Sie das Angebot annehmen, kümmern wir uns um alles. Ihr Umzug wird sicher und professionell durchgeführt – darauf können Sie vertrauen.'
             ]
         ],
         [
-            'text' => 'ANGEBOT ANFRAGEN',
-            'href' => '/kontakt/',
-            'color' => 'accent'
+            'button_text' => 'Angebot anfordern',
+            'button_href' => '/kontakt/'
         ]
     );
     ?>
 
-    <section class="values-section">
-        <div class="container">
-            <h2 class="section-title">Umzüge in <strong>Wiesbaden</strong></h2>
-            <p class="section-description">Bei MUT Umzüge & Transport stehen Qualität, Zuverlässigkeit und Vertrauen an erster Stelle. Als Umzugsunternehmen Wiesbaden ist es uns wichtig, dass jeder Umzug mit höchster Sorgfalt und Effizienz durchgeführt wird. Unsere Werte basieren darauf, dass wir Ihnen ein positives und entspanntes Umzugserlebnis bieten. Wir legen großen Wert darauf, Ihre individuellen Wünsche zu berücksichtigen und jeden Auftrag mit Respekt zu behandeln – sei es beim Möbeltransport oder im umfassenden Umzugsservice. Transparente Kommunikation und Zuverlässigkeit prägen unsere Arbeit, sodass Sie sicher sein können, dass Ihre Besitztümer bei uns in guten Händen sind. Unser Ziel ist es, Ihr Vertrauen zu gewinnen und Ihnen die Gewissheit zu geben, dass Sie sich in allen Umzugsfragen auf uns verlassen können.</p>
-            <?= Button::render('MEHR ERFAHREN', '/kontakt/', 'secondary'); ?>
-        </div>
-    </section>
+    
 
     <?= FAQ::render(
-        'FAQ - Häufig gestellte Fragen',
-        'Hier finden Sie Antworten auf die häufigsten Fragen rund um unseren Umzugsservice, damit Ihr Umzug so reibungslos wie möglich verläuft.',
+        'Häufig gestellte Fragen',
+        null,
         [
             [
                 'question' => 'Was kostet ein Umzug mit MUT Umzüge & Transport?',
@@ -454,24 +307,13 @@ require_once __DIR__ . '/Layout/header.php';
             ]
         ],
         [
-            'section_class' => 'faq-section'
+            'section_class' => 'faq-section',
+            'badge' => 'Brauchen Sie Hilfe?',
+            'container_class' => 'faq-container'
         ]
     );
     ?>
 
-    <?= FinalCTA::render(
-        'JETZT UMZUG IN WIESBADEN PLANEN UND ENTSPANNT ANKOMMEN!',
-        'Sind Sie bereit für einen stressfreien Umzug mit MUT Umzüge & Transport? Vertrauen Sie auf unser erfahrenes Umzugsunternehmen Wiesbaden und lassen Sie uns Ihren Möbeltransport und Umzug ganz nach Ihren Wünschen organisieren. Kontaktieren Sie uns noch heute, um Ihr individuelles Angebot zu erhalten und Ihren Umzug oder Transport so schnell wie möglich zu planen. Starten Sie jetzt – und freuen Sie sich auf einen reibungslosen Neuanfang mit uns an Ihrer Seite!',
-        [
-            'text' => 'JETZT RÜCKRUF ANFORDERN',
-            'href' => '/kontakt/',
-            'color' => 'accent'
-        ],
-        [
-            'section_class' => 'final-cta-section'
-        ]
-    );
-    ?>
 </main>
 
 <?php

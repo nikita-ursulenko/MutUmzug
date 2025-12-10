@@ -96,10 +96,11 @@ class FAQ {
         $backgroundStyle = !empty($options['background_color']) ? ' style="background-color: ' . esc_html($options['background_color']) . ';"' : '';
         $showTitle = !isset($options['show_title']) || $options['show_title'] !== false;
         $showDescription = !isset($options['show_description']) || $options['show_description'] !== false;
-        $containerClass = !empty($options['container_class']) ? esc_html($options['container_class']) : 'container';
+        $containerClass = !empty($options['container_class']) ? esc_html($options['container_class']) : 'faq-containe, container';
         $listClass = !empty($options['list_class']) ? esc_html($options['list_class']) : 'faq-list';
         $useEinzugsgebieteTemplate = !empty($options['use_einzugsgebiete_template']);
         $einzugsgebieteLocation = !empty($options['einzugsgebiete_location']) ? $options['einzugsgebiete_location'] : 'Eschborn';
+        $badge = !empty($options['badge']) ? esc_html($options['badge']) : '';
         
         // Use standard einzugsgebiete template if requested
         if ($useEinzugsgebieteTemplate && (empty($items) || $items === null)) {
@@ -145,12 +146,21 @@ class FAQ {
                 ]
             ];
             
+            $itemsHTML .= '<div class="faq-item-wrapper">';
             $itemsHTML .= '<details class="faq-item"' . $isOpen . '>';
-            $itemsHTML .= '<summary class="faq-question">' . $question . '<span class="faq-indicator"></span></summary>';
+            $itemsHTML .= '<summary class="faq-question">';
+            $itemsHTML .= '<div class="faq-question-text">' . $question . '</div>';
+            $itemsHTML .= '<div class="faq-toggle-button">';
+            $itemsHTML .= '<svg class="faq-plus-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">';
+            $itemsHTML .= '<path d="M10 3V17M3 10H17" stroke="#0E0E0E" stroke-width="1.64773" stroke-linecap="round"/>';
+            $itemsHTML .= '</svg>';
+            $itemsHTML .= '</div>';
+            $itemsHTML .= '</summary>';
             $itemsHTML .= '<div class="faq-answer">';
-            $itemsHTML .= '<p>' . $answer . '</p>';
+            $itemsHTML .= '<div class="faq-answer-content">' . $answer . '</div>';
             $itemsHTML .= '</div>';
             $itemsHTML .= '</details>';
+            $itemsHTML .= '</div>';
         }
         
         // Build Schema.org JSON-LD for FAQPage
@@ -169,12 +179,16 @@ class FAQ {
         $html .= $schemaJSON; // Add Schema.org JSON-LD before section content
         $html .= '<div class="' . $containerClass . '">';
         
+        $html .= '<div class="faq-header">';
+        if ($badge) {
+            $html .= '<div class="faq-badge">';
+            $html .= '<span>' . $badge . '</span>';
+            $html .= '</div>';
+        }
         if ($showTitle && $escapedTitle) {
-            $html .= '<h2 class="section-title">' . $escapedTitle . '</h2>';
+            $html .= '<h2 class="faq-title">' . $escapedTitle . '</h2>';
         }
-        if ($showDescription && $escapedDescription) {
-            $html .= '<p class="section-description">' . $escapedDescription . '</p>';
-        }
+        $html .= '</div>';
         
         $html .= '<div class="' . $listClass . '">' . $itemsHTML . '</div>';
         $html .= '</div>';
