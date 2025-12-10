@@ -5628,6 +5628,196 @@ section {
 }
 
 /* ========================================
+   About Stats Numbers Section
+   ======================================== */
+
+.about-stats-numbers-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.about-stats-numbers-container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.about-stats-numbers-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0px;
+    width: 100%;
+
+    @media (max-width: 1067px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 30px;
+    }
+}
+
+.about-stats-numbers-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    padding: 0px;
+    gap: 20px;
+    width: auto;
+    flex: 0 0 auto;
+
+    @media (max-width: 1067px) {
+        width: 100%;
+    }
+}
+
+.about-stats-numbers-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 20px;
+    width: auto;
+    height: 36px;
+    background: #f3f1ef;
+    border-radius: 100px;
+    box-sizing: border-box;
+
+    span {
+        font-family: "Inter Tight", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        color: #0e0e0e;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+    }
+}
+
+.about-stats-numbers-title {
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 50px;
+    color: #0e0e0e;
+    margin: 0;
+    padding: 0;
+    max-width: 370px;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 36px;
+        line-height: 44px;
+        max-width: 100%;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 28px;
+        line-height: 36px;
+    }
+}
+
+.about-stats-numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 617px;
+    flex: 1 1 auto;
+
+    @media (max-width: 1067px) {
+        max-width: 100%;
+        gap: 15px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+.about-stats-numbers-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    gap: 9px;
+    width: 100%;
+    min-width: 300px;
+    min-height: 160px;
+    background: #f3f1ef;
+    border-radius: 20px;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        min-width: auto;
+        min-height: auto;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 24px 20px;
+        gap: 8px;
+        border-radius: 15px;
+        min-width: 100%;
+        min-height: 140px;
+    }
+}
+
+.about-stats-numbers-value {
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 46px;
+    color: #0e0e0e;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 32px;
+        line-height: 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 28px;
+        line-height: 36px;
+    }
+}
+
+.about-stats-numbers-description {
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    color: #4a4a4a;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+/* ========================================
    About Page Section
    ======================================== */
 

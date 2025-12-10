@@ -20,8 +20,8 @@ require_once $rootDir . '/Layout/header.php';
 <main class="main-content">
     <section class="about-hero-section">
         <div class="about-hero-decoration"></div>
-        <div class="about-hero-container container">
-            <div class="about-hero-content-wrapper">
+        <div class="about-hero-container">
+            <div class="about-hero-content-wrapper container">
                 <div class="about-hero-badge">
                     <span>Wer wir sind</span>
                 </div>
@@ -43,6 +43,37 @@ require_once $rootDir . '/Layout/header.php';
                     </div>
                     <div class="about-hero-slide">
                         <div class="about-hero-slide-image" style="background-image: url('/assets/images/about/hero/slide5.jpg');"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-stats-numbers-section">
+        <div class="about-stats-numbers-container container">
+            <div class="about-stats-numbers-wrapper">
+                <div class="about-stats-numbers-left">
+                    <div class="about-stats-numbers-badge">
+                        <span>Vertrauen von Tausenden von Menschen</span>
+                    </div>
+                    <h2 class="about-stats-numbers-title">Unsere Zahlen sprechen für sich</h2>
+                </div>
+                <div class="about-stats-numbers-grid">
+                    <div class="about-stats-numbers-card">
+                        <div class="about-stats-numbers-value">98%</div>
+                        <div class="about-stats-numbers-description">Kundenzufriedenheitsrate</div>
+                    </div>
+                    <div class="about-stats-numbers-card">
+                        <div class="about-stats-numbers-value">50+</div>
+                        <div class="about-stats-numbers-description">Städte bundesweit abgedeckt</div>
+                    </div>
+                    <div class="about-stats-numbers-card">
+                        <div class="about-stats-numbers-value">Über 1.500</div>
+                        <div class="about-stats-numbers-description">Erfolgreich abgeschlossene Umzüge</div>
+                    </div>
+                    <div class="about-stats-numbers-card">
+                        <div class="about-stats-numbers-value">10+ Jahre</div>
+                        <div class="about-stats-numbers-description">Erfahrung in der Branche</div>
                     </div>
                 </div>
             </div>
