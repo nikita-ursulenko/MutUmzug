@@ -4,6 +4,7 @@ $rootDir = dirname(dirname(__DIR__));
 
 // Подключаем компоненты
 require_once $rootDir . '/components/PrivacyHeroSection.php';
+require_once $rootDir . '/components/PrivacyCTASection.php';
 
 // Мета-теги автоматически загружаются из config/pages/datenschutz/meta.json
 
@@ -59,6 +60,17 @@ require_once $rootDir . '/Layout/header.php';
             </div>
         </div>
     </section>
+    
+    <?= PrivacyCTASection::render([
+        'section_class' => 'privacy-cta-section',
+        'image' => '/assets/images/privacy-policy/cta.jpg',
+        'badge' => 'Starten Sie Ihre Reise',
+        'title' => 'Sind Sie bereit, stressfrei umzuziehen?',
+        'button_text' => 'Buchen Sie jetzt Ihren Umzug',
+        'button_link' => '/kontakt/',
+        'link_text' => 'Kostenloses Angebot erhalten',
+        'link_url' => '/kontakt/'
+    ]); ?>
 </main>
 
 <?php
