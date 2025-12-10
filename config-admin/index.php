@@ -94,7 +94,7 @@ if (!isset($_SESSION['config_admin'])) {
                 justify-content: center; 
                 align-items: center; 
                 min-height: 100vh; 
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
                 padding: 1rem;
             }
             .login-form { 
@@ -136,8 +136,8 @@ if (!isset($_SESSION['config_admin'])) {
             input[type="text"]:focus,
             input[type="password"]:focus {
                 outline: none;
-                border-color: #667eea;
-                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                border-color: #1e3a8a;
+                box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
             }
             .form-group {
                 margin-bottom: 1rem;
@@ -152,7 +152,7 @@ if (!isset($_SESSION['config_admin'])) {
             button { 
                 width: 100%; 
                 padding: 0.875rem; 
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
                 color: white; 
                 border: none; 
                 border-radius: 8px; 
@@ -161,11 +161,11 @@ if (!isset($_SESSION['config_admin'])) {
                 font-size: 1rem;
                 margin-top: 0.5rem;
                 transition: all 0.3s ease;
-                box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+                box-shadow: 0 4px 6px rgba(15, 23, 42, 0.3);
             }
             button:hover { 
                 transform: translateY(-2px);
-                box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+                box-shadow: 0 6px 12px rgba(30, 58, 138, 0.4);
             }
             button:active {
                 transform: translateY(0);
@@ -471,16 +471,14 @@ $pages = ConfigLoader::getAllPages();
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #065f46 100%)
             padding: 1rem;
             min-height: 100vh;
             line-height: 1.6;
         }
         .container { 
-            max-width: 1400px; 
             margin: 0 auto; 
             background: white; 
-            border-radius: 12px; 
             box-shadow: 0 10px 40px rgba(0,0,0,0.2); 
             display: flex; 
             flex-direction: column; 
@@ -488,13 +486,13 @@ $pages = ConfigLoader::getAllPages();
             overflow: hidden;
         }
         header { 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); 
             color: white; 
             padding: 1.5rem 2rem; 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -566,20 +564,20 @@ $pages = ConfigLoader::getAllPages();
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
         .sidebar-nav-button:hover {
-            background: #f8f9fa;
-            color: #667eea;
-            border-color: #667eea;
+            background: #f1f5f9;
+            color: #1e3a8a;
+            border-color: #1e3a8a;
             transform: translateX(4px);
-            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 4px 8px rgba(30, 58, 138, 0.2);
         }
         .sidebar-nav-button.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white;
-            border-color: #5568d3;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            border-color: #1e3a8a;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.4);
         }
         .sidebar-nav-button.active:hover {
-            background: linear-gradient(135deg, #5568d3 0%, #653a8f 100%);
+            background: linear-gradient(135deg, #1e293b 0%, #1e40af 100%);
             color: white;
             transform: translateX(4px);
         }
@@ -629,8 +627,8 @@ $pages = ConfigLoader::getAllPages();
         }
         .form-group input:focus, .form-group textarea:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
         }
         .form-group textarea { 
             min-height: 120px; 
@@ -638,7 +636,7 @@ $pages = ConfigLoader::getAllPages();
         }
         button { 
             padding: 0.75rem 1.5rem; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white; 
             border: none; 
             border-radius: 8px; 
@@ -646,11 +644,12 @@ $pages = ConfigLoader::getAllPages();
             font-weight: 600;
             font-size: 0.95rem;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.3);
         }
         button:hover { 
             transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #1e293b 0%, #1e40af 100%);
+            box-shadow: 0 6px 12px rgba(30, 58, 138, 0.4);
         }
         button:active {
             transform: translateY(0);
@@ -704,8 +703,8 @@ $pages = ConfigLoader::getAllPages();
             color: #495057;
         }
         .tabs a.active { 
-            color: #667eea; 
-            border-bottom-color: #667eea;
+            color: #1e3a8a; 
+            border-bottom-color: #1e3a8a;
             background: #f8f9fa;
         }
         .image-section-title {
@@ -729,8 +728,8 @@ $pages = ConfigLoader::getAllPages();
             transition: all 0.3s ease;
         }
         .image-row:hover {
-            border-color: #667eea;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+            border-color: #1e3a8a;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.1);
         }
         .image-preview { 
             width: 100px; 
@@ -766,8 +765,8 @@ $pages = ConfigLoader::getAllPages();
         }
         .image-row input[type="text"]:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
         }
         .image-row label { 
             font-size: 0.9rem; 
@@ -779,7 +778,7 @@ $pages = ConfigLoader::getAllPages();
         }
         input[type="file"]::file-selector-button {
             padding: 0.625rem 1.25rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white;
             border: none;
             border-radius: 6px;
@@ -790,7 +789,7 @@ $pages = ConfigLoader::getAllPages();
         }
         input[type="file"]::file-selector-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 4px 8px rgba(30, 58, 138, 0.4);
         }
         
         /* Адаптивность */
@@ -911,28 +910,28 @@ $pages = ConfigLoader::getAllPages();
             margin-bottom: 2.5rem;
         }
         .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             border-radius: 12px;
             padding: 1.5rem;
             display: flex;
             align-items: center;
             gap: 1rem;
             color: white;
-            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.3);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         .stat-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 16px rgba(30, 58, 138, 0.4);
         }
         .stat-card:nth-child(2) {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: linear-gradient(135deg, #1e3a8a 0%, #065f46 100%);
         }
         .stat-card:nth-child(3) {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #065f46 100%);
         }
         .stat-card:nth-child(4) {
-            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            background: linear-gradient(135deg, #065f46 0%, #1e3a8a 100%);
         }
         .stat-icon {
             font-size: 2.5rem;
@@ -986,10 +985,10 @@ $pages = ConfigLoader::getAllPages();
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
         .quick-link-card:hover {
-            border-color: #667eea;
+            border-color: #1e3a8a;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
-            color: #667eea;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+            color: #1e3a8a;
             text-decoration: none;
         }
         .quick-link-icon {
@@ -1001,7 +1000,7 @@ $pages = ConfigLoader::getAllPages();
             font-size: 0.95rem;
         }
         .quick-link-arrow {
-            color: #667eea;
+            color: #1e3a8a;
             font-size: 1.25rem;
             transition: transform 0.3s ease;
         }
@@ -1027,10 +1026,10 @@ $pages = ConfigLoader::getAllPages();
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
         .recent-page-item:hover {
-            border-color: #667eea;
+            border-color: #1e3a8a;
             transform: translateX(4px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
-            color: #667eea;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+            color: #1e3a8a;
             text-decoration: none;
         }
         .recent-page-info {
@@ -1043,7 +1042,7 @@ $pages = ConfigLoader::getAllPages();
             color: #212529;
         }
         .recent-page-item:hover .recent-page-title {
-            color: #667eea;
+            color: #1e3a8a;
         }
         .recent-page-path {
             font-size: 0.85rem;
@@ -1124,7 +1123,7 @@ $pages = ConfigLoader::getAllPages();
             display: block;
             font-size: 2rem;
             font-weight: 700;
-            color: #667eea;
+            color: #1e3a8a;
             margin-bottom: 0.5rem;
         }
         .pages-stat-label {
@@ -1146,8 +1145,8 @@ $pages = ConfigLoader::getAllPages();
         }
         .pages-search-input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
         }
         .pages-grid {
             display: grid;
@@ -1165,9 +1164,9 @@ $pages = ConfigLoader::getAllPages();
             flex-direction: column;
         }
         .page-card:hover {
-            border-color: #667eea;
+            border-color: #1e3a8a;
             transform: translateY(-4px);
-            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 8px 16px rgba(30, 58, 138, 0.2);
         }
         .page-card-header {
             margin-bottom: 1rem;
@@ -1183,7 +1182,7 @@ $pages = ConfigLoader::getAllPages();
             transition: color 0.3s ease;
         }
         .page-card-link:hover {
-            color: #667eea;
+            color: #1e3a8a;
             text-decoration: none;
         }
         .page-card-body {
@@ -1211,24 +1210,24 @@ $pages = ConfigLoader::getAllPages();
             font-weight: 600;
         }
         .badge-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
         }
         .badge-warning {
-            background: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffe69c;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fbbf24;
         }
         .badge-info {
-            background: #d1ecf1;
-            color: #0c5460;
-            border: 1px solid #bee5eb;
+            background: #dbeafe;
+            color: #1e3a8a;
+            border: 1px solid #60a5fa;
         }
         .badge-secondary {
-            background: #e2e3e5;
-            color: #383d41;
-            border: 1px solid #d6d8db;
+            background: #f3f4f6;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
         }
         .page-card-date {
             color: #6c757d;
@@ -1241,18 +1240,18 @@ $pages = ConfigLoader::getAllPages();
         .page-card-button {
             display: inline-block;
             padding: 0.625rem 1.25rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white;
             text-decoration: none;
             border-radius: 8px;
             font-weight: 600;
             font-size: 0.9rem;
             transition: all 0.3s ease;
-            box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.3);
         }
         .page-card-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 4px 8px rgba(30, 58, 138, 0.4);
             color: white;
             text-decoration: none;
         }
@@ -1321,14 +1320,26 @@ $pages = ConfigLoader::getAllPages();
                     foreach ($allPages as $page) {
                         $metaData = ConfigLoader::loadMeta($page);
                         $imagesData = ConfigLoader::loadImages($page);
+                        // Получаем автоматически найденные изображения
+                        $scannedImages = ConfigLoader::scanImagesFromCode($page);
+                        
+                        // Объединяем сохраненные и найденные изображения
+                        $allImages = $imagesData ?? [];
+                        if (!empty($scannedImages) && is_array($scannedImages)) {
+                            foreach ($scannedImages as $imgPath => $emptyAlt) {
+                                if (!isset($allImages[$imgPath])) {
+                                    $allImages[$imgPath] = '';
+                                }
+                            }
+                        }
                         
                         $pagePathNormalized = ConfigLoader::normalizePath($page);
                         $metaFile = __DIR__ . '/../config/pages' . $pagePathNormalized . 'meta.json';
                         $imagesFile = __DIR__ . '/../config/pages' . $pagePathNormalized . 'images.json';
                         
                         $hasMeta = !empty($metaData);
-                        $hasImages = !empty($imagesData) && is_array($imagesData);
-                        $imagesCount = $hasImages ? count($imagesData) : 0;
+                        $hasImages = !empty($allImages) && is_array($allImages) && count($allImages) > 0;
+                        $imagesCount = $hasImages ? count($allImages) : 0;
                         $lastModified = null;
                         
                         if (file_exists($metaFile)) {
@@ -1403,7 +1414,7 @@ $pages = ConfigLoader::getAllPages();
                                     </div>
                                     <div class="page-card-footer">
                                         <a href="?action=edit&page=<?= urlencode($pageInfo['path']) ?>" class="page-card-button">
-                                            Редактировать →
+                                            Изменить →
                                         </a>
                                     </div>
                                 </div>
@@ -1465,7 +1476,7 @@ $pages = ConfigLoader::getAllPages();
                         <h2 style="margin-bottom: 2rem; color: #212529; font-size: 2rem; font-weight: 700;">📞 Контакты</h2>
                         
                         <div style="margin-bottom: 1.5rem;">
-                            <a href="?action=contacts" style="color: #667eea; text-decoration: none; font-weight: 600;">← Назад к списку</a>
+                            <a href="?action=contacts" style="color: #1e3a8a; text-decoration: none; font-weight: 600;">← Назад к списку</a>
                         </div>
                         
                         <form method="POST" style="background: #f8f9fa; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
@@ -1474,14 +1485,14 @@ $pages = ConfigLoader::getAllPages();
                             
                             <div style="margin-bottom: 2rem;">
                                 <h3 style="margin-bottom: 1rem; color: #212529; font-size: 1.25rem; font-weight: 700;">
-                                    Компонент: <span style="color: #667eea;"><?= htmlspecialchars($componentName) ?></span>
+                                    Компонент: <span style="color: #1e3a8a;"><?= htmlspecialchars($componentName) ?></span>
                                 </h3>
                             </div>
                             
                             <?php if ($isOneServiceContact): ?>
                                 <!-- Форма для OneServiceContact -->
                                 <div style="margin-bottom: 2.5rem;">
-                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.5rem;">
                                         Синяя карточка (Контакты)
                                     </h3>
                                     
@@ -1491,7 +1502,7 @@ $pages = ConfigLoader::getAllPages();
                                             <input type="text" id="contact_title" name="contact_title" value="<?= htmlspecialchars($serviceInfo['contact_title'] ?? '') ?>" 
                                                    placeholder="Kontaktieren Sie uns:" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                         
@@ -1499,7 +1510,7 @@ $pages = ConfigLoader::getAllPages();
                                             <label for="phone" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Телефон:</label>
                                             <input type="text" id="phone" name="phone" value="<?= htmlspecialchars($contactInfo['phone'] ?? '') ?>" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                         
@@ -1507,14 +1518,14 @@ $pages = ConfigLoader::getAllPages();
                                             <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Email:</label>
                                             <input type="email" id="email" name="email" value="<?= htmlspecialchars($contactInfo['email'] ?? '') ?>" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                     </div>
                                 </div>
                                 
                                 <div style="margin-bottom: 2.5rem;">
-                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.5rem;">
                                         Белая карточка (Адрес)
                                     </h3>
                                     
@@ -1524,7 +1535,7 @@ $pages = ConfigLoader::getAllPages();
                                             <input type="text" id="address_title" name="address_title" value="<?= htmlspecialchars($serviceInfo['address_title'] ?? '') ?>" 
                                                    placeholder="Büroadresse" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                         
@@ -1532,7 +1543,7 @@ $pages = ConfigLoader::getAllPages();
                                             <label for="address" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Адрес:</label>
                                             <input type="text" id="address" name="address" value="<?= htmlspecialchars($serviceInfo['address'] ?? '') ?>" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                         
@@ -1541,7 +1552,7 @@ $pages = ConfigLoader::getAllPages();
                                             <input type="text" id="hours" name="hours" value="<?= htmlspecialchars($serviceInfo['hours'] ?? '') ?>" 
                                                    placeholder="Verfügbar: 9:00 – 19:00 (Montag– Samstag)" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                     </div>
@@ -1549,7 +1560,7 @@ $pages = ConfigLoader::getAllPages();
                             <?php else: ?>
                                 <!-- Форма для ContactForm и других компонентов -->
                                 <div style="margin-bottom: 2.5rem;">
-                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.5rem;">
                                         Контактная информация
                                     </h3>
                                     
@@ -1558,7 +1569,7 @@ $pages = ConfigLoader::getAllPages();
                                             <label for="address" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Адрес:</label>
                                             <input type="text" id="address" name="address" value="<?= htmlspecialchars($contactInfo['address'] ?? '') ?>" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                         
@@ -1566,7 +1577,7 @@ $pages = ConfigLoader::getAllPages();
                                             <label for="phone" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Телефон:</label>
                                             <input type="text" id="phone" name="phone" value="<?= htmlspecialchars($contactInfo['phone'] ?? '') ?>" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                         
@@ -1574,14 +1585,14 @@ $pages = ConfigLoader::getAllPages();
                                             <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Email:</label>
                                             <input type="email" id="email" name="email" value="<?= htmlspecialchars($contactInfo['email'] ?? '') ?>" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                     </div>
                                 </div>
                                 
                                 <div>
-                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.5rem;">
                                         Социальные сети
                                     </h3>
                                     
@@ -1591,7 +1602,7 @@ $pages = ConfigLoader::getAllPages();
                                             <input type="url" id="facebook" name="facebook" value="<?= htmlspecialchars($socialLinks['facebook'] ?? '') ?>" 
                                                    placeholder="https://facebook.com/..." 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                         
@@ -1600,7 +1611,7 @@ $pages = ConfigLoader::getAllPages();
                                             <input type="url" id="twitter" name="twitter" value="<?= htmlspecialchars($socialLinks['twitter'] ?? '') ?>" 
                                                    placeholder="https://twitter.com/..." 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                         
@@ -1609,7 +1620,7 @@ $pages = ConfigLoader::getAllPages();
                                             <input type="url" id="linkedin" name="linkedin" value="<?= htmlspecialchars($socialLinks['linkedin'] ?? '') ?>" 
                                                    placeholder="https://linkedin.com/..." 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
-                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">
                                         </div>
                                     </div>
@@ -1618,9 +1629,9 @@ $pages = ConfigLoader::getAllPages();
                             
                             <div style="margin-top: 2rem; display: flex; gap: 1rem;">
                                 <button type="submit" name="save_contacts" 
-                                        style="padding: 0.875rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);"
-                                        onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(102, 126, 234, 0.4)'"
-                                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(102, 126, 234, 0.3)'">
+                                        style="padding: 0.875rem 2rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 6px rgba(15, 23, 42, 0.3);"
+                                        onmouseover="this.style.transform='translateY(-2px)'; this.style.background='linear-gradient(135deg, #1e293b 0%, #1e40af 100%)'; this.style.boxShadow='0 6px 12px rgba(30, 58, 138, 0.4)'"
+                                        onmouseout="this.style.transform='translateY(0)'; this.style.background='linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)'; this.style.boxShadow='0 4px 6px rgba(15, 23, 42, 0.3)'">
                                     💾 Сохранить
                                 </button>
                             </div>
@@ -1738,6 +1749,18 @@ $pages = ConfigLoader::getAllPages();
                     foreach ($allPages as $page) {
                         $metaData = ConfigLoader::loadMeta($page);
                         $imagesData = ConfigLoader::loadImages($page);
+                        // Получаем автоматически найденные изображения
+                        $scannedImages = ConfigLoader::scanImagesFromCode($page);
+                        
+                        // Объединяем сохраненные и найденные изображения
+                        $allImages = $imagesData ?? [];
+                        if (!empty($scannedImages) && is_array($scannedImages)) {
+                            foreach ($scannedImages as $imgPath => $emptyAlt) {
+                                if (!isset($allImages[$imgPath])) {
+                                    $allImages[$imgPath] = '';
+                                }
+                            }
+                        }
                         
                         // Проверяем наличие базовых мета-тегов
                         $hasBasicMeta = !empty($metaData) && 
@@ -1777,9 +1800,10 @@ $pages = ConfigLoader::getAllPages();
                             }
                         }
                         
-                        if ($imagesData && is_array($imagesData)) {
+                        // Учитываем как сохраненные, так и автоматически найденные изображения
+                        if (!empty($allImages) && is_array($allImages) && count($allImages) > 0) {
                             $pagesWithImages++;
-                            $totalImages += count($imagesData);
+                            $totalImages += count($allImages);
                         }
                     }
                     
@@ -1890,7 +1914,7 @@ $pages = ConfigLoader::getAllPages();
                     <h2>Редактирование: <?= htmlspecialchars($pagePath) ?></h2>
                     
                     <div style="margin-bottom: 1.5rem;">
-                        <a href="?action=pages" style="color: #667eea; text-decoration: none; font-weight: 600;">← Назад к списку</a>
+                        <a href="?action=pages" style="color: #1e3a8a; text-decoration: none; font-weight: 600;">← Назад к списку</a>
                     </div>
                     
                     <div class="tabs">
