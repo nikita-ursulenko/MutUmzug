@@ -48,6 +48,9 @@ $breakpoint-mobile: 544px;
 }
 
 html {
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    hyphens: auto;
     font-size: 100%;
 }
 
@@ -77,6 +80,11 @@ h5,
 h6 {
     font-family: $font-heading;
     font-weight: 700;
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
     color: $color-text-dark;
     margin: 0;
     padding: 0;
@@ -11585,6 +11593,11 @@ section {
     font-size: 58px;
     line-height: 70px;
     color: #0e0e0e;
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
 
     @media (max-width: 1200px) {
         font-size: 48px;
@@ -11842,6 +11855,11 @@ section {
     text-align: center;
     color: #0e0e0e;
     margin: 0;
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
 
     @media (max-width: $breakpoint-tablet) {
         font-size: 24px;
@@ -12102,6 +12120,11 @@ section {
     text-align: center;
     color: #0e0e0e;
     margin: 0 0 10px 0;
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
 
     @media (max-width: 1200px) {
         font-size: 64px;
@@ -12261,6 +12284,11 @@ section {
         font-weight: 600;
         margin: 40px 0 20px 0;
         color: #0e0e0e;
+        hyphens: auto;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        -webkit-hyphens: auto;
+        -ms-hyphens: auto;
 
         &:first-child {
             margin-top: 0;
@@ -12410,6 +12438,11 @@ section {
     text-align: center;
     color: #ffffff;
     margin: 0 0 40px 0;
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
 
     @media (max-width: 1200px) {
         font-size: 48px;
