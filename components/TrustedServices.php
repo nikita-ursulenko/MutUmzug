@@ -68,7 +68,7 @@ class TrustedServices {
         }
         
         // Services Grid
-        $html .= '<div class="trusted-services-grid">';
+        $html .= '<div class="trusted-services-grid container">';
         // First row - 3 cards
         $html .= '<div class="trusted-services-row trusted-services-row-first">';
         for ($i = 0; $i < 3 && $i < count($services); $i++) {

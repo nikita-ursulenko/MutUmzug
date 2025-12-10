@@ -22,8 +22,8 @@ require_once __DIR__ . '/Layout/header.php';
 <main class="main-content">
     <section class="hero-section">
         <div class="hero-decoration"></div>
-        <div class="hero-container">
-            <div class="hero-content-wrapper">
+        <div class="hero-container container">
+            <div class="hero-content-wrapper ">
                 <div class="hero-badge">
                     <span>Umzüge in Wiesbaden</span>
                 </div>

@@ -31,6 +31,13 @@
     "/assets/images/main/client.jpg": "Kundenvideo Testimonial - MUT Umzüge & Transport",
     "/assets/images/main/task.svg": "Angebot anfragen Icon - Schritt 1",
     "/assets/images/main/phone.svg": "Beratungsgespräch Icon - Schritt 2",
-    "/assets/images/main/delivery.svg": "Ihr Umzug Icon - Schritt 3"
+    "/assets/images/main/delivery.svg": "Ihr Umzug Icon - Schritt 3",
+    "/assets/images/form/form_icon.png": "Kontaktformular Illustration - Zusteller mit Handwagen",
+    "/assets/images/form/location.svg": "Standort Icon - Adresse",
+    "/assets/images/form/call.svg": "Telefon Icon - Telefonnummer",
+    "/assets/images/form/mail.svg": "E-Mail Icon - E-Mail-Adresse",
+    "/assets/images/form/facebook.svg": "Facebook Icon - Soziale Medien",
+    "/assets/images/form/twitter.svg": "Twitter Icon - Soziale Medien",
+    "/assets/images/form/linkedin.svg": "LinkedIn Icon - Soziale Medien"
 }
 
