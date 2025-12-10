@@ -94,7 +94,7 @@ class ProcessSteps {
         
         // Build final HTML
         $html = '<section class="process-steps-section">';
-        $html .= '<div class="process-steps-wrapper">';
+        $html .= '<div class="process-steps-wrapper container">';
         $html .= '<div class="process-steps-container">';
         $html .= '<div class="process-steps-header">';
         
