@@ -235,11 +235,11 @@
     function updateVisibleCards() {
         const width = window.innerWidth;
         if (width <= 768) {
-            visibleCards = 1;
+            visibleCards = 1; // Mobile: show 1 card
         } else if (width <= 1200) {
-            visibleCards = 2;
+            visibleCards = 2; // Tablet: show 2 cards
         } else {
-            visibleCards = 3;
+            visibleCards = 3; // Desktop: show 3 cards
         }
     }
     
@@ -248,7 +248,14 @@
         if (cards.length === 0) return { width: 403.85, gap: 24.23 };
         const firstCard = cards[0];
         const cardRect = firstCard.getBoundingClientRect();
-        const cardWidth = cardRect.width || 403.85;
+        let cardWidth = cardRect.width;
+        
+        // Fallback to computed style if getBoundingClientRect returns 0
+        if (!cardWidth || cardWidth === 0) {
+            const cardStyle = window.getComputedStyle(firstCard);
+            cardWidth = parseFloat(cardStyle.width) || 403.85;
+        }
+        
         const carouselStyle = window.getComputedStyle(carousel);
         const gap = parseFloat(carouselStyle.gap) || 24.23;
         return { width: cardWidth, gap: gap };
@@ -258,6 +265,9 @@
     function updateCarousel() {
         updateVisibleCards();
         const { width, gap } = getCardDimensions();
+        
+        // On tablet, we want to show 2 cards at a time, starting from currentIndex
+        // So translateX should be calculated based on currentIndex
         const translateX = -currentIndex * (width + gap);
         carousel.style.transform = `translateX(${translateX}px)`;
         
@@ -268,7 +278,7 @@
             // Mobile: each dot represents one card
             activeDotIndex = currentIndex;
         } else if (visibleCards === 2) {
-            // Tablet: each dot represents cards at index 0, 1, 2
+            // Tablet: show 2 cards at a time, dots represent starting positions
             activeDotIndex = Math.min(currentIndex, dots.length - 1);
         } else {
             // Desktop: all cards visible, but dots still work for navigation
@@ -287,17 +297,18 @@
     // Pagination dot click handlers
     dots.forEach((dot, index) => {
         dot.addEventListener('click', function() {
-            // On desktop (3 cards visible), clicking dot scrolls to show that card
-            // On tablet (2 cards), clicking dot shows cards starting from that index
-            // On mobile (1 card), clicking dot shows that specific card
             updateVisibleCards();
             if (visibleCards === 1) {
-                currentIndex = index; // Mobile: show card at index
+                // Mobile: show card at index
+                currentIndex = index;
             } else if (visibleCards === 2) {
-                currentIndex = index; // Tablet: show cards starting from index
+                // Tablet: show 2 cards starting from index
+                // Make sure we don't go beyond available cards (max 2 cards can be shown)
+                const maxIndex = Math.max(0, cards.length - visibleCards);
+                currentIndex = Math.min(index, maxIndex);
             } else {
-                // Desktop: scroll to show card at index (if index > 0, need to scroll)
-                currentIndex = index > 0 ? index : 0;
+                // Desktop: all 3 cards visible, dots just for indication
+                currentIndex = 0;
             }
             updateCarousel();
         });
@@ -351,6 +362,7 @@
     
     // Initialize
     updateVisibleCards();
+    currentIndex = 0; // Reset to first card
     updateCarousel();
     startAutoSlide();
 })();
