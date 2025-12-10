@@ -16,6 +16,11 @@
  * );
  */
 
+// Загружаем компонент CTAButton
+if (!class_exists('CTAButton')) {
+    require_once __DIR__ . '/CTAButton.php';
+}
+
 class AboutCTASection {
     /**
      * Render about CTA section component
@@ -57,9 +62,7 @@ class AboutCTASection {
         }
         
         if (!empty($escapedButtonText) && !empty($escapedButtonLink)) {
-            $html .= '<a href="' . $escapedButtonLink . '" class="about-cta-button">';
-            $html .= '<span>' . $escapedButtonText . '</span>';
-            $html .= '</a>';
+            $html .= CTAButton::render($escapedButtonText, $escapedButtonLink, ['class' => 'about-cta-button']);
         }
         
         $html .= '</div>'; // about-cta-content

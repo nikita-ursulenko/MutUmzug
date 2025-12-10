@@ -5900,6 +5900,7 @@ section {
     }
 }
 
+.cta-button,
 .about-cta-button {
     display: flex;
     flex-direction: row;
@@ -5913,6 +5914,8 @@ section {
     border-radius: 10px;
     box-sizing: border-box;
     text-decoration: none;
+    border: none;
+    cursor: pointer;
     transition: all 0.3s ease;
 
     &:hover {
@@ -5948,6 +5951,7 @@ section {
     height: 367.71px;
     flex: 0 0 auto;
     position: relative;
+    overflow: hidden;
 
     @media (max-width: $breakpoint-desktop-small) {
         width: 350px;
@@ -5963,7 +5967,7 @@ section {
     @media (max-width: $breakpoint-mobile) {
         max-width: 100%;
         height: auto;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 400 / 367.71;
     }
 }
 
@@ -5973,18 +5977,21 @@ section {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    border-radius: 50%;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
     position: absolute;
     top: 0;
     left: 0;
+    clip-path: ellipse(50% 55% at 50% 50%);
 
     @media (max-width: 1067px) {
         position: relative;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 400 / 367.71;
+        clip-path: ellipse(50% 55% at 50% 50%);
     }
 
     @media (max-width: $breakpoint-mobile) {
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 400 / 367.71;
+        clip-path: ellipse(50% 55% at 50% 50%);
     }
 }
 
