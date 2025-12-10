@@ -227,10 +227,31 @@ class ConfigLoader {
             }
         }
         
+        // Всегда добавляем header и footer, так как они используются на всех страницах
+        $layoutFiles = [
+            $projectRoot . '/Layout/header.php',
+            $projectRoot . '/Layout/footer.php'
+        ];
+        
+        foreach ($layoutFiles as $layoutFile) {
+            if (file_exists($layoutFile) && !in_array($layoutFile, $phpFiles)) {
+                $phpFiles[] = $layoutFile;
+            }
+        }
+        
         // Сканируем компоненты, которые действительно используются на этой странице
         // Находим все require_once/require/include в файле страницы
         if (!empty($phpFiles)) {
-            $pageFileContent = @file_get_contents($phpFiles[0]);
+            // Берем первый файл как файл страницы (остальные могут быть layout файлами)
+            $pageFileIndex = 0;
+            foreach ($phpFiles as $idx => $file) {
+                if (strpos($file, '/page/') !== false || strpos($file, '/index.php') !== false) {
+                    $pageFileIndex = $idx;
+                    break;
+                }
+            }
+            
+            $pageFileContent = @file_get_contents($phpFiles[$pageFileIndex]);
             if ($pageFileContent !== false) {
                 $usedComponents = [];
                 

@@ -81,6 +81,8 @@ class ServiceHeroSection {
             $cardDescription = isset($card['description']) ? esc_html($card['description']) : '';
             $cardButtonText = isset($card['button_text']) ? esc_html($card['button_text']) : 'Angebot anfordern';
             $cardButtonLink = isset($card['button_link']) ? esc_url($card['button_link']) : '/kontakt/';
+            // Опциональное выравнивание заголовка карточки
+            $cardTitleAlign = isset($card['title_align']) ? esc_attr($card['title_align']) : 'flex-start';
             
             $html .= '<div class="service-hero-card">';
             
@@ -91,8 +93,12 @@ class ServiceHeroSection {
             
             // Card content
             $html .= '<div class="service-hero-card-content">';
-            $html .= '<h3 class="service-hero-card-title">' . $cardTitle . '</h3>';
-            $html .= '<p class="service-hero-card-description">' . $cardDescription . '</p>';
+            $titleStyle = $cardTitleAlign ? 'style="align-items:' . $cardTitleAlign . ';"' : '';
+            $html .= '<h3 class="service-hero-card-title" ' . $titleStyle . '>' . $cardTitle . '</h3>';
+            // Описание выводим только если оно не пустое
+            if (!empty($cardDescription)) {
+                $html .= '<p class="service-hero-card-description">' . $cardDescription . '</p>';
+            }
             $html .= '<div class="service-hero-card-button">';
             $html .= CTAButton::render($cardButtonText, $cardButtonLink, ['class' => 'service-hero-cta-button']);
             $html .= '</div>'; // End service-hero-card-button
