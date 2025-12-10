@@ -1873,7 +1873,7 @@ ul {
         width: 100%;
         max-width: 100%;
         flex: 0 0 100%;
-        padding: 50px 40px;
+        padding: 50px 20px;
         gap: 40px;
         min-height: auto;
         order: 2;
@@ -3780,11 +3780,6 @@ ul {
     @media (max-width: $breakpoint-tablet) {
         flex-direction: column;
         align-items: center;
-        gap: 20px;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        gap: 20px;
     }
 }
 
@@ -4655,6 +4650,7 @@ section {
     padding: 0px;
     gap: 20px;
     width: 100%;
+    margin: 0 auto;
     max-width: 900px;
     box-sizing: border-box;
 
@@ -5551,16 +5547,14 @@ section {
     width: 100%;
     max-width: 1260px;
     margin: 0 auto;
-    padding: 0px 80px;
+
     box-sizing: border-box;
 
     @media (max-width: 1400px) {
-        padding: 0px 60px;
         gap: 30px;
     }
 
     @media (max-width: 1200px) {
-        padding: 0px 60px;
         gap: 20px;
     }
 
@@ -5568,14 +5562,12 @@ section {
         flex-direction: column;
         align-items: center;
         gap: 30px;
-        padding: 0px 40px;
     }
 
     @media (max-width: $breakpoint-mobile) {
         flex-direction: column;
         align-items: center;
         gap: 20px;
-        padding: 0px 20px;
     }
 }
 

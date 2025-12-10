@@ -309,7 +309,7 @@ require_once __DIR__ . '/Layout/header.php';
         [
             'section_class' => 'faq-section',
             'badge' => 'Brauchen Sie Hilfe?',
-            'container_class' => 'faq-container'
+            'container_class' => 'faq-container container'
         ]
     );
     ?>
