@@ -180,6 +180,77 @@ require_once $rootDir . '/Layout/header.php';
             </div>
         </div>
     </section>
+
+    <section class="umzug-testimonials-section">
+        <div class="umzug-testimonials-container container">
+            <div class="umzug-testimonials-header">
+                <div class="umzug-testimonials-badge">
+                    <span>BEWERTUNGEN</span>
+                </div>
+                <h2 class="umzug-testimonials-title">Erfolgsgeschichten unserer Kunden</h2>
+            </div>
+            <div class="umzug-testimonials-carousel-wrapper">
+                <div class="umzug-testimonials-carousel">
+                    <div class="umzug-testimonial-card">
+                        <div class="umzug-testimonial-user">
+                            <div class="umzug-testimonial-profile">
+                                <?= Image::render('/assets/images/lagerhouse/umzug/reviews_person.jpg', 'Maxin Will - Product Manager', ['class' => 'umzug-testimonial-avatar']); ?>
+                                <div class="umzug-testimonial-info">
+                                    <div class="umzug-testimonial-name">Maxin Will</div>
+                                    <div class="umzug-testimonial-role">Product Manager</div>
+                                </div>
+                            </div>
+                            <div class="umzug-testimonial-quote-icon">
+                                <?= Image::render('/assets/images/lagerhouse/umzug/review_icon.svg', 'Quote Icon', ['class' => 'umzug-quote-icon-svg']); ?>
+                            </div>
+                        </div>
+                        <div class="umzug-testimonial-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco
+                        </div>
+                    </div>
+                    <div class="umzug-testimonial-card">
+                        <div class="umzug-testimonial-user">
+                            <div class="umzug-testimonial-profile">
+                                <?= Image::render('/assets/images/lagerhouse/umzug/reviews_person.jpg', 'Maxin Will - Product Manager', ['class' => 'umzug-testimonial-avatar']); ?>
+                                <div class="umzug-testimonial-info">
+                                    <div class="umzug-testimonial-name">Maxin Will</div>
+                                    <div class="umzug-testimonial-role">Product Manager</div>
+                                </div>
+                            </div>
+                            <div class="umzug-testimonial-quote-icon">
+                                <?= Image::render('/assets/images/lagerhouse/umzug/review_icon.svg', 'Quote Icon', ['class' => 'umzug-quote-icon-svg']); ?>
+                            </div>
+                        </div>
+                        <div class="umzug-testimonial-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco
+                        </div>
+                    </div>
+                    <div class="umzug-testimonial-card">
+                        <div class="umzug-testimonial-user">
+                            <div class="umzug-testimonial-profile">
+                                <?= Image::render('/assets/images/lagerhouse/umzug/reviews_person.jpg', 'Maxin Will - Product Manager', ['class' => 'umzug-testimonial-avatar']); ?>
+                                <div class="umzug-testimonial-info">
+                                    <div class="umzug-testimonial-name">Maxin Will</div>
+                                    <div class="umzug-testimonial-role">Product Manager</div>
+                                </div>
+                            </div>
+                            <div class="umzug-testimonial-quote-icon">
+                                <?= Image::render('/assets/images/lagerhouse/umzug/review_icon.svg', 'Quote Icon', ['class' => 'umzug-quote-icon-svg']); ?>
+                            </div>
+                        </div>
+                        <div class="umzug-testimonial-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="umzug-testimonials-pagination">
+                <button class="umzug-pagination-dot umzug-pagination-dot-active" data-index="0"></button>
+                <button class="umzug-pagination-dot" data-index="1"></button>
+                <button class="umzug-pagination-dot" data-index="2"></button>
+            </div>
+        </div>
+    </section>
 </main>
 
 <?php

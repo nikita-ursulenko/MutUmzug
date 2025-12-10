@@ -9917,7 +9917,6 @@ section {
     align-items: center;
     padding: 0px 53.41px;
     width: 100%;
-    max-width: 447.82px;
     height: auto;
     min-height: 140px;
     flex: none;
@@ -10854,5 +10853,345 @@ section {
     @media (max-width: $breakpoint-mobile) {
         font-size: 15px;
         line-height: 21px;
+    }
+}
+
+/* ========================================
+   Umzug Testimonials Section
+   ======================================== */
+
+.umzug-testimonials-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 0px;
+    gap: 42px;
+    width: 100%;
+    background: #ffffff;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 80px 0px;
+        gap: 35px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 60px 0px;
+        gap: 30px;
+    }
+}
+
+.umzug-testimonials-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0px 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0px 20px;
+    }
+}
+
+.umzug-testimonials-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    gap: 16px;
+    width: 100%;
+    max-width: 794px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.umzug-testimonials-badge {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 10px;
+    gap: 10px;
+    width: auto;
+    height: 32px;
+    background: #f3f1ef;
+    border-radius: 31px;
+    box-sizing: border-box;
+
+    span {
+        font-family: "Inter Tight", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #0e0e0e;
+        white-space: nowrap;
+    }
+}
+
+.umzug-testimonials-title {
+    width: 100%;
+    height: auto;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 60px;
+    text-align: center;
+    color: #1e1e1e;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 38px;
+        line-height: 48px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 28px;
+        line-height: 36px;
+    }
+}
+
+.umzug-testimonials-carousel-wrapper {
+    width: 100%;
+    max-width: 1260px;
+    margin: 0 auto;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.umzug-testimonials-carousel {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    gap: 24.23px;
+    width: 100%;
+    transition: transform 0.3s ease;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        gap: 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 15px;
+    }
+}
+
+.umzug-testimonial-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32.3077px;
+    gap: 25.85px;
+    width: 403.85px;
+    min-width: 403.85px;
+    height: auto;
+    min-height: 296.54px;
+    background: #fafafa;
+    border-radius: 9.69231px;
+    flex: none;
+    box-sizing: border-box;
+
+    @media (max-width: 1400px) {
+        width: calc(33.333% - 16px);
+        min-width: calc(33.333% - 16px);
+        padding: 28px;
+        gap: 22px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        width: calc(50% - 10px);
+        min-width: calc(50% - 10px);
+        padding: 25px;
+        gap: 20px;
+        min-height: auto;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+        min-width: 100%;
+        padding: 20px;
+        gap: 18px;
+        border-radius: 8px;
+    }
+}
+
+.umzug-testimonial-user {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px;
+    width: 100%;
+    height: 50.08px;
+    box-sizing: border-box;
+}
+
+.umzug-testimonial-profile {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px;
+    gap: 19.38px;
+    width: auto;
+    height: 50.08px;
+    box-sizing: border-box;
+}
+
+.umzug-testimonial-avatar {
+    width: 50.08px;
+    height: 50.08px;
+    border-radius: 80.7692px;
+    object-fit: cover;
+    flex: none;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+.umzug-testimonial-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    width: auto;
+    height: 41.4px;
+    box-sizing: border-box;
+}
+
+.umzug-testimonial-name {
+    font-family: "Inter", sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 19px;
+    color: #1e1e1e;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 15px;
+        line-height: 18px;
+    }
+}
+
+.umzug-testimonial-role {
+    font-family: "Inter", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    color: rgba(30, 30, 30, 0.6);
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 13px;
+        line-height: 18px;
+    }
+}
+
+.umzug-testimonial-quote-icon {
+    width: 50.08px;
+    height: 50.08px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+.umzug-quote-icon-svg {
+    width: 38px;
+    height: 30px;
+    display: block;
+    object-fit: contain;
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 34px;
+        height: 27px;
+    }
+}
+
+.umzug-testimonial-text {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    gap: 6.46px;
+    width: 100%;
+    height: auto;
+    min-height: 156px;
+    font-family: "Inter", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: #1e1e1e;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 15px;
+        line-height: 18px;
+        min-height: auto;
+    }
+}
+
+.umzug-testimonials-pagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    gap: 8px;
+    width: auto;
+    height: 12px;
+    box-sizing: border-box;
+    padding: 4%;
+}
+
+.umzug-pagination-dot {
+    width: 12px;
+    height: 12px;
+    background: #eeeeee;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.3s ease;
+    box-sizing: border-box;
+
+    &:hover {
+        background: #d0d0d0;
+    }
+
+    &.umzug-pagination-dot-active {
+        background: #0170b9;
+        cursor: default;
+
+        &:hover {
+            background: #0170b9;
+        }
     }
 }

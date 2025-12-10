@@ -219,3 +219,139 @@
     }
 })();
 
+// Umzug Testimonials Carousel
+(function() {
+    const carouselWrapper = document.querySelector('.umzug-testimonials-carousel-wrapper');
+    const carousel = document.querySelector('.umzug-testimonials-carousel');
+    const cards = document.querySelectorAll('.umzug-testimonial-card');
+    const dots = document.querySelectorAll('.umzug-pagination-dot');
+    
+    if (!carouselWrapper || !carousel || cards.length === 0 || dots.length === 0) return;
+    
+    let currentIndex = 0; // Start at first card
+    let visibleCards = 3;
+    
+    // Calculate visible cards based on screen size
+    function updateVisibleCards() {
+        const width = window.innerWidth;
+        if (width <= 768) {
+            visibleCards = 1;
+        } else if (width <= 1200) {
+            visibleCards = 2;
+        } else {
+            visibleCards = 3;
+        }
+    }
+    
+    // Get card dimensions
+    function getCardDimensions() {
+        if (cards.length === 0) return { width: 403.85, gap: 24.23 };
+        const firstCard = cards[0];
+        const cardRect = firstCard.getBoundingClientRect();
+        const cardWidth = cardRect.width || 403.85;
+        const carouselStyle = window.getComputedStyle(carousel);
+        const gap = parseFloat(carouselStyle.gap) || 24.23;
+        return { width: cardWidth, gap: gap };
+    }
+    
+    // Update carousel position
+    function updateCarousel() {
+        updateVisibleCards();
+        const { width, gap } = getCardDimensions();
+        const translateX = -currentIndex * (width + gap);
+        carousel.style.transform = `translateX(${translateX}px)`;
+        
+        // Update pagination dots
+        // Calculate which dot should be active based on current index and visible cards
+        let activeDotIndex = 0;
+        if (visibleCards === 1) {
+            // Mobile: each dot represents one card
+            activeDotIndex = currentIndex;
+        } else if (visibleCards === 2) {
+            // Tablet: each dot represents cards at index 0, 1, 2
+            activeDotIndex = Math.min(currentIndex, dots.length - 1);
+        } else {
+            // Desktop: all cards visible, but dots still work for navigation
+            activeDotIndex = Math.min(currentIndex, dots.length - 1);
+        }
+        
+        dots.forEach((dot, index) => {
+            if (index === activeDotIndex) {
+                dot.classList.add('umzug-pagination-dot-active');
+            } else {
+                dot.classList.remove('umzug-pagination-dot-active');
+            }
+        });
+    }
+    
+    // Pagination dot click handlers
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', function() {
+            // On desktop (3 cards visible), clicking dot scrolls to show that card
+            // On tablet (2 cards), clicking dot shows cards starting from that index
+            // On mobile (1 card), clicking dot shows that specific card
+            updateVisibleCards();
+            if (visibleCards === 1) {
+                currentIndex = index; // Mobile: show card at index
+            } else if (visibleCards === 2) {
+                currentIndex = index; // Tablet: show cards starting from index
+            } else {
+                // Desktop: scroll to show card at index (if index > 0, need to scroll)
+                currentIndex = index > 0 ? index : 0;
+            }
+            updateCarousel();
+        });
+    });
+    
+    // Handle window resize
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            updateVisibleCards();
+            const maxIndex = Math.max(0, cards.length - visibleCards);
+            if (currentIndex > maxIndex) {
+                currentIndex = maxIndex;
+            }
+            updateCarousel();
+        }, 250);
+    });
+    
+    // Auto-slide functionality
+    let autoSlideInterval = null;
+    function startAutoSlide() {
+        if (autoSlideInterval) return;
+        autoSlideInterval = setInterval(function() {
+            updateVisibleCards();
+            // Calculate max index based on visible cards
+            const maxIndex = visibleCards === 1 ? cards.length - 1 : 
+                           visibleCards === 2 ? cards.length - 2 : 
+                           0; // Desktop shows all, so no need to slide
+            if (maxIndex > 0) {
+                currentIndex = (currentIndex + 1) % (maxIndex + 1);
+            } else {
+                currentIndex = (currentIndex + 1) % dots.length;
+            }
+            updateCarousel();
+        }, 5000);
+    }
+    
+    function stopAutoSlide() {
+        if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = null;
+        }
+    }
+    
+    // Pause on hover
+    if (carouselWrapper) {
+        carouselWrapper.addEventListener('mouseenter', stopAutoSlide);
+        carouselWrapper.addEventListener('mouseleave', startAutoSlide);
+    }
+    
+    // Initialize
+    updateVisibleCards();
+    updateCarousel();
+    startAutoSlide();
+})();
+
