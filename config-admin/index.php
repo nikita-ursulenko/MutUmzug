@@ -2456,6 +2456,7 @@ $pages = ConfigLoader::getAllPages();
                             $metaFile = __DIR__ . '/../config/pages' . $pagePathNormalized . 'meta.json';
                             if (file_exists($metaFile)) {
                                 $recentPages[] = [
+                                    'type' => 'page',
                                     'path' => $page,
                                     'time' => filemtime($metaFile),
                                     'title' => $metaData['title'] ?? basename($page)
@@ -2468,6 +2469,52 @@ $pages = ConfigLoader::getAllPages();
                             $pagesWithImages++;
                             $totalImages += count($allImages);
                         }
+                    }
+                    
+                    // Добавляем изменения контактов
+                    $contactsFile = __DIR__ . '/../config/contacts.json';
+                    if (file_exists($contactsFile)) {
+                        $contactsModified = filemtime($contactsFile);
+                        if ($contactsModified) {
+                            $recentPages[] = [
+                                'type' => 'contacts',
+                                'path' => 'contacts',
+                                'time' => $contactsModified,
+                                'title' => '📞 Контакты'
+                            ];
+                        }
+                    }
+                    
+                    // Добавляем изменения favicon (общие настройки)
+                    $projectRoot = dirname(__DIR__);
+                    $faviconFiles = [
+                        'favicon.ico',
+                        'favicon-16x16.png',
+                        'favicon-32x32.png',
+                        'apple-touch-icon.png',
+                        'android-chrome-192x192.png',
+                        'android-chrome-512x512.png',
+                        'site.webmanifest'
+                    ];
+                    
+                    $faviconLastModified = 0;
+                    foreach ($faviconFiles as $favFile) {
+                        $favPath = $projectRoot . '/' . $favFile;
+                        if (file_exists($favPath)) {
+                            $fileTime = filemtime($favPath);
+                            if ($fileTime > $faviconLastModified) {
+                                $faviconLastModified = $fileTime;
+                            }
+                        }
+                    }
+                    
+                    if ($faviconLastModified > 0) {
+                        $recentPages[] = [
+                            'type' => 'settings',
+                            'path' => 'settings',
+                            'time' => $faviconLastModified,
+                            'title' => '⚙️ Общие настройки (Favicon)'
+                        ];
                     }
                     
                     // Сортируем по дате изменения
@@ -2525,10 +2572,25 @@ $pages = ConfigLoader::getAllPages();
                             <h3 class="section-title">🕒 Недавно измененные</h3>
                             <div class="recent-pages">
                                 <?php foreach ($recentPages as $recent): ?>
-                                    <a href="?action=edit&page=<?= urlencode($recent['path']) ?>" class="recent-page-item">
+                                    <?php
+                                    // Формируем ссылку в зависимости от типа
+                                    $link = '';
+                                    $displayPath = '';
+                                    if ($recent['type'] === 'page') {
+                                        $link = '?action=edit&page=' . urlencode($recent['path']);
+                                        $displayPath = $recent['path'];
+                                    } elseif ($recent['type'] === 'contacts') {
+                                        $link = '?action=contacts';
+                                        $displayPath = 'config/contacts.json';
+                                    } elseif ($recent['type'] === 'settings') {
+                                        $link = '?action=settings';
+                                        $displayPath = 'Favicon файлы';
+                                    }
+                                    ?>
+                                    <a href="<?= htmlspecialchars($link) ?>" class="recent-page-item">
                                         <div class="recent-page-info">
                                             <div class="recent-page-title"><?= htmlspecialchars($recent['title']) ?></div>
-                                            <div class="recent-page-path"><?= htmlspecialchars($recent['path']) ?></div>
+                                            <div class="recent-page-path"><?= htmlspecialchars($displayPath) ?></div>
                                         </div>
                                         <div class="recent-page-time"><?= date('d.m.Y H:i', $recent['time']) ?></div>
                                     </a>
