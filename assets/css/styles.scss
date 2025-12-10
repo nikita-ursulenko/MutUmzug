@@ -147,7 +147,7 @@ ul {
         padding: 0 20px;
     }
     @media (max-width: $breakpoint-mobile) {
-        padding: 0 10px;
+        padding: 0 20px;
     }
 }
 
@@ -11479,5 +11479,846 @@ section {
 
     @media (max-width: $breakpoint-mobile) {
         min-height: auto;
+    }
+}
+
+/* ========================================
+   Hero Contact Section
+   ======================================== */
+.hero-contact-section {
+    background: #f3f1ef;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 40px 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 100px 0 30px 0;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 100px 0 20px 0;
+    }
+}
+
+.hero-contact-container {
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-contact-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    position: relative;
+    z-index: 1;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.hero-contact-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 60px;
+    flex: 0 0 auto;
+
+    width: 50%;
+    padding-right: 30px;
+    position: relative;
+    z-index: 2;
+
+    @media (max-width: 1400px) {
+        padding-right: 100px;
+    }
+
+    @media (max-width: 1200px) {
+        width: 60%;
+        max-width: none;
+        padding-right: 60px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 100%;
+        padding-right: 0;
+        gap: 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 30px;
+    }
+}
+
+.hero-contact-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 19.8px;
+    width: 100%;
+}
+
+.hero-contact-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 20px;
+    background: #ffffff;
+    border-radius: 100px;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    color: #000000;
+}
+
+.hero-contact-title {
+    width: 100%;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 58px;
+    line-height: 70px;
+    color: #0e0e0e;
+
+    @media (max-width: 1200px) {
+        font-size: 48px;
+        line-height: 58px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 42px;
+        line-height: 50px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 32px;
+        line-height: 40px;
+    }
+}
+
+.hero-contact-description {
+    width: 100%;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    color: #4a4a4a;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 16px;
+        line-height: 22px;
+    }
+}
+
+.hero-contact-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+}
+
+.hero-contact-cards-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.hero-contact-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    gap: 20px;
+    background: #ffffff;
+    border-radius: 20px;
+    flex: 1 1 calc(50% - 5px);
+    min-width: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+}
+
+.hero-contact-icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: #0170b9;
+    border-radius: 100px;
+    flex-shrink: 0;
+}
+
+.hero-contact-icon {
+    width: 22px;
+    height: 22px;
+    max-width: 40px;
+}
+
+.hero-contact-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12.1px;
+    width: 100%;
+}
+
+.hero-contact-card-title {
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 24px;
+    color: #0e0e0e;
+    margin: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 20px;
+        line-height: 22px;
+    }
+}
+
+.hero-contact-link {
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 22px;
+    color: #4a4a4a;
+    text-decoration-line: underline;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: #0170b9;
+    }
+}
+
+.hero-contact-text {
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 22px;
+    color: #4a4a4a;
+    margin: 0;
+
+    &:not(:last-child) {
+        margin-bottom: 8px;
+    }
+}
+
+.hero-contact-image-wrapper {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+    z-index: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 500px;
+        max-height: 600px;
+        margin-top: 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: 400px;
+        max-height: 500px;
+        margin-top: 30px;
+    }
+}
+
+.hero-contact-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    @media (max-width: $breakpoint-tablet) {
+        height: auto;
+        padding: 20px;
+        border-radius: 35px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 20px;
+        border-radius: 35px;
+    }
+}
+
+/* ========================================
+   Contact Form Simple Section
+   ======================================== */
+.contact-form-simple-section {
+    background: #ffffff;
+    width: 100%;
+}
+
+.contact-form-simple-container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.contact-form-simple-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 30px;
+    gap: 30px;
+    max-width: 960px;
+    margin: 0 auto;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0 20px;
+        gap: 25px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0;
+        gap: 20px;
+    }
+}
+
+.contact-form-simple-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14.8px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 12px;
+    }
+}
+
+.contact-form-simple-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 20px;
+    background: #f3f1ef;
+    border-radius: 100px;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+    color: #0e0e0e;
+}
+
+.contact-form-simple-title {
+    width: 100%;
+    max-width: 510px;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 34px;
+    text-align: center;
+    color: #0e0e0e;
+    margin: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 24px;
+        line-height: 30px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 22px;
+        line-height: 28px;
+    }
+}
+
+.contact-form-simple-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px;
+    width: 100%;
+    max-width: 900px;
+    background: #f3f1ef;
+    border-radius: 20px;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+}
+
+.contact-form-simple-form {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 19px;
+}
+
+.contact-form-field-full {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+}
+
+.contact-form-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 19px;
+    }
+}
+
+.contact-form-field-half {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    flex: 1 1 calc(50% - 15px);
+    min-width: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+.contact-form-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 23px;
+    color: #4a4a4a;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 16px;
+        line-height: 21px;
+    }
+}
+
+.contact-form-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 50px;
+    background: #ffffff;
+    border: 1px solid rgba(163, 163, 163, 0.4);
+    border-radius: 10px;
+    padding: 0 15px;
+    font-family: "Inter Tight", sans-serif;
+    font-size: 16px;
+    color: #0e0e0e;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+        outline: none;
+        border-color: #0170b9;
+    }
+
+    &::placeholder {
+        color: #999999;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        height: 48px;
+        font-size: 16px;
+    }
+}
+
+.contact-form-textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 130px;
+    background: #ffffff;
+    border: 1px solid rgba(163, 163, 163, 0.4);
+    border-radius: 10px;
+    padding: 15px;
+    font-family: "Inter Tight", sans-serif;
+    font-size: 16px;
+    color: #0e0e0e;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+        outline: none;
+        border-color: #0170b9;
+    }
+
+    &::placeholder {
+        color: #999999;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        min-height: 120px;
+        font-size: 16px;
+    }
+}
+
+.contact-form-submit-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.contact-form-submit-button {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 17.6px 30px;
+    width: auto;
+    min-width: 116px;
+    height: 55.2px;
+    background: #0170b9;
+    border: none;
+    border-radius: 10px;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 19px;
+    text-align: center;
+    color: #ffffff;
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        background: #015a94;
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 16px 25px;
+        height: 50px;
+        font-size: 15px;
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+/* ========================================
+   Privacy Hero Section
+   ======================================== */
+.privacy-hero-section {
+    background: #ffffff;
+    width: 100%;
+}
+
+.privacy-hero-container {
+    margin: 0 auto;
+}
+
+.privacy-hero-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px;
+    position: relative;
+    isolation: isolate;
+    background: #f3f1ef;
+    border-radius: 15px;
+    overflow: hidden;
+
+    @media (max-width: 1200px) {
+        padding: 80px 60px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 60px 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 50px 30px;
+        border-radius: 12px;
+    }
+}
+
+.privacy-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 943px;
+    z-index: 1;
+    position: relative;
+}
+
+.privacy-hero-title {
+    width: 100%;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 80px;
+    line-height: 96px;
+    text-align: center;
+    color: #0e0e0e;
+    margin: 0 0 10px 0;
+
+    @media (max-width: 1200px) {
+        font-size: 64px;
+        line-height: 76px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 48px;
+        line-height: 58px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 36px;
+        line-height: 44px;
+        margin-bottom: 8px;
+    }
+}
+
+.privacy-hero-subtitle {
+    width: 100%;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    text-align: center;
+    color: #4a4a4a;
+    margin: 0;
+    z-index: 1;
+    position: relative;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 16px;
+        line-height: 22px;
+    }
+}
+
+.privacy-hero-decoration {
+    position: absolute;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+
+    &::before {
+        content: "";
+        position: absolute;
+        border: 1px dashed #0e0e0e;
+        opacity: 0.5;
+    }
+}
+
+.privacy-hero-decoration-left {
+    width: 328px;
+    height: 328px;
+    left: -128px;
+    top: -135.79px;
+
+    @media (max-width: 1400px) {
+        width: 250px;
+        height: 250px;
+        left: -100px;
+        top: -100px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 200px;
+        height: 200px;
+        left: -80px;
+        top: -80px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 150px;
+        height: 150px;
+        left: -60px;
+        top: -60px;
+    }
+
+    &::before {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        border-radius: 50%;
+    }
+}
+
+.privacy-hero-decoration-right {
+    width: 445.7px;
+    height: 500px;
+    right: -200px;
+    top: 3.3px;
+
+    @media (max-width: 1400px) {
+        width: 350px;
+        height: 400px;
+        right: -150px;
+        top: 0;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 280px;
+        height: 320px;
+        right: -120px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 200px;
+        height: 230px;
+        right: -80px;
+    }
+
+    &::before {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        border-radius: 50%;
+        border-width: 0.472144px;
+    }
+}
+
+/* ========================================
+   Privacy Content Section
+   ======================================== */
+.privacy-content-section {
+    background: #ffffff;
+    width: 100%;
+    padding: 80px 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 60px 0;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 40px 0;
+    }
+}
+
+.privacy-content-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0 16px;
+    }
+}
+
+.privacy-content {
+    font-family: "Inter Tight", sans-serif;
+    color: #0e0e0e;
+    line-height: 1.6;
+
+    h2 {
+        font-size: 32px;
+        font-weight: 600;
+        margin: 40px 0 20px 0;
+        color: #0e0e0e;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 28px;
+            margin: 30px 0 16px 0;
+        }
+    }
+
+    h3 {
+        font-size: 24px;
+        font-weight: 500;
+        margin: 30px 0 15px 0;
+        color: #0e0e0e;
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 22px;
+            margin: 24px 0 12px 0;
+        }
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.7;
+        margin: 0 0 20px 0;
+        color: #4a4a4a;
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 16px;
+            margin: 0 0 16px 0;
+        }
+
+        strong {
+            font-weight: 600;
+            color: #0e0e0e;
+        }
+    }
+
+    ul {
+        margin: 20px 0;
+        padding-left: 30px;
+
+        @media (max-width: $breakpoint-mobile) {
+            padding-left: 24px;
+        }
+
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 0 0 12px 0;
+            color: #4a4a4a;
+
+            @media (max-width: $breakpoint-mobile) {
+                font-size: 16px;
+                margin: 0 0 10px 0;
+            }
+        }
     }
 }

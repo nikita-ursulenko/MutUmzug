@@ -386,6 +386,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_contacts'])) {
                         'hours' => trim($_POST['hours'] ?? '')
                     ]
                 ];
+            } elseif ($component === 'HeroContact') {
+                $data = [
+                    'badge' => trim($_POST['badge'] ?? ''),
+                    'title' => trim($_POST['title'] ?? ''),
+                    'description' => trim($_POST['description'] ?? ''),
+                    'contact_info' => [
+                        'phone' => trim($_POST['phone'] ?? ''),
+                        'email' => trim($_POST['email'] ?? ''),
+                        'address' => trim($_POST['address'] ?? '')
+                    ],
+                    'working_hours' => [
+                        'weekdays' => trim($_POST['hours_weekdays'] ?? ''),
+                        'weekend' => trim($_POST['hours_weekend'] ?? '')
+                    ]
+                ];
             } else {
                 // ContactForm и другие компоненты по умолчанию
                 $data = [
@@ -1470,7 +1485,9 @@ $pages = ConfigLoader::getAllPages();
                     $contactInfo = $contactData['contact_info'] ?? [];
                     $socialLinks = $contactData['social_links'] ?? [];
                     $serviceInfo = $contactData['service_info'] ?? [];
+                    $workingHours = $contactData['working_hours'] ?? [];
                     $isOneServiceContact = ($componentName === 'OneServiceContact');
+                    $isHeroContact = ($componentName === 'HeroContact');
                     ?>
                     <div class="contacts-edit-view">
                         <h2 style="margin-bottom: 2rem; color: #212529; font-size: 2rem; font-weight: 700;">📞 Контакты</h2>
@@ -1551,6 +1568,100 @@ $pages = ConfigLoader::getAllPages();
                                             <label for="hours" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Рабочие часы:</label>
                                             <input type="text" id="hours" name="hours" value="<?= htmlspecialchars($serviceInfo['hours'] ?? '') ?>" 
                                                    placeholder="Verfügbar: 9:00 – 19:00 (Montag– Samstag)" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php elseif ($isHeroContact): ?>
+                                <!-- Форма для HeroContact -->
+                                <div style="margin-bottom: 2.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.5rem;">
+                                        Основная информация
+                                    </h3>
+                                    
+                                    <div style="display: grid; gap: 1.5rem;">
+                                        <div>
+                                            <label for="badge" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Бейдж:</label>
+                                            <input type="text" id="badge" name="badge" value="<?= htmlspecialchars($contactData['badge'] ?? '') ?>" 
+                                                   placeholder="Kontaktieren Sie uns" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="title" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Заголовок:</label>
+                                            <input type="text" id="title" name="title" value="<?= htmlspecialchars($contactData['title'] ?? '') ?>" 
+                                                   placeholder="Kontaktieren Sie uns" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="description" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Описание:</label>
+                                            <textarea id="description" name="description" rows="4" 
+                                                      placeholder="Unser freundliches Team ist hier, um Ihnen zu helfen..." 
+                                                      style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; resize: vertical;" 
+                                                      onfocus="this.style.borderColor='#1e3a8a'" 
+                                                      onblur="this.style.borderColor='#dee2e6'"><?= htmlspecialchars($contactData['description'] ?? '') ?></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 2.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.5rem;">
+                                        Контактная информация
+                                    </h3>
+                                    
+                                    <div style="display: grid; gap: 1.5rem;">
+                                        <div>
+                                            <label for="phone" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Телефон:</label>
+                                            <input type="text" id="phone" name="phone" value="<?= htmlspecialchars($contactInfo['phone'] ?? '') ?>" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Email:</label>
+                                            <input type="email" id="email" name="email" value="<?= htmlspecialchars($contactInfo['email'] ?? '') ?>" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="address" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Адрес:</label>
+                                            <textarea id="address" name="address" rows="3" 
+                                                      style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; resize: vertical;" 
+                                                      onfocus="this.style.borderColor='#1e3a8a'" 
+                                                      onblur="this.style.borderColor='#dee2e6'"><?= htmlspecialchars($contactInfo['address'] ?? '') ?></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 2.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #1e3a8a; padding-bottom: 0.5rem;">
+                                        Рабочие часы
+                                    </h3>
+                                    
+                                    <div style="display: grid; gap: 1.5rem;">
+                                        <div>
+                                            <label for="hours_weekdays" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Будние дни:</label>
+                                            <input type="text" id="hours_weekdays" name="hours_weekdays" value="<?= htmlspecialchars($workingHours['weekdays'] ?? '') ?>" 
+                                                   placeholder="Montag - Freitag: 9:00 - 18:00" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#1e3a8a'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="hours_weekend" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Выходные:</label>
+                                            <input type="text" id="hours_weekend" name="hours_weekend" value="<?= htmlspecialchars($workingHours['weekend'] ?? '') ?>" 
+                                                   placeholder="Samstag: 9:00 - 16:00" 
                                                    style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
                                                    onfocus="this.style.borderColor='#1e3a8a'" 
                                                    onblur="this.style.borderColor='#dee2e6'">

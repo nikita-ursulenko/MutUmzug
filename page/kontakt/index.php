@@ -7,6 +7,8 @@ $rootDir = dirname(dirname(__DIR__));
 
 // Подключаем компоненты
 require_once $rootDir . '/components/Image.php';
+require_once $rootDir . '/components/HeroContact.php';
+require_once $rootDir . '/components/ContactFormSimple.php';
 
 // Мета-теги автоматически загружаются из config/pages/kontakt/meta.json
 
@@ -16,12 +18,16 @@ require_once $rootDir . '/Layout/header.php';
 ?>
 
 <main class="main-content">
-    <section class="container" style="padding: 80px 0;">
-        <h1 style="font-size: 42px; font-weight: 600; margin-bottom: 20px;">Kontakt</h1>
-        <p style="font-size: 18px; line-height: 1.6; color: #4a4a4a;">
-            Diese Seite befindet sich im Aufbau. Bitte kontaktieren Sie uns für weitere Informationen.
-        </p>
-    </section>
+    <?= HeroContact::render([
+        'section_class' => 'hero-contact-section',
+        'image' => '/assets/images/contact/hero.jpg'
+    ]); ?>
+    
+    <?= ContactFormSimple::render([
+        'section_class' => 'contact-form-simple-section',
+        'badge' => 'Brauchst du Hilfe?',
+        'title' => 'Bereit für den Umzug? Lass uns sprechen'
+    ]); ?>
 </main>
 
 <?php

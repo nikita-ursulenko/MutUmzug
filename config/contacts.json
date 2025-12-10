@@ -22,6 +22,19 @@
             "address": "1234 Movers Lane, Houston, TX 77001",
             "hours": "Verfügbar: 9:00 – 19:00 (Montag– Samstag)"
         }
+    },
+    "HeroContact": {
+        "badge": "Kontaktieren Sie uns",
+        "title": "Kontaktieren Sie uns",
+        "description": "Unser freundliches Team ist hier, um Ihnen zu helfen. Kontaktieren Sie uns telefonisch, per E-Mail oder über unser Kontaktformular - wir werden schnell antworten und Ihnen das Umzugserlebnis von Anfang bis Ende erleichtern.",
+        "contact_info": {
+            "phone": "+1 (800) 555-67671",
+            "email": "exemplu@gmail.com",
+            "address": "123 Creative Street, Suite 456, New York, NY 10001, USA"
+        },
+        "working_hours": {
+            "weekdays": "Montag - Freitag: 9:00 - 18:00",
+            "weekend": "Samstag: 9:00 - 16:00"
+        }
     }
 }
-
