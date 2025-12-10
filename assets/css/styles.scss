@@ -8442,34 +8442,6 @@ section {
     padding: 0;
 }
 
-.umzug-hero-title {
-    font-family: $font-heading;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 4rem;
-    line-height: 1.2;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    text-transform: uppercase;
-    color: #00ccff;
-    text-shadow: -15px 0px 26px #000000;
-    margin: 0;
-    width: 100%;
-
-    @media (max-width: $breakpoint-tablet) {
-        font-size: 3rem;
-        line-height: 1.25;
-        text-shadow: -10px 0px 20px #000000;
-    }
-
-    @media (max-width: $breakpoint-mobile) {
-        font-size: 30px;
-        line-height: 1.3;
-        text-shadow: -8px 0px 15px #000000;
-    }
-}
-
 /* ========================================
    Umzug Advantages Cards Section
    ======================================== */
@@ -9864,5 +9836,502 @@ section {
     @media (max-width: $breakpoint-mobile) {
         width: 100%;
         min-width: auto;
+    }
+}
+
+/* ========================================
+   Umzug Hero Section
+   ======================================== */
+
+.umzug-hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 200px 0px 150px;
+    width: 100%;
+    min-height: 1089.2px;
+    background: #f3f1ef;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 150px 0px 100px;
+        min-height: auto;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 120px 0px 60px;
+        min-height: auto;
+    }
+}
+
+.umzug-hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px 80px;
+    gap: 100px;
+    width: 100%;
+    max-width: 1440px;
+    height: auto;
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0px 40px;
+        gap: 60px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0px 20px;
+        gap: 40px;
+    }
+}
+
+.umzug-hero-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    gap: 40px;
+    width: 100%;
+    max-width: 448px;
+    height: auto;
+    min-height: 256px;
+    flex: none;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        gap: 35px;
+        min-height: auto;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 30px;
+        min-height: auto;
+    }
+}
+
+.umzug-hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px 53.41px;
+    width: 100%;
+    max-width: 447.82px;
+    height: auto;
+    min-height: 140px;
+    flex: none;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 58px;
+    line-height: 70px;
+    text-align: center;
+    color: #0e0e0e;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: 1200px) {
+        font-size: 50px;
+        line-height: 60px;
+        padding: 0px 40px;
+        min-height: auto;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 42px;
+        line-height: 52px;
+        padding: 0px 30px;
+        min-height: auto;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 32px;
+        line-height: 40px;
+        padding: 0px 20px;
+        min-height: auto;
+    }
+}
+
+.umzug-hero-description {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 22.4px;
+    width: 100%;
+    max-width: 448px;
+    height: auto;
+    min-height: 76px;
+    flex: none;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        align-items: center;
+        padding: 0px 20px;
+        min-height: auto;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        align-items: center;
+        padding: 0px 15px;
+        min-height: auto;
+    }
+
+    p {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0px;
+        width: 100%;
+        max-width: 403.2px;
+        height: auto;
+        min-height: 76px;
+        flex: none;
+        font-family: "Inter Tight", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 25px;
+        text-align: center;
+        color: #4a4a4a;
+        margin: 0;
+        box-sizing: border-box;
+
+        @media (max-width: $breakpoint-tablet) {
+            font-size: 16px;
+            line-height: 22px;
+            min-height: auto;
+        }
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 15px;
+            line-height: 21px;
+            min-height: auto;
+        }
+    }
+}
+
+.umzug-hero-image-wrapper {
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    min-height: 383.2px;
+    aspect-ratio: 1280 / 383.2;
+    border-radius: 20px;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    @media (max-width: 1400px) {
+        max-width: 100%;
+        min-height: auto;
+        aspect-ratio: 1280 / 383.2;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        min-height: auto;
+        aspect-ratio: 1280 / 383.2;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        border-radius: 15px;
+        aspect-ratio: 1280 / 383.2;
+    }
+}
+
+.umzug-hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+
+    @media (max-width: $breakpoint-mobile) {
+        border-radius: 15px;
+    }
+}
+
+/* ========================================
+   Umzug Content Section
+   ======================================== */
+
+.umzug-content-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 100px 0px;
+    width: 100%;
+    background: #ffffff;
+    box-sizing: border-box;
+
+    @media (max-width: 1400px) {
+        padding: 80px 0px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 60px 0px;
+        background: #f3f1ef;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 50px 0px;
+    }
+}
+
+.umzug-content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 70px;
+    width: 100%;
+    max-width: 588.8px;
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+        padding: 0px 40px;
+        gap: 60px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        max-width: 398px;
+        padding: 0px 12px;
+        gap: 50px;
+    }
+}
+
+.umzug-content-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.umzug-content-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.umzug-content-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 0px 10px;
+    width: 100%;
+    height: auto;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 34px;
+    color: #0e0e0e;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 18px;
+        line-height: 22px;
+    }
+}
+
+.umzug-content-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+
+    p {
+        width: 100%;
+        height: auto;
+        font-family: "Inter Tight", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 25px;
+        color: #4a4a4a;
+        margin: 0;
+        margin-bottom: 0;
+        box-sizing: border-box;
+
+        @media (max-width: $breakpoint-tablet) {
+            font-size: 17px;
+            line-height: 24px;
+        }
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 15px;
+            line-height: 21px;
+        }
+    }
+}
+
+.umzug-features-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 0px 15px 20px;
+    gap: 15px;
+    width: 100%;
+    list-style: none;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0px;
+        gap: 14px;
+    }
+}
+
+.umzug-feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    height: auto;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    color: #0e0e0e;
+    box-sizing: border-box;
+
+    strong {
+        font-weight: 700;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 17px;
+        line-height: 24px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 15px;
+        line-height: 21px;
+    }
+}
+
+.umzug-steps-grid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        gap: 15px;
+        justify-content: flex-start;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.umzug-step-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 30px;
+    width: 189.6px;
+    height: auto;
+    min-height: 158px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-sizing: border-box;
+    flex: 1 1 auto;
+
+    @media (max-width: 700px) {
+        width: calc(50% - 5px);
+        min-width: 160px;
+        gap: 25px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+        min-width: 100%;
+        gap: 20px;
+        padding: 15px;
+        border-radius: 15px;
+        min-height: 107px;
+    }
+}
+
+.umzug-step-number {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4.3px 0px 4.9px;
+    width: 35px;
+    height: 35px;
+    background: #0170b9;
+    border-radius: 100px;
+    flex: none;
+    box-sizing: border-box;
+
+    span {
+        width: auto;
+        height: 26px;
+        font-family: "Inter Tight", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 21px;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+    }
+}
+
+.umzug-step-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    height: auto;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 26px;
+    color: #0e0e0e;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 20px;
+        line-height: 24px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 18px;
+        line-height: 22px;
     }
 }
