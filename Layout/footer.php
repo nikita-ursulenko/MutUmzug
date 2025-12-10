@@ -34,7 +34,7 @@ require_once __DIR__ . '/../components/Image.php';
                     </div>
                 </div>
                 <div class="footer-divider"></div>
-                <div class="footer-bottom">
+                <div class="footer-bottom container">
                     <div class="footer-copyright">
                         <span>Gestaltet von </span>
                         <a href="https://webestica.com" target="_blank" rel="noopener">Webestica</a>

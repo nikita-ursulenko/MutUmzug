@@ -10,6 +10,7 @@ $rootDir = dirname(dirname(__DIR__));
 require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/AboutCTASection.php';
+require_once $rootDir . '/components/AboutTeamSection.php';
 
 // Мета-теги автоматически загружаются из config/meta.php
 
@@ -91,64 +92,42 @@ require_once $rootDir . '/Layout/header.php';
         ]
     ); ?>
 
-    <section class="about-page-section">
-        <div class="container">
-            <div class="about-page-content">
-                <div class="about-page-main-text">
-                    <p>Bei MUT Umzüge & Transport sind wir davon überzeugt, dass unser Erfolg untrennbar mit Ihrer Zufriedenheit verbunden ist. Deshalb legen wir größten Wert auf einen kundenorientierten Ansatz. Wir verstehen, dass kein Projekt dem anderen gleicht, und wir sind bestrebt, auf Ihre individuellen Anforderungen einzugehen.</p>
+    <?= AboutTeamSection::render(
+        'Von bescheidenen Anfängen zu landesweiten Umzügen — Eine Geschichte über Service, Wachstum und Hingabe.',
+        [
+            'Was als kleines lokales Unternehmen mit einem einzigen LKW und einem großen Traum begann, ist zu einem vertrauenswürdigen Umzugspartner für Tausende von Menschen im ganzen Land geworden. Unsere Geschichte ist verwurzelt in Zuverlässigkeit, Fürsorge und der Leidenschaft, Menschen beim Neuanfang zu helfen. Schon am ersten Tag haben wir uns zum Ziel gesetzt, die Art und Weise zu verändern, wie Menschen Umzüge erleben. Wir verstehen, dass ein Umzug nicht nur der Transport von Gütern ist - sondern auch Menschen dabei zu helfen, in neue Lebenskapitel überzutreten, ohne Stress.',
+            'Durch unseren Fokus auf faire Preise, qualifizierte Fachkräfte und unübertroffenen Kundenservice haben wir uns einen Ruf für konsistente und qualitativ hochwertige Dienstleistungen aufgebaut. Ob es sich um einen lokalen Umzug oder eine lange Reise handelt, wir bringen das gleiche Maß an Engagement für jede Box, jeden Kilometer, jedes Mal mit.',
+            'Wir sind mit unseren Kunden gewachsen - haben unsere Flotte erweitert, die Technologie verbessert und ein Team von Umzugshelfern ausgebildet, denen Ihre Sachen genauso am Herzen liegen wie Ihnen. Und das ist erst der Anfang. Ob es sich um einen lokalen Umzug oder eine lange Reise handelt, wir bringen das gleiche Maß an Engagement für jede Box, jeden Kilometer, jedes Mal mit.'
+        ],
+        'Dienstleistungen',
+        '/services/',
+        'Unsere fleißigen Umzugshelfer',
+        [
+            [
+                'name' => 'Ioan Carter',
+                'position' => 'Leitender Umzugshelfer',
+                'image' => '/assets/images/about/person1.jpg',
+                'image_alt' => 'Ioan Carter - Leitender Umzugshelfer'
+            ],
+            [
+                'name' => 'Mike Dawson',
+                'position' => 'Spezialist für Verpackung',
+                'image' => '/assets/images/about/person2.jpg',
+                'image_alt' => 'Mike Dawson - Spezialist für Verpackung'
+            ],
+            [
+                'name' => 'Rachel Lee',
+                'position' => 'Logistikkoordinatorin',
+                'image' => '/assets/images/about/person3.jpg',
+                'image_alt' => 'Rachel Lee - Logistikkoordinatorin'
+            ]
+        ],
+        [
+            'section_class' => 'about-team-section'
+        ]
+    ); ?>
 
-                    <p>Unsere langjährige Erfahrung in der Umzugs- und Transportbranche ist ein solides Fundament für unsere Arbeit. Wir haben unzählige Umzüge, Transporte und Logistikprojekte erfolgreich durchgeführt, und jedes davon hat dazu beigetragen, unser Fachwissen und unsere Fähigkeiten zu verfeinern.</p>
-
-                    <p>Was uns auszeichnet, ist unsere Vielseitigkeit. Unser Leistungsspektrum erstreckt sich von Privatumzügen über Firmenumzüge bis hin zu Spezialtransporten. Egal, ob Sie umziehen, Waren transportieren oder eine komplette Logistiklösung benötigen - wir sind in der Lage, Projekte jeder Größe und Komplexität anzugehen.</p>
-
-                    <p>Vertrauen ist ein zentraler Wert in unserer Arbeit. Unsere Kunden verlassen sich darauf, dass wir unsere Versprechen halten und pünktlich und zuverlässig liefern. Wir verstehen, dass Vertrauen durch erstklassigen Service und verlässliche Ergebnisse aufgebaut wird.</p>
-
-                    <p>Besonders stolz sind wir auf unsere Empathie und Fürsorge. Bei sensiblen Umzügen, wie beispielsweise Seniorenumzügen, wissen wir, dass es um mehr als nur das physische Bewegen von Gegenständen geht. Wir setzen uns dafür ein, den Übergang so sanft wie möglich zu gestalten.</p>
-
-                    <p>Unsere Verantwortung gegenüber der Umwelt ist uns wichtig. Wir suchen kontinuierlich nach umweltfreundlichen Praktiken und nachhaltigen Lösungen, um unseren ökologischen Fußabdruck zu minimieren.</p>
-
-                    <p>Innovation treibt uns an. Wir investieren in moderne Technologien und Arbeitsweisen, um sicherzustellen, dass wir stets auf dem neuesten Stand sind und unseren Kunden die besten Lösungen bieten können.</p>
-
-                    <p>Unser Team ist stolz auf seinen hervorragenden Kundenservice. Wir sind immer bereit, auf Fragen und Anliegen einzugehen und sicherzustellen, dass jeder Kunde während des gesamten Projekts gut betreut wird.</p>
-
-                    <p>Warum also MUT Umzüge & Transport? Weil wir nicht nur Gegenstände bewegen, sondern auch Veränderungen erleichtern. Wir sind bereit, uns Ihren Herausforderungen zu stellen und sicherzustellen, dass Ihr Umzug oder Transport ein Erfolg wird. Ihr Vertrauen ist unsere Motivation, und Ihre Zufriedenheit ist unser Ziel. Willkommen bei MUT Umzüge & Transport - Ihrem Partner für erfolgreiche Veränderungen.</p>
-                </div>
-
-                <div class="about-page-features">
-                    <div class="feature-item">
-                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/experience.svg'); ?><h4 class="feature-title"><strong>Langjährige Erfahrung:</strong></h4></div>
-                        
-                        <p class="feature-description">Mit einer tief verwurzelten Erfahrung in der Umzugs- und Transportbranche sind wir stolz darauf, auf jahrzehntelange Expertise zurückblicken zu können. Diese Erfahrung ermöglicht es uns, selbst die komplexesten Projekte mit Leichtigkeit zu bewältigen.</p>
-                    </div>
-
-                    <div class="feature-item">
-                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/abordare.svg'); ?><h4 class="feature-title"><strong>Kundenzentrierter Ansatz:</strong></h4></div>
-                        <p class="feature-description">Wir verrichten unser Arbeit so, das es für unsere Kunden angenehm und unkompliziert bleibt. Bei Fragen stehen wir Ihnen immer zur Verfügung</p>
-                    </div>
-
-                    <div class="feature-item">
-                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/service.svg'); ?><h4 class="feature-title"><strong>Vollständiger Service:</strong></h4></div>
-                        <p class="feature-description">Von der Planung bis zur Lieferung bieten wir umfassende Dienstleistungen, die alle Aspekte Ihres Projekts abdecken. Unser Full-Service-Ansatz sorgt für Komfort und Effizienz, unabhängig von der Größe oder Komplexität des Auftrags.</p>
-                    </div>
-
-                    <div class="feature-item">
-                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/fursoge.svg'); ?><h4 class="feature-title"><strong>Fürsorge und Sorgfalt:</strong></h4></div>
-                        <p class="feature-description">Jeder Auftrag wird von uns mit größter Sorgfalt und Verantwortungsbewusstsein ausgeführt. Wir achten auf jedes Detail, um höchste Qualität und Sicherheit in allen Prozessen zu gewährleisten.</p>
-                    </div>
-
-                    <div class="feature-item">
-                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/inovation.svg'); ?><h4 class="feature-title"><strong>Innovation und Nachhaltigkeit:</strong></h4></div>
-                        <p class="feature-description">Wir investieren kontinuierlich in moderne Technologie und umweltfreundliche Praktiken, um sicherzustellen, dass wir stets auf dem neuesten Stand sind und gleichzeitig unsere Verantwortung für die Umwelt wahrnehmen.</p>
-                    </div>
-
-                    <div class="feature-item">
-                        <div class="feature-icon"><?= Image::render('/assets/images/about/svg/vertrauen.svg'); ?><h4 class="feature-title"><strong>Vertrauen und Zuverlässigkeit:</strong></h4></div>
-                        <p class="feature-description">Auf uns ist Verlass: Wir halten Zusagen ein, arbeiten transparent und stehen für eine verlässliche Kommunikation sowie termingerechte Ausführung.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    
 </main>
 
 <?php
