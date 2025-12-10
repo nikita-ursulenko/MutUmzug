@@ -141,11 +141,6 @@ require_once $rootDir . '/Layout/header.php';
         'Kontaktieren Sie uns',
         'Senden Sie uns Ihre Anfrage – wir melden uns zeitnah zurück und besprechen alle Details zu Ihrem Umzug.',
         [
-            'address' => 'Chisinau, Republic of Moldova',
-            'phone' => '061 123 456',
-            'email' => 'example123@gmail.com'
-        ],
-        [
             'section_class' => 'contact-form-section'
         ]
     );

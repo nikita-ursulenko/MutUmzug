@@ -5,6 +5,7 @@
  * Загружает конфигурации из JSON файлов:
  * - config/pages/{path}/meta.json - мета-теги
  * - config/pages/{path}/images.json - alt-тексты для изображений
+ * - config/contacts.json - контактная информация
  */
 
 class ConfigLoader {
@@ -388,6 +389,79 @@ class ConfigLoader {
             return '/';
         }
         return '/' . $path . '/';
+    }
+    
+    /**
+     * Загружает контактную информацию
+     * 
+     * @param string $componentName Имя компонента (например, 'ContactForm')
+     * @return array|null Массив с контактами или null
+     */
+    public static function loadContacts($componentName = 'ContactForm') {
+        $jsonPath = __DIR__ . '/contacts.json';
+        if (file_exists($jsonPath)) {
+            $data = json_decode(file_get_contents($jsonPath), true);
+            if ($data !== null && is_array($data) && isset($data[$componentName])) {
+                return $data[$componentName];
+            }
+        }
+        
+        // Возвращаем дефолтные значения
+        return [
+            'contact_info' => [
+                'address' => '',
+                'phone' => '',
+                'email' => ''
+            ],
+            'social_links' => [
+                'facebook' => '',
+                'twitter' => '',
+                'linkedin' => ''
+            ]
+        ];
+    }
+    
+    /**
+     * Сохраняет контактную информацию
+     * 
+     * @param string $componentName Имя компонента
+     * @param array $data Массив с контактами
+     * @return bool Успех операции
+     */
+    public static function saveContacts($componentName, $data) {
+        $jsonPath = __DIR__ . '/contacts.json';
+        
+        // Загружаем существующие данные
+        $allData = [];
+        if (file_exists($jsonPath)) {
+            $existing = json_decode(file_get_contents($jsonPath), true);
+            if ($existing !== null && is_array($existing)) {
+                $allData = $existing;
+            }
+        }
+        
+        // Обновляем данные для конкретного компонента
+        $allData[$componentName] = $data;
+        
+        // Сохраняем
+        $jsonContent = json_encode($allData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return file_put_contents($jsonPath, $jsonContent) !== false;
+    }
+    
+    /**
+     * Получает список всех компонентов с контактами
+     * 
+     * @return array Массив имен компонентов
+     */
+    public static function getAllContactComponents() {
+        $jsonPath = __DIR__ . '/contacts.json';
+        if (file_exists($jsonPath)) {
+            $data = json_decode(file_get_contents($jsonPath), true);
+            if ($data !== null && is_array($data)) {
+                return array_keys($data);
+            }
+        }
+        return [];
     }
 }
 

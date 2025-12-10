@@ -217,7 +217,9 @@ require_once __DIR__ . '/../config/ConfigLoader.php';
 
 $action = $_GET['action'] ?? 'list';
 $showPages = isset($_GET['pages']) || $action === 'pages';
+$showContacts = isset($_GET['contacts']) || $action === 'contacts';
 $pagePath = $_GET['page'] ?? '';
+$componentName = isset($_GET['component']) ? $_GET['component'] : '';
 
 // Валидация пути страницы (защита от path traversal)
 if (!empty($pagePath) && !SecurityHelper::validatePagePath($pagePath)) {
@@ -357,6 +359,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
     }
 }
 
+// Обработка сохранения контактов
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_contacts'])) {
+    // CSRF защита
+    if (!isset($_POST['csrf_token']) || !SecurityHelper::validateCSRFToken($_POST['csrf_token'])) {
+        $message = "❌ Ошибка безопасности (CSRF токен неверен)";
+        SecurityHelper::logAction('CSRF_FAILED', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    } else {
+        $component = $_POST['component_name'] ?? 'ContactForm';
+        
+        // Валидация имени компонента
+        if (!preg_match('/^[a-zA-Z0-9_]+$/', $component)) {
+            $message = "❌ Некорректное имя компонента";
+        } else {
+            // Разные структуры данных для разных компонентов
+            if ($component === 'OneServiceContact') {
+                $data = [
+                    'contact_info' => [
+                        'phone' => trim($_POST['phone'] ?? ''),
+                        'email' => trim($_POST['email'] ?? '')
+                    ],
+                    'service_info' => [
+                        'contact_title' => trim($_POST['contact_title'] ?? ''),
+                        'address_title' => trim($_POST['address_title'] ?? ''),
+                        'address' => trim($_POST['address'] ?? ''),
+                        'hours' => trim($_POST['hours'] ?? '')
+                    ]
+                ];
+            } else {
+                // ContactForm и другие компоненты по умолчанию
+                $data = [
+                    'contact_info' => [
+                        'address' => trim($_POST['address'] ?? ''),
+                        'phone' => trim($_POST['phone'] ?? ''),
+                        'email' => trim($_POST['email'] ?? '')
+                    ],
+                    'social_links' => [
+                        'facebook' => trim($_POST['facebook'] ?? ''),
+                        'twitter' => trim($_POST['twitter'] ?? ''),
+                        'linkedin' => trim($_POST['linkedin'] ?? '')
+                    ]
+                ];
+            }
+            
+            if (ConfigLoader::saveContacts($component, $data)) {
+                SecurityHelper::logAction('SAVE_CONTACTS', "Component: {$component}");
+                header('Location: ?action=contacts&component=' . urlencode($component) . '&saved=1');
+                exit;
+            } else {
+                $message = "❌ Ошибка при сохранении. Проверьте права на запись в config/contacts.json";
+                SecurityHelper::logAction('SAVE_CONTACTS_FAILED', "Component: {$component}");
+            }
+        }
+    }
+}
+
 // Обработка сохранения изображений
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_images'])) {
     // CSRF защита
@@ -403,156 +460,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_images'])) {
 $pages = ConfigLoader::getAllPages();
 
 // Функция для проверки наличия активной страницы в дереве
-function hasActivePage($arr, $currentPath) {
-    foreach ($arr as $v) {
-        if (is_string($v) && $v === $currentPath) {
-            return true;
-        } elseif (is_array($v) && hasActivePage($v, $currentPath)) {
-            return true;
-        }
-    }
-    return false;
-}
-
-// Функция для группировки страниц по директориям
-function buildPageTree($pages) {
-    $tree = [];
-    $priorityPages = ['/', '/ueber-uns/']; // Страницы, которые должны быть вверху
-    
-    // Сначала добавляем приоритетные страницы
-    foreach ($priorityPages as $priorityPage) {
-        if (in_array($priorityPage, $pages)) {
-            $trimmed = trim($priorityPage, '/');
-            if (empty($trimmed)) {
-                $tree['/'] = '/';
-            } else {
-                $tree[$trimmed] = $priorityPage;
-            }
-        }
-    }
-    
-    // Затем добавляем остальные страницы
-    foreach ($pages as $page) {
-        // Пропускаем уже добавленные приоритетные страницы
-        if (in_array($page, $priorityPages)) {
-            continue;
-        }
-        
-        $trimmed = trim($page, '/');
-        if (empty($trimmed)) {
-            continue; // Главная уже добавлена
-        }
-        
-        $parts = explode('/', $trimmed);
-        $current = &$tree;
-        
-        foreach ($parts as $i => $part) {
-            $isLast = ($i === count($parts) - 1);
-            
-            if ($isLast) {
-                // Это конечная страница
-                $current[$part] = $page;
-            } else {
-                // Это директория
-                if (!isset($current[$part])) {
-                    $current[$part] = [];
-                } else if (!is_array($current[$part])) {
-                    // Если это была страница, превращаем в массив
-                    $oldValue = $current[$part];
-                    $current[$part] = [];
-                    $current[$part][basename($oldValue)] = $oldValue;
-                }
-                $current = &$current[$part];
-            }
-        }
-    }
-    
-    return $tree;
-}
-
-// Функция для получения приоритета элемента (для сортировки)
-function getElementPriority($key, $value) {
-    // Главная страница - приоритет 0
-    if ($key === '/' || $value === '/') return 0;
-    // О нас - приоритет 1
-    if ($key === 'ueber-uns' || $value === '/ueber-uns/') return 1;
-    // Директории идут после основных страниц - приоритет 10
-    if (is_array($value)) return 10;
-    // Остальные страницы - приоритет 100
-    return 100;
-}
-
-// Функция для рендеринга дерева страниц
-function renderTree($tree, $currentPath = '', $level = 0) {
-    // Сортируем элементы: сначала главная, контакт, о нас, потом директории, потом остальные
-    uksort($tree, function($a, $b) use ($tree) {
-        $priorityA = getElementPriority($a, $tree[$a]);
-        $priorityB = getElementPriority($b, $tree[$b]);
-        if ($priorityA !== $priorityB) {
-            return $priorityA - $priorityB;
-        }
-        // Если приоритет одинаковый, сортируем по алфавиту
-        return strcasecmp($a, $b);
-    });
-    
-    foreach ($tree as $key => $value) {
-        if (is_array($value)) {
-            // Это директория
-            $folderId = 'folder_' . md5($key . $level . serialize($value));
-            $isExpanded = hasActivePage($value, $currentPath);
-            $displayName = ucfirst(str_replace('-', ' ', $key));
-            ?>
-            <div class="tree-item">
-                <div class="tree-folder <?= $isExpanded ? 'expanded active' : '' ?>" onclick="toggleFolder('<?= $folderId ?>')" data-folder="<?= $folderId ?>">
-                    <span class="tree-icon">▶</span>
-                    <span><?= htmlspecialchars($displayName) ?></span>
-                </div>
-                <div class="tree-children" id="<?= $folderId ?>" style="<?= $isExpanded ? 'max-height: 2000px;' : '' ?>">
-                    <?php renderTree($value, $currentPath, $level + 1); ?>
-                </div>
-            </div>
-            <?php
-        } else {
-            // Это страница
-            $pagePath = is_string($value) ? $value : ($key === '/' ? '/' : '/' . $key . '/');
-            $isActive = ($currentPath === $pagePath);
-            
-            // Формируем красивое имя
-            $displayNameMap = [
-                '/' => 'Главная',
-                'ueber-uns' => 'О нас'
-            ];
-            
-            if (isset($displayNameMap[$key])) {
-                $displayName = $displayNameMap[$key];
-            } elseif ($key === '/') {
-                $displayName = 'Главная';
-            } else {
-                $name = basename(trim($pagePath, '/'));
-                $displayName = ucfirst(str_replace(['-', '_'], ' ', $name));
-            }
-            ?>
-            <div class="tree-item">
-                <a href="?action=edit&page=<?= urlencode($pagePath) ?>" class="tree-link">
-                    <div class="tree-page <?= $isActive ? 'active' : '' ?>">
-                        <span class="tree-icon">📄</span>
-                        <span><?= htmlspecialchars($displayName) ?></span>
-                    </div>
-                </a>
-            </div>
-            <?php
-        }
-    }
-}
-
-$pageTree = buildPageTree($pages);
 ?>
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Config Admin</title>
+    <title>Admin Panel</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
@@ -671,106 +585,6 @@ $pageTree = buildPageTree($pages);
         }
         .sidebar-nav-icon {
             font-size: 1.25rem;
-        }
-        .page-tree { 
-            padding: 0.75rem; 
-            flex: 1;
-            background: #ffffff;
-        }
-        .tree-item { 
-            position: relative; 
-        }
-        .tree-folder, .tree-page { 
-            display: flex; 
-            align-items: center; 
-            padding: 0.75rem 1rem; 
-            cursor: pointer; 
-            transition: all 0.2s ease; 
-            color: #495057; 
-            font-size: 0.95rem; 
-            border-radius: 8px; 
-            margin: 4px 0;
-            border: 1px solid transparent;
-        }
-        .tree-folder { 
-            font-weight: 600; 
-            color: #667eea; 
-            padding-left: 1rem;
-            background: #f8f9fa;
-            border: 1px solid #e9ecef;
-        }
-        .tree-folder:hover { 
-            background: #e9ecef;
-            border-color: #667eea;
-            transform: translateX(4px);
-            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.15);
-        }
-        .tree-page { 
-            font-weight: 400; 
-            padding-left: 2.5rem;
-            background: white;
-        }
-        .tree-page:hover { 
-            background: #f0f4ff;
-            border-color: #cbd5e0;
-            transform: translateX(4px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .tree-page.active { 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-color: #5568d3;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-        .tree-page.active:hover { 
-            background: linear-gradient(135deg, #5568d3 0%, #653a8f 100%);
-        }
-        .tree-folder.active { 
-            background: #e7f0ff;
-            border-color: #667eea;
-        }
-        .tree-icon { 
-            width: 18px; 
-            height: 18px; 
-            margin-right: 0.75rem; 
-            display: inline-flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 0.75rem; 
-            transition: transform 0.3s ease; 
-            flex-shrink: 0; 
-        }
-        .tree-folder .tree-icon { 
-            color: #667eea; 
-            font-weight: bold; 
-        }
-        .tree-folder.expanded .tree-icon { 
-            transform: rotate(90deg); 
-        }
-        .tree-page .tree-icon { 
-            color: #6c757d; 
-        }
-        .tree-page.active .tree-icon {
-            color: white;
-        }
-        .tree-children { 
-            max-height: 0; 
-            overflow: hidden; 
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            background: rgba(255,255,255,0.4);
-        }
-        .tree-folder.expanded + .tree-children { 
-            max-height: 2000px; 
-        }
-        .tree-link { 
-            text-decoration: none; 
-            color: inherit; 
-            display: flex; 
-            align-items: center; 
-            width: 100%; 
-        }
-        .tree-link:hover { 
-            text-decoration: none; 
         }
         .main-content { 
             flex: 1; 
@@ -1055,11 +869,6 @@ $pageTree = buildPageTree($pages);
             button {
                 width: 100%;
                 padding: 0.875rem;
-            }
-            .tree-folder,
-            .tree-page {
-                padding: 0.625rem 1rem;
-                font-size: 0.9rem;
             }
             .image-row {
                 padding: 1rem;
@@ -1467,25 +1276,29 @@ $pageTree = buildPageTree($pages);
 <body>
     <div class="container">
         <header>
-            <h1>⚙️ Config Admin</h1>
+            <h1 style="display: flex; align-items: center; gap: 0.75rem;">
+                <img src="/assets/images/develop.svg" alt="Sykors Media" style="width: 24px; height: 24px;">
+                Admin Panel
+            </h1>
             <a href="?logout=1" style="color: white; text-decoration: none;">Выход</a>
         </header>
         <div class="content">
             <div class="sidebar">
                 <div class="sidebar-header">
                     <div class="sidebar-nav">
-                        <a href="?" class="sidebar-nav-button <?= (!$showPages && empty($pagePath)) ? 'active' : '' ?>">
+                        <a href="?" class="sidebar-nav-button <?= (!$showPages && !$showContacts && empty($pagePath)) ? 'active' : '' ?>">
                             <span class="sidebar-nav-icon">🏠</span>
-                            <span>Админ панель</span>
+                            <span>Dashboard</span>
                         </a>
                         <a href="?action=pages" class="sidebar-nav-button <?= ($showPages && empty($pagePath)) ? 'active' : '' ?>">
                             <span class="sidebar-nav-icon">📁</span>
-                            <span>Страницы</span>
+                            <span>Meta pages</span>
+                        </a>
+                        <a href="?action=contacts" class="sidebar-nav-button <?= ($showContacts) ? 'active' : '' ?>">
+                            <span class="sidebar-nav-icon">📞</span>
+                            <span>Kontakt</span>
                         </a>
                     </div>
-                </div>
-                <div class="page-tree">
-                    <?php renderTree($pageTree, $pagePath); ?>
                 </div>
             </div>
             <div class="main-content">
@@ -1639,6 +1452,276 @@ $pageTree = buildPageTree($pages);
                         }
                     });
                     </script>
+                <?php elseif ($showContacts && !empty($componentName)): ?>
+                    <?php
+                    // Форма редактирования выбранного компонента
+                    $contactData = ConfigLoader::loadContacts($componentName);
+                    $contactInfo = $contactData['contact_info'] ?? [];
+                    $socialLinks = $contactData['social_links'] ?? [];
+                    $serviceInfo = $contactData['service_info'] ?? [];
+                    $isOneServiceContact = ($componentName === 'OneServiceContact');
+                    ?>
+                    <div class="contacts-edit-view">
+                        <h2 style="margin-bottom: 2rem; color: #212529; font-size: 2rem; font-weight: 700;">📞 Контакты</h2>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <a href="?action=contacts" style="color: #667eea; text-decoration: none; font-weight: 600;">← Назад к списку</a>
+                        </div>
+                        
+                        <form method="POST" style="background: #f8f9fa; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                            <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
+                            <input type="hidden" name="component_name" value="<?= htmlspecialchars($componentName) ?>">
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <h3 style="margin-bottom: 1rem; color: #212529; font-size: 1.25rem; font-weight: 700;">
+                                    Компонент: <span style="color: #667eea;"><?= htmlspecialchars($componentName) ?></span>
+                                </h3>
+                            </div>
+                            
+                            <?php if ($isOneServiceContact): ?>
+                                <!-- Форма для OneServiceContact -->
+                                <div style="margin-bottom: 2.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">
+                                        Синяя карточка (Контакты)
+                                    </h3>
+                                    
+                                    <div style="display: grid; gap: 1.5rem;">
+                                        <div>
+                                            <label for="contact_title" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Заголовок:</label>
+                                            <input type="text" id="contact_title" name="contact_title" value="<?= htmlspecialchars($serviceInfo['contact_title'] ?? '') ?>" 
+                                                   placeholder="Kontaktieren Sie uns:" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="phone" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Телефон:</label>
+                                            <input type="text" id="phone" name="phone" value="<?= htmlspecialchars($contactInfo['phone'] ?? '') ?>" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Email:</label>
+                                            <input type="email" id="email" name="email" value="<?= htmlspecialchars($contactInfo['email'] ?? '') ?>" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 2.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">
+                                        Белая карточка (Адрес)
+                                    </h3>
+                                    
+                                    <div style="display: grid; gap: 1.5rem;">
+                                        <div>
+                                            <label for="address_title" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Заголовок:</label>
+                                            <input type="text" id="address_title" name="address_title" value="<?= htmlspecialchars($serviceInfo['address_title'] ?? '') ?>" 
+                                                   placeholder="Büroadresse" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="address" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Адрес:</label>
+                                            <input type="text" id="address" name="address" value="<?= htmlspecialchars($serviceInfo['address'] ?? '') ?>" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="hours" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Рабочие часы:</label>
+                                            <input type="text" id="hours" name="hours" value="<?= htmlspecialchars($serviceInfo['hours'] ?? '') ?>" 
+                                                   placeholder="Verfügbar: 9:00 – 19:00 (Montag– Samstag)" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php else: ?>
+                                <!-- Форма для ContactForm и других компонентов -->
+                                <div style="margin-bottom: 2.5rem;">
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">
+                                        Контактная информация
+                                    </h3>
+                                    
+                                    <div style="display: grid; gap: 1.5rem;">
+                                        <div>
+                                            <label for="address" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Адрес:</label>
+                                            <input type="text" id="address" name="address" value="<?= htmlspecialchars($contactInfo['address'] ?? '') ?>" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="phone" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Телефон:</label>
+                                            <input type="text" id="phone" name="phone" value="<?= htmlspecialchars($contactInfo['phone'] ?? '') ?>" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Email:</label>
+                                            <input type="email" id="email" name="email" value="<?= htmlspecialchars($contactInfo['email'] ?? '') ?>" 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">
+                                        Социальные сети
+                                    </h3>
+                                    
+                                    <div style="display: grid; gap: 1.5rem;">
+                                        <div>
+                                            <label for="facebook" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Facebook URL:</label>
+                                            <input type="url" id="facebook" name="facebook" value="<?= htmlspecialchars($socialLinks['facebook'] ?? '') ?>" 
+                                                   placeholder="https://facebook.com/..." 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="twitter" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Twitter URL:</label>
+                                            <input type="url" id="twitter" name="twitter" value="<?= htmlspecialchars($socialLinks['twitter'] ?? '') ?>" 
+                                                   placeholder="https://twitter.com/..." 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="linkedin" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">LinkedIn URL:</label>
+                                            <input type="url" id="linkedin" name="linkedin" value="<?= htmlspecialchars($socialLinks['linkedin'] ?? '') ?>" 
+                                                   placeholder="https://linkedin.com/..." 
+                                                   style="width: 100%; padding: 0.875rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" 
+                                                   onfocus="this.style.borderColor='#667eea'" 
+                                                   onblur="this.style.borderColor='#dee2e6'">
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            
+                            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                <button type="submit" name="save_contacts" 
+                                        style="padding: 0.875rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);"
+                                        onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(102, 126, 234, 0.4)'"
+                                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(102, 126, 234, 0.3)'">
+                                    💾 Сохранить
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                <?php elseif ($showContacts): ?>
+                    <?php
+                    // Список компонентов с контактами
+                    $components = ConfigLoader::getAllContactComponents();
+                    if (empty($components)) {
+                        $components = ['ContactForm']; // По умолчанию
+                    }
+                    
+                    // Собираем информацию о компонентах
+                    $componentsInfo = [];
+                    $contactsFile = __DIR__ . '/../config/contacts.json';
+                    $lastModified = file_exists($contactsFile) ? filemtime($contactsFile) : null;
+                    
+                    foreach ($components as $comp) {
+                        $contactData = ConfigLoader::loadContacts($comp);
+                        $hasContactInfo = false;
+                        $hasSocialLinks = false;
+                        
+                        if ($comp === 'OneServiceContact') {
+                            // Для OneServiceContact проверяем другую структуру
+                            $hasContactInfo = !empty($contactData['contact_info']) && 
+                                             (!empty($contactData['contact_info']['phone']) || 
+                                              !empty($contactData['contact_info']['email']));
+                            $hasSocialLinks = !empty($contactData['service_info']) && 
+                                             (!empty($contactData['service_info']['address']) || 
+                                              !empty($contactData['service_info']['hours']));
+                        } else {
+                            // Для ContactForm и других
+                            $hasContactInfo = !empty($contactData['contact_info']) && 
+                                             (!empty($contactData['contact_info']['address']) || 
+                                              !empty($contactData['contact_info']['phone']) || 
+                                              !empty($contactData['contact_info']['email']));
+                            $hasSocialLinks = !empty($contactData['social_links']) && 
+                                             (!empty($contactData['social_links']['facebook']) || 
+                                              !empty($contactData['social_links']['twitter']) || 
+                                              !empty($contactData['social_links']['linkedin']));
+                        }
+                        
+                        $componentsInfo[] = [
+                            'name' => $comp,
+                            'hasContactInfo' => $hasContactInfo,
+                            'hasSocialLinks' => $hasSocialLinks,
+                            'lastModified' => $lastModified
+                        ];
+                    }
+                    ?>
+                    <div class="contacts-list-view">
+                        <h2 style="margin-bottom: 2rem; color: #212529; font-size: 2rem; font-weight: 700;">📞 Контакты</h2>
+                        
+                        <!-- Список компонентов -->
+                        <div class="pages-grid" style="margin-top: 2rem;">
+                            <?php foreach ($componentsInfo as $compInfo): ?>
+                                <div class="page-card">
+                                    <div class="page-card-header">
+                                        <h3 class="page-card-title">
+                                            <?= htmlspecialchars($compInfo['name']) ?>
+                                        </h3>
+                                    </div>
+                                    <div class="page-card-body">
+                                        <div class="page-card-badges">
+                                            <?php if ($compInfo['hasContactInfo']): ?>
+                                                <span class="page-badge badge-success">✓ Контакты</span>
+                                            <?php else: ?>
+                                                <span class="page-badge badge-warning">⚠ Без контактов</span>
+                                            <?php endif; ?>
+                                            
+                                            <?php if ($compInfo['name'] === 'OneServiceContact'): ?>
+                                                <?php if ($compInfo['hasSocialLinks']): ?>
+                                                    <span class="page-badge badge-info">📍 Адрес</span>
+                                                <?php else: ?>
+                                                    <span class="page-badge badge-secondary">📍 Нет адреса</span>
+                                                <?php endif; ?>
+                                            <?php else: ?>
+                                                <?php if ($compInfo['hasSocialLinks']): ?>
+                                                    <span class="page-badge badge-info">🔗 Соц. сети</span>
+                                                <?php else: ?>
+                                                    <span class="page-badge badge-secondary">🔗 Нет соц. сетей</span>
+                                                <?php endif; ?>
+                                            <?php endif; ?>
+                                        </div>
+                                        
+                                        <?php if ($compInfo['lastModified']): ?>
+                                            <div class="page-card-date">
+                                                <small>Обновлено: <?= date('d.m.Y H:i', $compInfo['lastModified']) ?></small>
+                                            </div>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="page-card-footer">
+                                        <a href="?action=contacts&component=<?= urlencode($compInfo['name']) ?>" class="page-card-button">
+                                            Изменить →
+                                        </a>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
                 <?php elseif ($action === 'list' || empty($pagePath)): ?>
                     <?php
                     // Собираем статистику для dashboard
@@ -1805,6 +1888,10 @@ $pageTree = buildPageTree($pages);
                     ?>
                     
                     <h2>Редактирование: <?= htmlspecialchars($pagePath) ?></h2>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <a href="?action=pages" style="color: #667eea; text-decoration: none; font-weight: 600;">← Назад к списку</a>
+                    </div>
                     
                     <div class="tabs">
                         <a href="?action=edit&page=<?= urlencode($pagePath) ?>&tab=meta" class="<?= $tab === 'meta' ? 'active' : '' ?>">
@@ -2047,37 +2134,6 @@ $pageTree = buildPageTree($pages);
         </div>
     </div>
     <script>
-        function toggleFolder(folderId) {
-            const folder = document.querySelector(`[data-folder="${folderId}"]`);
-            const children = document.getElementById(folderId);
-            
-            if (folder.classList.contains('expanded')) {
-                folder.classList.remove('expanded');
-                children.style.maxHeight = '0';
-            } else {
-                folder.classList.add('expanded');
-                children.style.maxHeight = children.scrollHeight + 'px';
-            }
-        }
-        
-        // Автоматически открываем директории с активной страницей
-        document.addEventListener('DOMContentLoaded', function() {
-            const activePage = document.querySelector('.tree-page.active');
-            if (activePage) {
-                let parent = activePage.closest('.tree-children');
-                while (parent) {
-                    parent.style.maxHeight = parent.scrollHeight + 'px';
-                    const folder = parent.previousElementSibling;
-                    if (folder && folder.classList.contains('tree-folder')) {
-                        folder.classList.add('expanded');
-                    }
-                    parent = parent.parentElement.closest('.tree-children');
-                }
-            }
-            
-            // Разворачиваем все папки при загрузке (опционально)
-            // document.querySelectorAll('.tree-folder').forEach(f => f.classList.add('expanded'));
-        });
     </script>
 </body>
 </html>

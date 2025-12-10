@@ -10,6 +10,7 @@ require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/UmzugContentSection.php';
 require_once $rootDir . '/components/OtherServicesSection.php';
 require_once $rootDir . '/components/ContactForm.php';
+require_once $rootDir . '/components/OneServiceContact.php';
 
 // Мета-теги автоматически загружаются из config/pages/lagerhaus/umzug/meta.json
 
@@ -154,31 +155,7 @@ require_once $rootDir . '/Layout/header.php';
                 </div>
 
                 <!-- Contact info -->
-                <div class="umzug-info-block umzug-contact-block">
-                    <div class="umzug-contact-wrapper">
-                        <div class="umzug-contact-card umzug-contact-card-blue">
-                            <div class="umzug-contact-icon-wrapper">
-                                <?= Image::render('/assets/images/lagerhouse/umzug/call.svg', 'Kontakt Icon', ['class' => 'umzug-contact-icon']); ?>
-                            </div>
-                            <div class="umzug-contact-content">
-                                <h6 class="umzug-contact-title">Kontaktieren Sie uns:</h6>
-                                <a href="tel:+18005556767" class="umzug-contact-link">+1 (800) 555-6767</a>
-                                <a href="mailto:exemplu@gmail.com" class="umzug-contact-link">exemplu@gmail.com</a>
-                            </div>
-                        </div>
-
-                        <div class="umzug-contact-card umzug-contact-card-white">
-                            <div class="umzug-contact-icon-wrapper umzug-contact-icon-black">
-                                <?= Image::render('/assets/images/lagerhouse/umzug/location.svg', 'Standort Icon', ['class' => 'umzug-contact-icon']); ?>
-                            </div>
-                            <div class="umzug-contact-content">
-                                <h6 class="umzug-contact-title umzug-contact-title-black">Büroadresse</h6>
-                                <p class="umzug-contact-text">1234 Movers Lane, Houston, TX 77001</p>
-                                <p class="umzug-contact-text">Verfügbar: 9:00 – 19:00 (Montag– Samstag)</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?= OneServiceContact::render(['section_class' => 'umzug-contact-block']); ?>
             </div>
         </div>
     </section>
@@ -294,11 +271,6 @@ require_once $rootDir . '/Layout/header.php';
         <?= ContactForm::render(
             'Kontaktieren Sie uns',
             'Senden Sie uns Ihre Anfrage – wir melden uns zeitnah zurück und besprechen alle Details zu Ihrem Umzug.',
-            [
-                'address' => 'Chisinau, Republic of Moldova',
-                'phone' => '061 123 456',
-                'email' => 'example123@gmail.com'
-            ],
             [
                 'section_class' => 'contact-form-section'
             ]

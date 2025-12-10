@@ -1,0 +1,27 @@
+{
+    "ContactForm": {
+        "contact_info": {
+            "address": "Chisinau, Republic of Moldova",
+            "phone": "061 123 456",
+            "email": "example123@gmail.com"
+        },
+        "social_links": {
+            "facebook": "#",
+            "twitter": "#",
+            "linkedin": "#"
+        }
+    },
+    "OneServiceContact": {
+        "contact_info": {
+            "phone": "+1 (800) 555-6767",
+            "email": "exemplu@gmail.com"
+        },
+        "service_info": {
+            "contact_title": "Kontaktieren Sie uns:",
+            "address_title": "Büroadresse",
+            "address": "1234 Movers Lane, Houston, TX 77001",
+            "hours": "Verfügbar: 9:00 – 19:00 (Montag– Samstag)"
+        }
+    }
+}
+
