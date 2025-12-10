@@ -9,6 +9,7 @@ $rootDir = dirname(dirname(__DIR__));
 // Подключаем компоненты
 require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
+require_once $rootDir . '/components/AboutCTASection.php';
 
 // Мета-теги автоматически загружаются из config/meta.php
 
@@ -79,6 +80,16 @@ require_once $rootDir . '/Layout/header.php';
             </div>
         </div>
     </section>
+
+    <?= AboutCTASection::render(
+        'Sparen Sie Zeit – erhalten Sie Ihr Angebot in wenigen Minuten.',
+        'Angebot anfordern',
+        '/kontakt/',
+        '/assets/images/cta.jpg',
+        [
+            'section_class' => 'about-cta-section'
+        ]
+    ); ?>
 
     <section class="about-page-section">
         <div class="container">
