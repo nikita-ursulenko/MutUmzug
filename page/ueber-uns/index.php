@@ -19,11 +19,32 @@ require_once $rootDir . '/Layout/header.php';
 
 <main class="main-content">
     <section class="about-hero-section">
-        <div class="about-hero-background-overlay"></div>
-        <div class="about-hero-wrapper">
-            <div class="about-hero-content">
-                <h1 class="about-hero-title">Über Uns - MUT Umzüge & Transport</h1>
-                <p class="about-hero-description">MUT Umzüge & Transport ist mehr als nur ein Umzugs- und Transportunternehmen. Wir sind Ihre Partner für Veränderungen, Ihre Wegbegleiter für reibungslose Umzüge und effiziente Logistiklösungen. Unsere Geschichte ist geprägt von Engagement, Fachwissen und dem kontinuierlichen Streben nach Exzellenz. Hier ist, was uns auszeichnet:</p>
+        <div class="about-hero-decoration"></div>
+        <div class="about-hero-container container">
+            <div class="about-hero-content-wrapper">
+                <div class="about-hero-badge">
+                    <span>Wer wir sind</span>
+                </div>
+                <h1 class="about-hero-title">Gebaut, um Sie zu bewegen,<br>emotional und effizient</h1>
+            </div>
+            <div class="about-hero-slider-wrapper">
+                <div class="about-hero-slider" id="aboutHeroSlider">
+                    <div class="about-hero-slide">
+                        <div class="about-hero-slide-image" style="background-image: url('/assets/images/about/hero/hero1.jpg');"></div>
+                    </div>
+                    <div class="about-hero-slide">
+                        <div class="about-hero-slide-image" style="background-image: url('/assets/images/about/hero/hero2.jpg');"></div>
+                    </div>
+                    <div class="about-hero-slide">
+                        <div class="about-hero-slide-image" style="background-image: url('/assets/images/about/hero/hero3.jpg');"></div>
+                    </div>
+                    <div class="about-hero-slide">
+                        <div class="about-hero-slide-image" style="background-image: url('/assets/images/about/hero/slide4.jpg');"></div>
+                    </div>
+                    <div class="about-hero-slide">
+                        <div class="about-hero-slide-image" style="background-image: url('/assets/images/about/hero/slide5.jpg');"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

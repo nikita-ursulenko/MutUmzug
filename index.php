@@ -25,11 +25,11 @@ require_once __DIR__ . '/Layout/header.php';
         <div class="hero-container container">
             <div class="hero-content-wrapper ">
                 <div class="hero-badge">
-                    <span>Umzüge in Wiesbaden</span>
+                    <span>Zuverlässige Umzugsunternehmen, im ganzen Land</span>
                 </div>
                 <div class="hero-heading">
                     <div class="hero-heading-inner">
-                        <h1 class="hero-title">Ihr zuverlässiges Umzugsunternehmen <strong>Wiesbaden</strong></h1>
+                        <h1 class="hero-title">Ziehen Sie um,<br>intelligenter,<br>nicht schwerer</h1>
                         <div class="hero-ratings">
                             <?= Image::render('/assets/images/main/svg/myhammer-bewertung.svg', null, ['class' => 'rating-image']); ?>
                             <?= Image::render('/assets/images/main/svg/google-bewertung.svg', null, ['class' => 'rating-image']); ?>
@@ -38,13 +38,13 @@ require_once __DIR__ . '/Layout/header.php';
                 </div>
                 <div class="hero-description-wrapper">
                     <div class="hero-description">
-                        <p>Verlassen Sie sich auf MUT Umzüge & Transport – Ihr erfahrenes Umzugsunternehmen Wiesbaden. Ob Umzug, Möbeltransport oder umfassender Umzugsservice – wir stehen Ihnen bei jedem Schritt zur Seite und sorgen für einen reibungslosen Ablauf.</p>
+                        <p>Erleben Sie stressfreie Umzüge mit effizienten und professionellen Umzugsdienstleistungen, die auf Ihre Bedürfnisse zugeschnitten sind.</p>
                     </div>
                 </div>
                 <div class="hero-cta-wrapper">
-                    <a href="/kontakt/" class="hero-cta-button">JETZT UMZUG PLANEN</a>
+                    <a href="/kontakt/" class="hero-cta-button">Angebot anfordern</a>
                     <a href="/kontakt/" class="hero-secondary-link">
-                        <span>RÜCKRUF ANFORDERN</span>
+                        <span>Umzug jetzt buchen</span>
                         <svg width="17" height="12" viewBox="0 0 17 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0 6H15M15 6L10.5 1.5M15 6L10.5 10.5" stroke="#0E0E0E" stroke-width="1.5"/>
                         </svg>

@@ -165,6 +165,124 @@ require_once __DIR__ . '/../components/Image.php';
                 }, 250);
             });
         })();
+
+        // About Hero Slider - Auto Slide
+        (function() {
+            // Wait for DOM to be fully loaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAutoSlider);
+            } else {
+                initAutoSlider();
+            }
+            
+            function initAutoSlider() {
+                const slider = document.querySelector('#aboutHeroSlider');
+                const slides = document.querySelectorAll('.about-hero-slide');
+                
+                if (!slider || slides.length === 0) return;
+                
+                let currentIndex = 0;
+                const totalSlides = slides.length;
+                let autoSlideInterval = null;
+                const slideInterval = 4000; // 4 seconds
+                
+                // Get gap from slider
+                function getGap() {
+                    const sliderStyle = window.getComputedStyle(slider);
+                    const gapValue = sliderStyle.gap || sliderStyle.columnGap || '18px';
+                    return parseFloat(gapValue) || 18;
+                }
+                
+                // Calculate total width up to a certain index
+                function calculateTranslateX(index) {
+                    let translateX = 0;
+                    const gap = getGap();
+                    
+                    for (let i = 0; i < index && i < slides.length; i++) {
+                        const slide = slides[i];
+                        if (!slide) continue;
+                        
+                        const slideRect = slide.getBoundingClientRect();
+                        const slideWidth = slideRect.width || 0;
+                        
+                        // Fallback to computed style if getBoundingClientRect fails
+                        if (slideWidth === 0) {
+                            const style = window.getComputedStyle(slide);
+                            const width = parseFloat(style.width) || 700;
+                            translateX += width + gap;
+                        } else {
+                            translateX += slideWidth + gap;
+                        }
+                    }
+                    
+                    return -translateX;
+                }
+                
+                // Get maximum scrollable index (show 3 slides at a time on desktop, 1 on mobile)
+                function getMaxIndex() {
+                    if (window.innerWidth <= 544) {
+                        return totalSlides - 1; // Mobile: show 1 slide
+                    } else {
+                        return totalSlides - 3; // Desktop: show 3 slides
+                    }
+                }
+                
+                // Update slider position
+                function updateSlider() {
+                    // Force a reflow to ensure dimensions are correct
+                    void slider.offsetHeight;
+                    
+                    const translateX = calculateTranslateX(currentIndex);
+                    slider.style.transform = `translateX(${translateX}px)`;
+                }
+                
+                // Move to next slide
+                function nextSlide() {
+                    const maxIndex = getMaxIndex();
+                    currentIndex = (currentIndex + 1) % (maxIndex + 1);
+                    updateSlider();
+                }
+                
+                // Start auto slide
+                function startAutoSlide() {
+                    stopAutoSlide(); // Clear any existing interval
+                    autoSlideInterval = setInterval(nextSlide, slideInterval);
+                }
+                
+                // Stop auto slide
+                function stopAutoSlide() {
+                    if (autoSlideInterval) {
+                        clearInterval(autoSlideInterval);
+                        autoSlideInterval = null;
+                    }
+                }
+                
+                // Pause on hover
+                slider.addEventListener('mouseenter', stopAutoSlide);
+                slider.addEventListener('mouseleave', startAutoSlide);
+                
+                // Initialize with a small delay to ensure rendering
+                setTimeout(function() {
+                    updateSlider();
+                    startAutoSlide();
+                }, 500);
+                
+                // Handle window resize
+                let resizeTimer;
+                window.addEventListener('resize', function() {
+                    stopAutoSlide();
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(function() {
+                        const maxIndex = getMaxIndex();
+                        if (currentIndex > maxIndex) {
+                            currentIndex = 0;
+                        }
+                        updateSlider();
+                        startAutoSlide();
+                    }, 250);
+                });
+            }
+        })();
     </script>
 </body>
 </html>
