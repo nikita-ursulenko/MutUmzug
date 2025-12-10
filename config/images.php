@@ -41,6 +41,11 @@ return [
         '/assets/images/about/svg/vertrauen.svg' => 'Vertrauen und Zuverlässigkeit – Transparenz und termingerechte Ausführung',
     ],
 
+    // Страница "Lagerhaus"
+    '/lagerhaus/' => [
+        '/assets/images/lagerhouse/hero.jpg' => 'Lagerhaus Dienstleistungen - MUT Umzüge & Transport',
+    ],
+
     // Общие изображения (используются на всех страницах)
     '*' => [
         '/assets/images/logo-v2.svg' => 'MUT Umzüge & Transport Logo – Umzugsunternehmen Wiesbaden',
