@@ -87,7 +87,8 @@ require_once $rootDir . '/Layout/header.php';
         '/kontakt/',
         '/assets/images/cta.jpg',
         [
-            'section_class' => 'about-cta-section'
+            'section_class' => 'about-cta-section',
+            'background_color' => '#f3f1ef'
         ]
     ); ?>
 

@@ -64,8 +64,6 @@ class ServiceHeroSection {
         
         // Start HTML
         $html = '<section class="' . $escapedSectionClass . '">';
-        $html .= '<div class="service-hero-background" style="background-image: url(\'' . $escapedHeroImage . '\');"></div>';
-        $html .= '<div class="service-hero-overlay"></div>';
         $html .= '<div class="service-hero-container container">';
         
         // Header section

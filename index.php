@@ -259,19 +259,6 @@ require_once __DIR__ . '/Layout/header.php';
     require_once __DIR__ . '/components/ContactForm.php';
     ?>
 
-    <?= ContactForm::render(
-        'Kontaktieren Sie uns',
-        'Senden Sie uns Ihre Anfrage – wir melden uns zeitnah zurück und besprechen alle Details zu Ihrem Umzug.',
-        [
-            'address' => 'Chisinau, Republic of Moldova',
-            'phone' => '061 123 456',
-            'email' => 'example123@gmail.com'
-        ],
-        [
-            'section_class' => 'contact-form-section'
-        ]
-    );
-    ?>
 
     <?= FAQ::render(
         'Häufig gestellte Fragen',
@@ -317,16 +304,29 @@ require_once __DIR__ . '/Layout/header.php';
             [
                 'question' => 'Kann ich meinen Umzug auch ins europäische Ausland buchen?',
                 'answer' => 'MUT Umzüge & Transport bietet einen zuverlässigen europaweiten Umzug-Service. Wir übernehmen die gesamte Organisation und den sicheren Möbeltransport, sodass Ihr Umzug innerhalb Europas stressfrei verläuft.'
-            ]
-        ],
-        [
-            'section_class' => 'faq-section',
-            'badge' => 'Brauchen Sie Hilfe?',
-            'container_class' => 'faq-container container'
-        ]
-    );
-    ?>
+                ]
+            ],
+            [
+                'section_class' => 'faq-section',
+                'badge' => 'Brauchen Sie Hilfe?',
+                'container_class' => 'faq-container container'
+                ]
+            );
+            ?>
 
+            <?= ContactForm::render(
+                'Kontaktieren Sie uns',
+                'Senden Sie uns Ihre Anfrage – wir melden uns zeitnah zurück und besprechen alle Details zu Ihrem Umzug.',
+                [
+                    'address' => 'Chisinau, Republic of Moldova',
+                    'phone' => '061 123 456',
+                    'email' => 'example123@gmail.com'
+                ],
+                [
+                    'section_class' => 'contact-form-section'
+                ]
+            );
+            ?>
 </main>
 
 <?php

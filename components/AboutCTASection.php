@@ -42,6 +42,7 @@ class AboutCTASection {
         
         // Get options
         $sectionClass = !empty($options['section_class']) ? esc_html($options['section_class']) : 'about-cta-section';
+        $backgroundColor = !empty($options['background_color']) ? esc_html($options['background_color']) : '#ffffff';
         
         // Escape text
         $escapedTitle = esc_html($title);
@@ -49,8 +50,11 @@ class AboutCTASection {
         $escapedButtonLink = esc_html($buttonLink);
         $escapedImagePath = esc_html($imagePath);
         
+        // Build style attribute for background color
+        $styleAttr = 'style="background-color: ' . esc_html($backgroundColor) . ';"';
+        
         // Generate HTML
-        $html = '<section class="' . $sectionClass . '">';
+        $html = '<section class="' . $sectionClass . '" ' . $styleAttr . '>';
         $html .= '<div class="about-cta-container container">';
         $html .= '<div class="about-cta-wrapper">';
         
