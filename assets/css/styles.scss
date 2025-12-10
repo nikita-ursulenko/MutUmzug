@@ -10335,3 +10335,524 @@ section {
         line-height: 22px;
     }
 }
+
+/* ========================================
+   Umzug Gallery Section
+   ======================================== */
+
+.umzug-gallery-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    background: #ffffff;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        background: #f3f1ef;
+    }
+}
+
+.umzug-gallery-container {
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.umzug-gallery-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.umzug-gallery-item {
+    flex: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-sizing: border-box;
+    height: 448.23px;
+
+    @media (max-width: $breakpoint-tablet) {
+        height: 400px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        height: 300px;
+        border-radius: 15px;
+    }
+}
+
+.umzug-gallery-item-large {
+    width: 747.05px;
+    flex: 0 0 auto;
+
+    @media (max-width: 1400px) {
+        width: calc(60% - 5px);
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        width: calc(60% - 7.5px);
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+    }
+}
+
+.umzug-gallery-item-small {
+    width: 522.94px;
+    flex: 0 0 auto;
+
+    @media (max-width: 1400px) {
+        width: calc(40% - 5px);
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        width: calc(40% - 7.5px);
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+    }
+}
+
+.umzug-gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+
+    @media (max-width: $breakpoint-mobile) {
+        border-radius: 15px;
+    }
+}
+
+/* ========================================
+   Umzug Info Section
+   ======================================== */
+
+.umzug-info-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 100px 0px;
+    width: 100%;
+    background: #ffffff;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 60px 0px;
+        background: #f3f1ef;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 50px 0px;
+    }
+}
+
+.umzug-info-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0px 40px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0px 20px;
+    }
+}
+
+.umzug-info-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 70px;
+    width: 100%;
+    max-width: 588.8px;
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        max-width: 100%;
+        gap: 60px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 50px;
+    }
+}
+
+.umzug-info-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.umzug-info-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.umzug-info-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 0px 10px;
+    width: 100%;
+    height: auto;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 34px;
+    color: #0e0e0e;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 18px;
+        line-height: 22px;
+        padding: 0px 0px 5px;
+    }
+}
+
+.umzug-included-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 0px 15.01px 20px;
+    gap: 15px;
+    width: 100%;
+    list-style: none;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0px 0px 15px 15px;
+        gap: 14px;
+    }
+}
+
+.umzug-included-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 0px;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        gap: 4px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 4px;
+    }
+}
+
+.umzug-included-title {
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 25px;
+    color: #0e0e0e;
+    display: inline;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 17px;
+        line-height: 24px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 15px;
+        line-height: 21px;
+    }
+}
+
+.umzug-included-text {
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    color: #0e0e0e;
+    display: inline;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 17px;
+        line-height: 24px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 15px;
+        line-height: 21px;
+    }
+}
+
+.umzug-service-areas {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 8px;
+    }
+}
+
+.umzug-service-area-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 24px;
+    background: #ffffff;
+    border-radius: 10px;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 22px;
+    color: #0e0e0e;
+    white-space: nowrap;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 16px;
+        line-height: 20px;
+        padding: 10px 20px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 15px;
+        line-height: 19px;
+        padding: 10px 18px;
+    }
+}
+
+.umzug-contact-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        gap: 15px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+.umzug-contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px;
+    gap: 50px;
+    width: 289.4px;
+    height: auto;
+    min-height: 336.4px;
+    border-radius: 20px;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        width: calc(50% - 7.5px);
+        padding: 35px;
+        gap: 40px;
+        min-height: auto;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+        padding: 30px;
+        gap: 30px;
+        min-height: auto;
+        border-radius: 15px;
+    }
+}
+
+.umzug-contact-card-blue {
+    background: #0170b9;
+}
+
+.umzug-contact-card-white {
+    background: #ffffff;
+}
+
+.umzug-contact-icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    width: 60px;
+    height: 60px;
+    background: #ffffff;
+    border-radius: 100px;
+    flex: none;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+.umzug-contact-icon-black {
+    background: #000000;
+}
+
+.umzug-contact-icon {
+    width: 25px;
+    height: 25px;
+    display: block;
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.umzug-contact-card-blue .umzug-contact-icon-wrapper .umzug-contact-icon {
+    filter: brightness(0);
+}
+
+.umzug-contact-card-white .umzug-contact-icon-black .umzug-contact-icon {
+    filter: brightness(0) invert(1);
+}
+
+.umzug-contact-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.umzug-contact-title {
+    width: 100%;
+    height: auto;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 26px;
+    color: #ffffff;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 20px;
+        line-height: 24px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 18px;
+        line-height: 22px;
+    }
+}
+
+.umzug-contact-title-black {
+    color: #0e0e0e;
+}
+
+.umzug-contact-link {
+    width: 100%;
+    height: auto;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 22px;
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+        opacity: 0.8;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 15px;
+        line-height: 21px;
+    }
+}
+
+.umzug-contact-text {
+    width: 100%;
+    height: auto;
+    font-family: "Inter Tight", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 22px;
+    color: #4a4a4a;
+    margin: 0;
+    box-sizing: border-box;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 15px;
+        line-height: 21px;
+    }
+}

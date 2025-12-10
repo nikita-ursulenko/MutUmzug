@@ -20,9 +20,9 @@ require_once $rootDir . '/Layout/header.php';
     <section class="umzug-hero-section">
         <div class="umzug-hero-container container">
             <div class="umzug-hero-header">
-                <h1 class="umzug-hero-title">Mutări pe distanțe lungi</h1>
+                <h1 class="umzug-hero-title">Umzüge über lange Distanzen</h1>
                 <div class="umzug-hero-description">
-                    <p>Indiferent dacă vă mutați pentru muncă, familie sau un nou început — ne ocupăm de toate treburile grele de la început până la sfârșit.</p>
+                    <p>Egal, ob Sie für Arbeit, Familie oder einen Neuanfang umziehen — wir übernehmen alle schweren Aufgaben von Anfang bis Ende.</p>
                 </div>
             </div>
             <div class="umzug-hero-image-wrapper">
@@ -34,49 +34,49 @@ require_once $rootDir . '/Layout/header.php';
     <?= UmzugContentSection::render(
         [
             'overview' => [
-                'title' => 'Prezentare generală',
+                'title' => 'Überblick',
                 'paragraphs' => [
-                    'Mutările pe distanțe lungi vin cu provocări unice - de la planificarea atentă și sincronizarea precisă până la transportul sigur între orașe sau chiar în întreaga țară. Ne specializăm în a face ca aceste mutări mari să pară mici, gestionând fiecare detaliu cu profesionalism și grijă.',
-                    'Serviciile noastre de mutare pe distanțe lungi sunt adaptate nevoilor dumneavoastră, indiferent dacă vă mutați pentru muncă, familie sau un nou început. Cu echipa noastră experimentată, prețuri transparente și acoperire națională, ne asigurăm că bunurile dumneavoastră călătoresc în siguranță și ajung la timp - indiferent de cât de departe mergeți.'
+                    'Umzüge über lange Distanzen bringen einzigartige Herausforderungen mit sich - von sorgfältiger Planung und präziser Koordination bis hin zum sicheren Transport zwischen Städten oder sogar im ganzen Land. Wir spezialisieren uns darauf, große Umzüge klein erscheinen zu lassen, indem wir jedes Detail mit Professionalität und Sorgfalt handhaben.',
+                    'Unsere Umzugsdienste über lange Distanzen sind auf Ihre Bedürfnisse zugeschnitten, egal, ob Sie für Arbeit, Familie oder einen Neuanfang umziehen. Mit unserem erfahrenen Team, transparenten Preisen und bundesweiter Abdeckung stellen wir sicher, dass Ihre Güter sicher reisen und pünktlich ankommen - egal wie weit Sie gehen.'
                 ]
             ],
             'why_choose' => [
-                'title' => 'De ce să ne alegeți pe noi',
-                'intro' => 'Înțelegem că mutarea pe distanțe lungi este mai mult decât o simplă călătorie - este o tranziție majoră în viață. De aceea, ne concentrăm pe fiabilitate, siguranță și comunicare clară la fiecare pas.',
+                'title' => 'Warum uns wählen',
+                'intro' => 'Wir verstehen, dass ein Umzug über lange Distanzen mehr ist als nur eine Reise - es ist ein wichtiger Übergang im Leben. Deshalb konzentrieren wir uns auf Zuverlässigkeit, Sicherheit und klare Kommunikation in jedem Schritt.',
                 'features' => [
                     [
-                        'title' => 'Acoperire națională:',
-                        'text' => 'Indiferent unde vă îndreptați, oferim servicii în oraşele și statele importante din SUA'
+                        'title' => 'Bundesweite Abdeckung:',
+                        'text' => 'Egal wohin Sie gehen, wir bieten Dienstleistungen in wichtigen Städten und Bundesstaaten der USA an'
                     ],
                     [
-                        'title' => 'Servicii complete:',
-                        'text' => 'De la ambalarea profesională până la descărcarea la noua locație, ne ocupăm de tot - astfel încât să nu fie nevoie să miști niciun deget.'
+                        'title' => 'Komplette Dienstleistungen:',
+                        'text' => 'Von professioneller Verpackung bis zur Entladung am neuen Standort - wir übernehmen alles, sodass Sie keinen Finger rühren müssen.'
                     ],
                     [
-                        'title' => 'Coordonator de mutare dedicat:',
-                        'text' => 'Veți avea un singur punct de contact pentru a vă organiza mutarea și a o menține fără stres de la început până la sfârșit.'
+                        'title' => 'Dedizierter Umzugs-Koordinator:',
+                        'text' => 'Sie haben einen einzigen Ansprechpartner, der Ihren Umzug organisiert und ihn von Anfang bis Ende stressfrei hält.'
                     ],
                     [
-                        'title' => 'Prețuri transparente:',
-                        'text' => 'Fără taxe ascunse sau costuri surpriză - doar estimări clare și oneste, bazate pe distanță și greutate.'
+                        'title' => 'Transparente Preise:',
+                        'text' => 'Keine versteckten Gebühren oder Überraschungskosten - nur klare und ehrliche Schätzungen basierend auf Entfernung und Gewicht.'
                     ]
                 ]
             ],
             'how_it_works' => [
-                'title' => 'Cum funcționează',
-                'intro' => 'Am simplificat experiența mutării într-un proces simplu în 3 pași, care asigură rapiditate, siguranță și liniște sufletească. Iată cum se desfășoară călătoria dumneavoastră alături de noi:',
+                'title' => 'Wie es funktioniert',
+                'intro' => 'Wir haben die Umzugserfahrung in einen einfachen 3-Schritte-Prozess vereinfacht, der Schnelligkeit, Sicherheit und Seelenfrieden gewährleistet. So verläuft Ihre Reise mit uns:',
                 'steps' => [
                     [
                         'number' => '01',
-                        'title' => 'Obțineți o ofertă gratuită'
+                        'title' => 'Kostenloses Angebot erhalten'
                     ],
                     [
                         'number' => '02',
-                        'title' => 'Programare și pregătire'
+                        'title' => 'Terminvereinbarung und Vorbereitung'
                     ],
                     [
                         'number' => '03',
-                        'title' => 'Mută și livrează'
+                        'title' => 'Umzug und Lieferung'
                     ]
                 ]
             ]
@@ -85,6 +85,101 @@ require_once $rootDir . '/Layout/header.php';
             'section_class' => 'umzug-content-section'
         ]
     ); ?>
+
+    <section class="umzug-gallery-section">
+        <div class="umzug-gallery-container container">
+            <div class="umzug-gallery-wrapper">
+                <div class="umzug-gallery-item umzug-gallery-item-large">
+                    <?= Image::render('/assets/images/lagerhouse/umzug/cta1.png', 'Umzugsservice Galerie - MUT Umzüge & Transport', ['class' => 'umzug-gallery-image']); ?>
+                </div>
+                <div class="umzug-gallery-item umzug-gallery-item-small">
+                    <?= Image::render('/assets/images/lagerhouse/umzug/cta2.jpg', 'Umzugsservice Galerie - MUT Umzüge & Transport', ['class' => 'umzug-gallery-image']); ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="umzug-info-section">
+        <div class="umzug-info-container container">
+            <div class="umzug-info-content">
+                <!-- What is included -->
+                <div class="umzug-info-block">
+                    <div class="umzug-info-header">
+                        <h5 class="umzug-info-title">Was enthalten ist</h5>
+                        <ul class="umzug-included-list">
+                            <li class="umzug-included-item">
+                                <strong class="umzug-included-title">Professionelle Verpackung und Auspacken:</strong>
+                                <span class="umzug-included-text">Wir verpacken, schützen und organisieren Ihre Habseligkeiten sorgfältig und packen sie dann sicher in Ihrem neuen Zuhause aus.</span>
+                            </li>
+                            <li class="umzug-included-item">
+                                <strong class="umzug-included-title">Sichere Beladung und Transport:</strong>
+                                <span class="umzug-included-text">Unsere erfahrenen Umzugshelfer verwenden moderne Ausrüstung und sichere Techniken, um sicherzustellen, dass alles sicher über lange Distanzen transportiert wird.</span>
+                            </li>
+                            <li class="umzug-included-item">
+                                <strong class="umzug-included-title">Möbelmontage und -demontage:</strong>
+                                <span class="umzug-included-text">Wir demontieren Betten, Tische und andere Möbelstücke und montieren sie dann genau dort wieder zusammen, wo Sie sie brauchen.</span>
+                            </li>
+                            <li class="umzug-included-item">
+                                <strong class="umzug-included-title">Echtzeit-Verfolgung und Kommunikation:</strong>
+                                <span class="umzug-included-text">Bleiben Sie mit regelmäßigen Updates und direktem Kontakt zu Ihrem persönlichen Umzugs-Koordinator auf dem Laufenden.</span>
+                            </li>
+                            <li class="umzug-included-item">
+                                <strong class="umzug-included-title">Grundversicherung:</strong>
+                                <span class="umzug-included-text">Ihre Gegenstände sind mit einer Abdeckung geschützt, die den Industriestandards entspricht. Optionale Vollwertabdeckung verfügbar.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service areas -->
+                <div class="umzug-info-block">
+                    <div class="umzug-info-header">
+                        <h5 class="umzug-info-title">Servicebereiche</h5>
+                        <div class="umzug-service-areas">
+                            <div class="umzug-service-area-tag">New York</div>
+                            <div class="umzug-service-area-tag">Washington</div>
+                            <div class="umzug-service-area-tag">Pennsylvania</div>
+                            <div class="umzug-service-area-tag">California</div>
+                            <div class="umzug-service-area-tag">Illinois</div>
+                            <div class="umzug-service-area-tag">Arizona</div>
+                            <div class="umzug-service-area-tag">Florida</div>
+                            <div class="umzug-service-area-tag">Georgia</div>
+                            <div class="umzug-service-area-tag">Colorado</div>
+                            <div class="umzug-service-area-tag">Texas</div>
+                            <div class="umzug-service-area-tag">Newzlend</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact info -->
+                <div class="umzug-info-block umzug-contact-block">
+                    <div class="umzug-contact-wrapper">
+                        <div class="umzug-contact-card umzug-contact-card-blue">
+                            <div class="umzug-contact-icon-wrapper">
+                                <?= Image::render('/assets/images/lagerhouse/umzug/call.svg', 'Kontakt Icon', ['class' => 'umzug-contact-icon']); ?>
+                            </div>
+                            <div class="umzug-contact-content">
+                                <h6 class="umzug-contact-title">Kontaktieren Sie uns:</h6>
+                                <a href="tel:+18005556767" class="umzug-contact-link">+1 (800) 555-6767</a>
+                                <a href="mailto:exemplu@gmail.com" class="umzug-contact-link">exemplu@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="umzug-contact-card umzug-contact-card-white">
+                            <div class="umzug-contact-icon-wrapper umzug-contact-icon-black">
+                                <?= Image::render('/assets/images/lagerhouse/umzug/location.svg', 'Standort Icon', ['class' => 'umzug-contact-icon']); ?>
+                            </div>
+                            <div class="umzug-contact-content">
+                                <h6 class="umzug-contact-title umzug-contact-title-black">Büroadresse</h6>
+                                <p class="umzug-contact-text">1234 Movers Lane, Houston, TX 77001</p>
+                                <p class="umzug-contact-text">Verfügbar: 9:00 – 19:00 (Montag– Samstag)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <?php
