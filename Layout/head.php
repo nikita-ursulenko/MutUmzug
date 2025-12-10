@@ -213,8 +213,17 @@ function esc_html($text) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Preload критического CSS -->
+    <link rel="preload" href="/assets/css/styles.min.css" as="style">
+    
+    <!-- Preload первого hero изображения для главной страницы -->
+    <?php if ($page_path === '/' || $page_path === ''): ?>
+    <link rel="preload" href="/assets/images/hero/colladge.slider1.jpg" as="image" fetchpriority="high">
+    <?php endif; ?>
+    
+    <!-- Google Fonts с display=swap для оптимизации -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     
     <!-- Stylesheet -->
     <link rel="stylesheet" href="/assets/css/styles.min.css">

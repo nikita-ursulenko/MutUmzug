@@ -51,29 +51,29 @@ require_once __DIR__ . '/Layout/header.php';
             <div class="hero-images-wrapper">
                 <div class="hero-images-column hero-images-column-left">
                     <div class="hero-image-item">
-                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider1.jpg');"></div>
+                        <div class="hero-image" data-bg="/assets/images/hero/colladge.slider1.jpg"></div>
                         <div class="hero-image-overlay"></div>
                     </div>
                     <div class="hero-image-item">
-                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider2.jpg');"></div>
+                        <div class="hero-image" data-bg="/assets/images/hero/colladge.slider2.jpg" loading="lazy"></div>
                         <div class="hero-image-overlay"></div>
                     </div>
                     <div class="hero-image-item">
-                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider3.jpg');"></div>
+                        <div class="hero-image" data-bg="/assets/images/hero/colladge.slider3.jpg" loading="lazy"></div>
                         <div class="hero-image-overlay"></div>
                     </div>
                 </div>
                 <div class="hero-images-column hero-images-column-right">
                     <div class="hero-image-item">
-                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider4.jpg');"></div>
+                        <div class="hero-image" data-bg="/assets/images/hero/colladge.slider4.jpg" loading="lazy"></div>
                         <div class="hero-image-overlay"></div>
                     </div>
                     <div class="hero-image-item">
-                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider5.jpg');"></div>
+                        <div class="hero-image" data-bg="/assets/images/hero/colladge.slider5.jpg" loading="lazy"></div>
                         <div class="hero-image-overlay"></div>
                     </div>
                     <div class="hero-image-item">
-                        <div class="hero-image" style="background-image: url('/assets/images/hero/colladge.slider6.jpg');"></div>
+                        <div class="hero-image" data-bg="/assets/images/hero/colladge.slider6.jpg" loading="lazy"></div>
                         <div class="hero-image-overlay"></div>
                     </div>
                 </div>

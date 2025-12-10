@@ -1,3 +1,52 @@
+// Lazy load hero images
+(function() {
+    const heroImages = document.querySelectorAll('.hero-image[data-bg]');
+    
+    if (heroImages.length > 0) {
+        // Первое изображение загружаем сразу (critical)
+        const firstImage = heroImages[0];
+        if (firstImage) {
+            const bgUrl = firstImage.getAttribute('data-bg');
+            if (bgUrl) {
+                const img = new Image();
+                img.onload = function() {
+                    firstImage.style.backgroundImage = `url('${bgUrl}')`;
+                    firstImage.classList.add('loaded');
+                };
+                img.src = bgUrl;
+            }
+        }
+        
+        // Остальные изображения загружаем через Intersection Observer (lazy)
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    const bgUrl = element.getAttribute('data-bg');
+                    if (bgUrl) {
+                        const img = new Image();
+                        img.onload = function() {
+                            element.style.backgroundImage = `url('${bgUrl}')`;
+                            element.classList.add('loaded');
+                        };
+                        img.src = bgUrl;
+                        observer.unobserve(element);
+                    }
+                }
+            });
+        }, {
+            rootMargin: '50px'
+        });
+        
+        // Наблюдаем за всеми кроме первого
+        heroImages.forEach((img, index) => {
+            if (index > 0) {
+                imageObserver.observe(img);
+            }
+        });
+    }
+})();
+
 // Testimonials Carousel
 (function() {
     const carousel = document.querySelector('.testimonials-carousel');

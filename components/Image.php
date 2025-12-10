@@ -69,6 +69,17 @@ class Image {
         $escapedSrc = htmlspecialchars($src, ENT_QUOTES, 'UTF-8');
         $escapedAlt = htmlspecialchars($altText, ENT_QUOTES, 'UTF-8');
 
+        // Если loading не указан явно, добавляем lazy loading (кроме критических изображений)
+        $isCritical = !empty($attributes['loading']) && $attributes['loading'] === 'eager';
+        if (!isset($attributes['loading']) && !$isCritical) {
+            $attributes['loading'] = 'lazy';
+        }
+        
+        // Добавляем decoding="async" для асинхронной декодировки
+        if (!isset($attributes['decoding'])) {
+            $attributes['decoding'] = 'async';
+        }
+
         // Собираем дополнительные атрибуты
         $attrs = '';
         if (!empty($attributes)) {

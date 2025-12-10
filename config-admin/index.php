@@ -18,12 +18,12 @@ session_start();
 require_once __DIR__ . '/../config/SecurityHelper.php';
 
 // Конфигурация безопасности
-$username = 'admin'; // ⚠️ ОБЯЗАТЕЛЬНО Поменяйте логин в продакшене!
+$username = 'mutumzug'; // ⚠️ ОБЯЗАТЕЛЬНО Поменяйте логин в продакшене!
 
 // Пароль хранится в виде хеша для безопасности
 // Для генерации нового хеша выполните: php -r "echo password_hash('ваш-пароль', PASSWORD_DEFAULT);"
-// Текущий пароль: 'admin' (для продакшена ОБЯЗАТЕЛЬНО измените!)
-$passwordHash = '$2y$10$0ic1IUgH8WruIUbiivqsMe25gMPUvIgjC4PCjaiL5y2rGCAFHYmXa'; // Хеш от 'admin'
+// Текущий пароль: 'mutumzug1' (для продакшена ОБЯЗАТЕЛЬНО измените!)
+$passwordHash = '$2y$10$0T8OF4Ax/A92jwVUxgMVHeiNHYDJnKuuW0aFl4oyYeyxS7D.AtVJm'; // Хеш от 'mutumzug1'
 
 // Если нужно вернуться к plain text (не рекомендуется):
 // $usePlainText = false; // false = использовать хеш, true = plain text (НЕ рекомендуется!)
