@@ -7,7 +7,6 @@
 $rootDir = dirname(dirname(__DIR__));
 
 // Подключаем компоненты
-require_once $rootDir . '/components/Button.php';
 require_once $rootDir . '/components/Image.php';
 require_once $rootDir . '/components/AboutCTASection.php';
 require_once $rootDir . '/components/AboutTeamSection.php';

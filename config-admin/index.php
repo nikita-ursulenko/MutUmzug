@@ -417,7 +417,7 @@ function hasActivePage($arr, $currentPath) {
 // Функция для группировки страниц по директориям
 function buildPageTree($pages) {
     $tree = [];
-    $priorityPages = ['/', '/kontakt/', '/ueber-uns/']; // Страницы, которые должны быть вверху
+    $priorityPages = ['/', '/ueber-uns/']; // Страницы, которые должны быть вверху
     
     // Сначала добавляем приоритетные страницы
     foreach ($priorityPages as $priorityPage) {
@@ -474,10 +474,8 @@ function buildPageTree($pages) {
 function getElementPriority($key, $value) {
     // Главная страница - приоритет 0
     if ($key === '/' || $value === '/') return 0;
-    // Контакт - приоритет 1
-    if ($key === 'kontakt' || $value === '/kontakt/') return 1;
-    // О нас - приоритет 2
-    if ($key === 'ueber-uns' || $value === '/ueber-uns/') return 2;
+    // О нас - приоритет 1
+    if ($key === 'ueber-uns' || $value === '/ueber-uns/') return 1;
     // Директории идут после основных страниц - приоритет 10
     if (is_array($value)) return 10;
     // Остальные страницы - приоритет 100
@@ -522,7 +520,6 @@ function renderTree($tree, $currentPath = '', $level = 0) {
             // Формируем красивое имя
             $displayNameMap = [
                 '/' => 'Главная',
-                'kontakt' => 'Контакт',
                 'ueber-uns' => 'О нас'
             ];
             

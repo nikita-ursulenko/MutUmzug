@@ -196,6 +196,13 @@ class ConfigLoader {
                 if ($file->getExtension() === 'json' && $file->getFilename() === 'meta.json') {
                     $path = str_replace([$pagesDir, 'meta.json'], '', $file->getPathname());
                     $path = str_replace(DIRECTORY_SEPARATOR, '/', $path);
+                    // Нормализуем путь: пустой путь или только слеш = главная страница
+                    $path = trim($path, '/');
+                    if (empty($path)) {
+                        $path = '/';
+                    } else {
+                        $path = '/' . $path . '/';
+                    }
                     $pages[$path] = true;
                 }
             }

@@ -1,11 +1,8 @@
 <?php
 // Подключаем компоненты
-require_once __DIR__ . '/components/Button.php';
 require_once __DIR__ . '/components/Image.php';
 require_once __DIR__ . '/components/ProcessSteps.php';
-require_once __DIR__ . '/components/Reviews.php';
 require_once __DIR__ . '/components/FAQ.php';
-require_once __DIR__ . '/components/FinalCTA.php';
 require_once __DIR__ . '/components/ClientLogos.php';
 require_once __DIR__ . '/components/TrustedServices.php';
 require_once __DIR__ . '/components/MissionSection.php';

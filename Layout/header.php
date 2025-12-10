@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../components/Button.php';
 require_once __DIR__ . '/../components/Image.php';
 ?>
 <body>
