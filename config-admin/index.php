@@ -218,6 +218,7 @@ require_once __DIR__ . '/../config/ConfigLoader.php';
 $action = $_GET['action'] ?? 'list';
 $showPages = isset($_GET['pages']) || $action === 'pages';
 $showContacts = isset($_GET['contacts']) || $action === 'contacts';
+$showSettings = isset($_GET['settings']) || $action === 'settings';
 $pagePath = $_GET['page'] ?? '';
 $componentName = isset($_GET['component']) ? $_GET['component'] : '';
 
@@ -355,6 +356,300 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
                         }
                     }
                 }
+        }
+    }
+}
+
+// Функция для генерации всех размеров favicon из PNG файла
+function generateFaviconSet($sourceFile, $projectRoot) {
+    $errors = [];
+    $generatedFiles = [];
+    
+    // Проверяем наличие исходного файла
+    if (!file_exists($sourceFile) || !is_readable($sourceFile)) {
+        return ['success' => false, 'error' => "Исходный файл не найден или недоступен: {$sourceFile}"];
+    }
+    
+    // Проверяем наличие ImageMagick
+    $magickCommand = shell_exec('which magick') ?: shell_exec('which convert');
+    if (!$magickCommand) {
+        return ['success' => false, 'error' => 'ImageMagick не установлен. Установите ImageMagick для генерации favicon.'];
+    }
+    
+    $magickCommand = trim($magickCommand);
+    
+    // Нормализуем пути (realpath для правильной обработки путей с пробелами)
+    $sourceFileReal = realpath($sourceFile);
+    if (!$sourceFileReal) {
+        $sourceFileReal = $sourceFile;
+    }
+    $projectRootReal = realpath($projectRoot);
+    if (!$projectRootReal) {
+        $projectRootReal = $projectRoot;
+    }
+    
+    // Проверяем MIME тип исходного файла
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mimeType = finfo_file($finfo, $sourceFileReal);
+    finfo_close($finfo);
+    
+    if (!in_array($mimeType, ['image/png', 'image/jpeg', 'image/jpg'])) {
+        return ['success' => false, 'error' => "Неподдерживаемый тип файла: {$mimeType}. Требуется PNG или JPEG."];
+    }
+    
+    // Размеры для генерации
+    $sizes = [
+        ['size' => '16x16', 'file' => 'favicon-16x16.png'],
+        ['size' => '32x32', 'file' => 'favicon-32x32.png'],
+        ['size' => '180x180', 'file' => 'apple-touch-icon.png'],
+        ['size' => '192x192', 'file' => 'android-chrome-192x192.png'],
+        ['size' => '512x512', 'file' => 'android-chrome-512x512.png']
+    ];
+    
+    // Генерируем PNG файлы разных размеров
+    foreach ($sizes as $item) {
+        $targetFile = $projectRootReal . '/' . $item['file'];
+        
+        // Используем правильную команду с правильными экранированием путей
+        // Для ImageMagick используем array для аргументов, чтобы избежать проблем с пробелами
+        $command = sprintf(
+            '%s %s -resize %s -background transparent -gravity center -extent %s %s 2>&1',
+            escapeshellarg($magickCommand),
+            escapeshellarg($sourceFileReal),
+            escapeshellarg($item['size']),
+            escapeshellarg($item['size']),
+            escapeshellarg($targetFile)
+        );
+        
+        $output = [];
+        $returnVar = 0;
+        exec($command, $output, $returnVar);
+        
+        if ($returnVar === 0 && file_exists($targetFile) && filesize($targetFile) > 0) {
+            $generatedFiles[] = $item['file'];
+        } else {
+            $errorMsg = !empty($output) ? implode(' ', $output) : "Unknown error (return code: {$returnVar})";
+            $errors[] = "Ошибка генерации {$item['file']}: {$errorMsg}";
+        }
+    }
+    
+    // Генерируем ICO файл (многослойный, с разными размерами)
+    $icoFile = $projectRootReal . '/favicon.ico';
+    
+    // Пробуем создать ICO из уже созданного 32x32 PNG (самый простой способ)
+    $favicon32 = $projectRootReal . '/favicon-32x32.png';
+    if (file_exists($favicon32) && filesize($favicon32) > 0) {
+        $icoCommand = sprintf(
+            '%s %s %s 2>&1',
+            escapeshellarg($magickCommand),
+            escapeshellarg($favicon32),
+            escapeshellarg($icoFile)
+        );
+        exec($icoCommand, $icoOutput, $icoReturnVar);
+        
+        if ($icoReturnVar === 0 && file_exists($icoFile) && filesize($icoFile) > 0) {
+            $generatedFiles[] = 'favicon.ico';
+        } else {
+            // Fallback: создаем ICO напрямую из исходного файла
+            $icoFallbackCmd = sprintf(
+                '%s %s -resize 32x32 -background transparent -gravity center -extent 32x32 %s 2>&1',
+                escapeshellarg($magickCommand),
+                escapeshellarg($sourceFileReal),
+                escapeshellarg($icoFile)
+            );
+            exec($icoFallbackCmd, $icoFallbackOutput, $icoFallbackReturn);
+            if ($icoFallbackReturn === 0 && file_exists($icoFile) && filesize($icoFile) > 0) {
+                $generatedFiles[] = 'favicon.ico';
+            } else {
+                $errorMsg = !empty($icoFallbackOutput) ? implode(' ', $icoFallbackOutput) : "Unknown error";
+                $errors[] = "Ошибка генерации favicon.ico: {$errorMsg}";
+            }
+        }
+    }
+    
+    // Создаем site.webmanifest
+    $manifestFile = $projectRoot . '/site.webmanifest';
+    $manifestContent = json_encode([
+        'name' => 'MUT Umzüge & Transport',
+        'short_name' => 'MUT Umzug',
+        'icons' => [
+            ['src' => '/android-chrome-192x192.png', 'sizes' => '192x192', 'type' => 'image/png'],
+            ['src' => '/android-chrome-512x512.png', 'sizes' => '512x512', 'type' => 'image/png']
+        ],
+        'theme_color' => '#ffffff',
+        'background_color' => '#ffffff',
+        'display' => 'standalone'
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    
+    if (file_put_contents($manifestFile, $manifestContent)) {
+        $generatedFiles[] = 'site.webmanifest';
+    }
+    
+    if (!empty($errors)) {
+        return ['success' => false, 'errors' => $errors, 'generated' => $generatedFiles];
+    }
+    
+    return ['success' => true, 'generated' => $generatedFiles];
+}
+
+// Обработка загрузки favicon
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_favicon'])) {
+    // CSRF защита
+    if (!isset($_POST['csrf_token']) || !SecurityHelper::validateCSRFToken($_POST['csrf_token'])) {
+        $message = "❌ Ошибка безопасности (CSRF токен неверен)";
+        SecurityHelper::logAction('CSRF_FAILED', 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    } else {
+        if (isset($_FILES['favicon_file']) && $_FILES['favicon_file']['error'] === UPLOAD_ERR_OK) {
+            $file = $_FILES['favicon_file'];
+            
+            // Проверка типа файла
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mimeType = finfo_file($finfo, $file['tmp_name']);
+            finfo_close($finfo);
+            
+            // Разрешенные типы для favicon (приоритет на PNG для генерации всех размеров)
+            $allowedMimes = [
+                'image/png',
+                'image/x-icon',
+                'image/vnd.microsoft.icon',
+                'image/jpeg'
+            ];
+            
+            if (!in_array($mimeType, $allowedMimes)) {
+                $message = "❌ Недопустимый тип файла. Рекомендуется PNG (96x96 или больше) для генерации всех размеров";
+            } else {
+                // Проверка размера (макс 5MB для PNG)
+                if ($file['size'] > 5 * 1024 * 1024) {
+                    $message = "❌ Файл слишком большой. Максимальный размер: 5MB";
+                } else {
+                    $projectRoot = dirname(__DIR__);
+                    
+                    // Используем sys_get_temp_dir() для временного файла (более надежно, без пробелов в пути)
+                    $tempDir = sys_get_temp_dir();
+                    $tempFile = $tempDir . DIRECTORY_SEPARATOR . 'favicon_' . time() . '_' . mt_rand(1000, 9999) . '.png';
+                    
+                    // Если загружен PNG, используем его для генерации
+                    // Если ICO/JPG, конвертируем в PNG сначала
+                    if ($mimeType === 'image/png') {
+                        // Проверяем, что это действительно PNG, читая первые байты
+                        $handle = @fopen($file['tmp_name'], 'rb');
+                        if ($handle) {
+                            $header = fread($handle, 8);
+                            fclose($handle);
+                            // PNG файл должен начинаться с 89 50 4E 47 0D 0A 1A 0A
+                            if (bin2hex(substr($header, 0, 8)) === '89504e470d0a1a0a') {
+                                // Просто копируем PNG
+                                if (!copy($file['tmp_name'], $tempFile)) {
+                                    $message = "❌ Ошибка при копировании файла";
+                                    $tempFile = null;
+                                }
+                            } else {
+                                // Это не PNG, нужно конвертировать
+                                $tempFile = null;
+                            }
+                        } else {
+                            $message = "❌ Ошибка при чтении файла";
+                            $tempFile = null;
+                        }
+                    }
+                    
+                    // Если файл не PNG или не удалось скопировать, конвертируем
+                    if (!$tempFile || ($tempFile && !file_exists($tempFile))) {
+                        $magickCommand = shell_exec('which magick') ?: shell_exec('which convert');
+                        if ($magickCommand) {
+                            $magickCommand = trim($magickCommand);
+                            // Создаем новый temp файл если его нет
+                            if (!$tempFile) {
+                                $tempFile = $tempDir . DIRECTORY_SEPARATOR . 'favicon_' . time() . '_' . mt_rand(1000, 9999) . '.png';
+                            }
+                            
+                            // Используем realpath для исходного файла
+                            $sourceReal = realpath($file['tmp_name']);
+                            if (!$sourceReal) {
+                                $sourceReal = $file['tmp_name'];
+                            }
+                            
+                            $command = sprintf(
+                                '%s %s %s 2>&1',
+                                escapeshellarg($magickCommand),
+                                escapeshellarg($sourceReal),
+                                escapeshellarg($tempFile)
+                            );
+                            exec($command, $output, $returnVar);
+                            if ($returnVar !== 0 || !file_exists($tempFile) || filesize($tempFile) === 0) {
+                                $errorMsg = !empty($output) ? implode(' ', $output) : "Unknown error";
+                                $message = "❌ Ошибка конвертации файла: {$errorMsg}";
+                                @unlink($tempFile);
+                                $tempFile = null;
+                            }
+                        } else {
+                            $message = "❌ ImageMagick не установлен. Загрузите PNG файл или установите ImageMagick.";
+                        }
+                    }
+                    
+                    // Если temp файл создан, генерируем все размеры
+                    if (file_exists($tempFile)) {
+                        // Делаем резервную копию существующих файлов
+                        $faviconFiles = [
+                            'favicon.ico',
+                            'favicon-16x16.png',
+                            'favicon-32x32.png',
+                            'apple-touch-icon.png',
+                            'android-chrome-192x192.png',
+                            'android-chrome-512x512.png',
+                            'site.webmanifest'
+                        ];
+                        
+                        $backupDir = $projectRoot . '/favicon_backup_' . time();
+                        @mkdir($backupDir, 0755, true);
+                        
+                        foreach ($faviconFiles as $favFile) {
+                            $oldFile = $projectRoot . '/' . $favFile;
+                            if (file_exists($oldFile)) {
+                                @copy($oldFile, $backupDir . '/' . $favFile);
+                            }
+                        }
+                        
+                        // Генерируем все размеры
+                        $result = generateFaviconSet($tempFile, $projectRoot);
+                        
+                        // Удаляем временный файл
+                        @unlink($tempFile);
+                        
+                        if ($result['success']) {
+                            $generatedCount = count($result['generated']);
+                            $message = "✅ Favicon успешно загружен! Сгенерировано файлов: {$generatedCount}";
+                            SecurityHelper::logAction('FAVICON_UPLOADED', "Generated files: " . implode(', ', $result['generated']));
+                            
+                            // Редирект для обновления страницы
+                            header('Location: ?action=settings&favicon_saved=1');
+                            exit;
+                        } else {
+                            $errorMsg = isset($result['error']) ? $result['error'] : implode(', ', $result['errors'] ?? []);
+                            $message = "⚠️ Favicon загружен, но возникли ошибки при генерации: {$errorMsg}";
+                            if (isset($result['generated']) && !empty($result['generated'])) {
+                                $message .= " Сгенерировано: " . implode(', ', $result['generated']);
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            if (isset($_FILES['favicon_file'])) {
+                $error = $_FILES['favicon_file']['error'];
+                $errorMessages = [
+                    UPLOAD_ERR_INI_SIZE => "❌ Файл превышает размер, разрешенный в php.ini",
+                    UPLOAD_ERR_FORM_SIZE => "❌ Файл превышает размер, указанный в форме",
+                    UPLOAD_ERR_PARTIAL => "❌ Файл был загружен только частично",
+                    UPLOAD_ERR_NO_FILE => "❌ Файл не был загружен",
+                    UPLOAD_ERR_NO_TMP_DIR => "❌ Отсутствует временная папка",
+                    UPLOAD_ERR_CANT_WRITE => "❌ Не удалось записать файл на диск",
+                    UPLOAD_ERR_EXTENSION => "❌ Загрузка была остановлена расширением PHP"
+                ];
+                $message = $errorMessages[$error] ?? "❌ Неизвестная ошибка при загрузке файла";
+            } else {
+                $message = "❌ Файл не был загружен";
+            }
         }
     }
 }
@@ -818,13 +1113,6 @@ $pages = ConfigLoader::getAllPages();
         }
         
         @media (max-width: 768px) {
-            body {
-                padding: 0.5rem;
-            }
-            .container {
-                border-radius: 8px;
-                min-height: calc(100vh - 1rem);
-            }
             header {
                 padding: 1rem 1.25rem;
                 flex-direction: column;
@@ -1291,7 +1579,7 @@ $pages = ConfigLoader::getAllPages();
     <div class="container">
         <header>
             <h1 style="display: flex; align-items: center; gap: 0.75rem;">
-                <img src="/assets/images/develop.svg" alt="Sykors Media" style="width: 24px; height: 24px;">
+                <img src="/assets/images/develop.svg" alt="Sykors Media" style="width: 50px; height: 50px;">
                 Admin Panel
             </h1>
             <a href="?logout=1" style="color: white; text-decoration: none;">Выход</a>
@@ -1300,7 +1588,7 @@ $pages = ConfigLoader::getAllPages();
             <div class="sidebar">
                 <div class="sidebar-header">
                     <div class="sidebar-nav">
-                        <a href="?" class="sidebar-nav-button <?= (!$showPages && !$showContacts && empty($pagePath)) ? 'active' : '' ?>">
+                        <a href="?" class="sidebar-nav-button <?= (!$showPages && !$showContacts && !$showSettings && empty($pagePath)) ? 'active' : '' ?>">
                             <span class="sidebar-nav-icon">🏠</span>
                             <span>Dashboard</span>
                         </a>
@@ -1311,6 +1599,10 @@ $pages = ConfigLoader::getAllPages();
                         <a href="?action=contacts" class="sidebar-nav-button <?= ($showContacts) ? 'active' : '' ?>">
                             <span class="sidebar-nav-icon">📞</span>
                             <span>Kontakt</span>
+                        </a>
+                        <a href="?action=settings" class="sidebar-nav-button <?= ($showSettings) ? 'active' : '' ?>">
+                            <span class="sidebar-nav-icon">⚙️</span>
+                            <span>Общие настройки</span>
                         </a>
                     </div>
                 </div>
@@ -1747,6 +2039,99 @@ $pages = ConfigLoader::getAllPages();
                                 </button>
                             </div>
                         </form>
+                    </div>
+                <?php elseif ($showSettings): ?>
+                    <div class="pages-list-view">
+                        <?php if (isset($_GET['favicon_saved'])): ?>
+                            <div class="message success" style="margin-bottom: 1.5rem;">
+                                ✅ Favicon успешно загружен! Обновите страницу в браузере, чтобы увидеть изменения.
+                            </div>
+                        <?php endif; ?>
+                        
+                        <h2 style="margin-bottom: 2rem; color: #212529; font-size: 2rem; font-weight: 700;">⚙️ Общие настройки</h2>
+                        
+                        <!-- Загрузка Favicon -->
+                        <div style="margin: 2rem 0; padding: 1.5rem; background: #f8f9fa; border-radius: 12px; border: 2px solid #dee2e6;">
+                            <h3 style="margin: 0 0 1rem 0; color: #212529; font-size: 1.25rem; font-weight: 600;">🎨 Загрузка Favicon</h3>
+                            <p style="margin: 0 0 0.5rem 0; color: #6c757d; font-size: 0.95rem;">
+                                <strong>Рекомендуется:</strong> PNG файл 96x96px или больше (желательно квадратный)
+                            </p>
+                            <p style="margin: 0 0 1rem 0; color: #6c757d; font-size: 0.9rem;">
+                                Система автоматически сгенерирует все необходимые размеры для всех устройств и браузеров:<br>
+                                • favicon.ico (16x16, 32x32, 48x48)<br>
+                                • favicon-16x16.png, favicon-32x32.png<br>
+                                • apple-touch-icon.png (180x180 для iOS)<br>
+                                • android-chrome-192x192.png, android-chrome-512x512.png<br>
+                                • site.webmanifest
+                            </p>
+                            
+                            <?php
+                            $projectRoot = dirname(__DIR__);
+                            $faviconFiles = [
+                                'favicon.ico' => 'Favicon ICO',
+                                'favicon-16x16.png' => '16x16 PNG',
+                                'favicon-32x32.png' => '32x32 PNG',
+                                'apple-touch-icon.png' => 'Apple Touch Icon',
+                                'android-chrome-192x192.png' => 'Android 192x192',
+                                'android-chrome-512x512.png' => 'Android 512x512',
+                                'site.webmanifest' => 'Web Manifest'
+                            ];
+                            
+                            $existingFiles = [];
+                            $missingFiles = [];
+                            foreach ($faviconFiles as $file => $label) {
+                                $filePath = $projectRoot . '/' . $file;
+                                if (file_exists($filePath)) {
+                                    $existingFiles[$file] = [
+                                        'label' => $label,
+                                        'size' => filesize($filePath),
+                                        'date' => filemtime($filePath)
+                                    ];
+                                } else {
+                                    $missingFiles[$file] = $label;
+                                }
+                            }
+                            ?>
+                            
+                            <?php if (!empty($existingFiles)): ?>
+                                <div style="margin-bottom: 1rem; padding: 0.75rem; background: #d4edda; border-radius: 8px; border-left: 4px solid #28a745;">
+                                    <strong style="color: #155724;">✓ Favicon файлы найдены:</strong>
+                                    <div style="margin-top: 0.5rem; color: #155724; font-size: 0.85rem;">
+                                        <?php foreach ($existingFiles as $file => $info): ?>
+                                            <div style="margin: 0.25rem 0;">
+                                                • <?= htmlspecialchars($info['label']) ?> 
+                                                (<?= number_format($info['size'] / 1024, 1) ?> KB)
+                                                <?php if ($info['date']): ?>
+                                                    - <?= date('d.m.Y H:i', $info['date']) ?>
+                                                <?php endif; ?>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                    <?php if (!empty($missingFiles)): ?>
+                                        <div style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #c3e6cb; color: #856404; font-size: 0.85rem;">
+                                            <strong>Отсутствуют:</strong> <?= implode(', ', array_values($missingFiles)) ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php else: ?>
+                                <div style="margin-bottom: 1rem; padding: 0.75rem; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                                    <strong style="color: #856404;">⚠ Favicon файлы не найдены</strong>
+                                    <div style="margin-top: 0.5rem; color: #856404; font-size: 0.9rem;">
+                                        Загрузите PNG файл для автоматической генерации всех необходимых размеров
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            
+                            <form method="POST" enctype="multipart/form-data" style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                                <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
+                                <input type="file" name="favicon_file" accept=".png,.ico,.jpg,.jpeg" required 
+                                       style="padding: 0.5rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 0.9rem; cursor: pointer; flex: 1; min-width: 200px;">
+                                <button type="submit" name="upload_favicon" 
+                                        style="padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: all 0.3s ease; white-space: nowrap;">
+                                    📤 Загрузить и Сгенерировать
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 <?php elseif ($showContacts): ?>
                     <?php
