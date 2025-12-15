@@ -1,0 +1,99 @@
+{
+    "menu_title": "Europa Umzug",
+    "hero": {
+        "title": "Europa Umzug Wiesbaden – Ihr zuverlässiger Partner bei MUT Umzüge & Transport",
+        "description": "Planen Sie einen Europa Umzug Wiesbaden? MUT Umzüge & Transport bietet Ihnen einen professionellen Europäischen Umzugsservice für Ihren Umzug in die EU-Länder. Egal, ob Umzug Europa oder ein spezieller EU-Umzug, wir sorgen für einen reibungslosen Ablauf.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Alles über den Europa Umzug Wiesbaden",
+        "paragraphs": {
+            "0": "Ein Europa Umzug Wiesbaden ist eine komplexe Aufgabe, die gut geplant sein will. MUT Umzüge & Transport übernimmt für Sie den gesamten Umzugsprozess, egal ob es sich um einen Umzug Europa oder einen EU-Umzug handelt. Wir bieten Ihnen einen maßgeschneiderten Europäischen Umzugsservice, der sowohl für Privatkunden als auch für Unternehmen perfekt geeignet ist.",
+            "2": "Unser Team sorgt dafür, dass Ihr Umzug in die EU-Länder schnell, sicher und stressfrei vonstattengeht. Wir kümmern uns um alles – von der Planung und Organisation bis hin zum sicheren Transport Ihrer Möbel und persönlichen Gegenstände. Dabei garantieren wir eine pünktliche Lieferung und professionelle Handhabung jedes Details. Vertrauen Sie auf unsere langjährige Erfahrung und lassen Sie sich von unserem umfassenden Service überzeugen, der auf Ihre speziellen Bedürfnisse zugeschnitten ist."
+        }
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Ein Europa Umzug Wiesbaden mit MUT Umzüge & Transport ist ideal auf die Bedürfnisse sowohl von Privatkunden als auch von Unternehmen abgestimmt. Ob Sie als Privatperson in ein neues Zuhause innerhalb der EU ziehen oder als Unternehmen einen EU-Umzug planen – unser Team bietet Ihnen einen flexiblen und zuverlässigen Europäischen Umzugsservice, der alle Anforderungen erfüllt.",
+        "features": [
+            {
+                "title": "Fachgerechter Transport",
+                "text": "Unser Team sorgt dafür, dass Ihre Möbel sicher und unbeschädigt ankommen. Mit unserer langjährigen Erfahrung garantieren wir höchste Sorgfalt."
+            },
+            {
+                "title": "Versicherungsschutz inklusive",
+                "text": "Sie können beruhigt sein – wir versichern Ihre Habseligkeiten während des gesamten Umzugs. Sollte etwas passieren, sind Sie gesetzlich abgesichert."
+            },
+            {
+                "title": "Steuerfrei Umziehen",
+                "text": "NATO- und US-Soldaten profitieren von steuerfreien Umzugsservices durch VAT Forms – für weniger Umzugskosten."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "Wie es funktioniert",
+        "intro": "Ein Europa Umzug Wiesbaden mit MUT Umzüge & Transport ist einfach und stressfrei. Wir bieten Ihnen einen kompletten Europäischen Umzugsservice, der auf Ihre individuellen Bedürfnisse abgestimmt ist. Egal, ob es sich um einen Umzug Europa oder einen EU-Umzug handelt, unser erfahrenes Team begleitet Sie von Anfang bis Ende.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Ausführliche Beratung"
+            },
+            {
+                "number": "02",
+                "title": "Planung und Organisation"
+            },
+            {
+                "number": "03",
+                "title": "Sicheres Verpacken"
+            },
+            {
+                "number": "04",
+                "title": "Transport in EU-Länder"
+            },
+            {
+                "number": "05",
+                "title": "Pünktliche Lieferung"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [
+        {
+            "title": "Fachgerechter Transport",
+            "text": "Unser Team sorgt dafür, dass Ihre Möbel sicher und unbeschädigt ankommen. Mit unserer langjährigen Erfahrung garantieren wir höchste Sorgfalt."
+        },
+        {
+            "title": "Versicherungsschutz inklusive",
+            "text": "Sie können beruhigt sein – wir versichern Ihre Habseligkeiten während des gesamten Umzugs. Sollte etwas passieren, sind Sie gesetzlich abgesichert."
+        },
+        {
+            "title": "Steuerfrei Umziehen",
+            "text": "NATO- und US-Soldaten profitieren von steuerfreien Umzugsservices durch VAT Forms – für weniger Umzugskosten."
+        }
+    ],
+    "service_areas": [
+        "Frankfurt",
+        "Wiesbaden",
+        "Mainz",
+        "Offenbach",
+        "Oestrich-Winkel",
+        "Rüdesheim",
+        "Schlangenbad",
+        "Idstein",
+        "Groß-Gerau",
+        "Eschborn",
+        "Flörsheim",
+        "Ginsheim-Gustavsburg",
+        "Kelkheim",
+        "Kelsterbach",
+        "Mörfelden-Waldorf",
+        "Raunheim",
+        "Rüsselsheim",
+        "Trebur",
+        "Nauheim",
+        "Hofheim"
+    ]
+}

@@ -1,0 +1,103 @@
+{
+    "menu_title": "Regionaler und überregionaler Umzug",
+    "hero": {
+        "title": "Regionaler und Überregionaler Umzug mit MUT Umzüge & Transport - Flexibel und Zuverlässig",
+        "description": "Ob Sie innerhalb Ihrer Stadt oder in eine entfernte Region umziehen - bei MUT Umzüge & Transport sind wir Ihr verlässlicher Partner für regionale und überregionale Umzüge. Unser erfahrenes Team steht für Flexibilität, Professionalität und eine sorgfältige Abwicklung, damit Ihr Umzug reibungslos und stressfrei verläuft, egal wie weit die Reise geht.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Überblick",
+        "paragraphs": [
+            "Ein Umzug innerhalb Ihrer Stadt oder in der näheren Umgebung kann trotz der kürzeren Distanz Herausforderungen mit sich bringen. Wir sind mit den Gegebenheiten vor Ort bestens vertraut und wissen, wie wichtig es ist, den Umzug effizient zu gestalten.",
+            "Planen Sie einen Umzug in eine andere Stadt oder gar ein anderes Land? Ein überregionaler Umzug erfordert eine gründliche Planung und Organisation. Wir bei MUT Umzüge & Transport sind bestens darauf vorbereitet und bieten Ihnen umfassende Unterstützung für Ihren Umzug."
+        ]
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Wir legen großen Wert auf Diskretion und Vertraulichkeit und sorgen dafür, dass alle persönlichen Informationen und Umzugsdetails vertraulich behandelt werden.",
+        "features": [
+            {
+                "title": "Regionaler Umzug - Ihr Umzugsexperte vor Ort",
+                "text": "Ein Umzug innerhalb Ihrer Stadt oder in der näheren Umgebung kann trotz der kürzeren Distanz Herausforderungen mit sich bringen. Wir sind mit den Gegebenheiten vor Ort bestens vertraut und wissen, wie wichtig es ist, den Umzug effizient zu gestalten. Unser regionaler Umzugsservice bietet Ihnen eine zeitnahe Planung und Organisation, eine professionelle Verpackung Ihrer Habseligkeiten, erfahrene Mitarbeiter und eine pünktliche und zuverlässige Durchführung."
+            },
+            {
+                "title": "Überregionaler Umzug - Komfortabel und Sicher",
+                "text": "Planen Sie einen Umzug in eine andere Stadt oder gar ein anderes Land? Ein überregionaler Umzug erfordert eine gründliche Planung und Organisation. Wir bei MUT Umzüge & Transport sind bestens darauf vorbereitet und bieten Ihnen: eine umfassende Beratung und Planung, die Möglichkeit Ihre persönlichen Anforderungen zu berücksichtigen, einen zuverlässigen Transport Ihrer Güter, Unterstützung bei Zoll- und Einreisebestimmungen und die Gewissheit, dass Ihr Umzug in den Händen erfahrener Profis liegt."
+            },
+            {
+                "title": "Vertrauen Sie auf unsere Erfahrung",
+                "text": "Wir legen großen Wert auf Diskretion und Vertraulichkeit und sorgen dafür, dass alle persönlichen Informationen und Umzugsdetails Ihrer Mitarbeiterinnen und Mitarbeiter vertraulich behandelt werden. Unsere geschulten Mitarbeiterinnen und Mitarbeiter gehen mit höchster Sensibilität vor und gewährleisten einen vertrauensvollen Umgang mit allen Belangen rund um den Mitarbeiterumzug."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "Wie es funktioniert",
+        "intro": "Unser erfahrenes Team steht für Flexibilität, Professionalität und eine sorgfältige Abwicklung, damit Ihr Umzug reibungslos und stressfrei verläuft.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Beratung und Planung"
+            },
+            {
+                "number": "02",
+                "title": "Maßgeschneiderte Lösung"
+            },
+            {
+                "number": "03",
+                "title": "Professionelle Verpackung"
+            },
+            {
+                "number": "04",
+                "title": "Sicherer Transport"
+            },
+            {
+                "number": "05",
+                "title": "Zuverlässige Durchführung"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [
+        {
+            "title": "Zeitnahe Planung",
+            "text": "Eine zeitnahe Planung und Organisation, damit Ihr Umzug reibungslos vonstatten geht."
+        },
+        {
+            "title": "Professionelle Verpackung",
+            "text": "Eine professionelle Verpackung Ihrer Habseligkeiten, um Transportschäden zu vermeiden."
+        },
+        {
+            "title": "Erfahrene Mitarbeiter",
+            "text": "Erfahrene Mitarbeiter, die Ihr Eigentum sicher und sorgfältig in Ihr neues Zuhause bringen."
+        },
+        {
+            "title": "Pünktliche Durchführung",
+            "text": "Eine pünktliche und zuverlässige Durchführung, damit Sie schnell in Ihrem neuen Heim ankommen."
+        }
+    ],
+    "service_areas": [
+        "Frankfurt",
+        "Wiesbaden",
+        "Mainz",
+        "Offenbach",
+        "Oestrich-Winkel",
+        "Rüdesheim",
+        "Schlangenbad",
+        "Idstein",
+        "Groß-Gerau",
+        "Eschborn",
+        "Flörsheim",
+        "Ginsheim-Gustavsburg",
+        "Kelkheim",
+        "Kelsterbach",
+        "Mörfelden-Waldorf",
+        "Raunheim",
+        "Rüsselsheim",
+        "Trebur",
+        "Nauheim",
+        "Hofheim"
+    ]
+}

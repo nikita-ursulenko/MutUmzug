@@ -1,8 +1,5 @@
 <?php
 // Определяем корень проекта
-// Файл находится в: /page/lagerhaus/umzug/index.php
-// __DIR__ = /page/lagerhaus/umzug
-// dirname(dirname(dirname(__DIR__))) = корень проекта
 $rootDir = dirname(dirname(dirname(__DIR__)));
 
 // Подключаем компоненты
@@ -29,7 +26,7 @@ require_once $rootDir . '/Layout/header.php';
                 </div>
             </div>
             <div class="umzug-hero-image-wrapper">
-                <?= Image::render('/assets/images/lagerhouse/umzug.jpg', 'Umzug auf lange Distanz - MUT Umzüge & Transport', ['class' => 'umzug-hero-image']); ?>
+                <?= Image::render('/assets/images/lagerhouse/umzug.jpg', 'Umzug - MUT Umzüge & Transport', ['class' => 'umzug-hero-image']); ?>
             </div>
         </div>
     </section>
@@ -39,48 +36,18 @@ require_once $rootDir . '/Layout/header.php';
             'overview' => [
                 'title' => 'Überblick',
                 'paragraphs' => [
-                    'Umzüge über lange Distanzen bringen einzigartige Herausforderungen mit sich - von sorgfältiger Planung und präziser Koordination bis hin zum sicheren Transport zwischen Städten oder sogar im ganzen Land. Wir spezialisieren uns darauf, große Umzüge klein erscheinen zu lassen, indem wir jedes Detail mit Professionalität und Sorgfalt handhaben.',
-                    'Unsere Umzugsdienste über lange Distanzen sind auf Ihre Bedürfnisse zugeschnitten, egal, ob Sie für Arbeit, Familie oder einen Neuanfang umziehen. Mit unserem erfahrenen Team, transparenten Preisen und bundesweiter Abdeckung stellen wir sicher, dass Ihre Güter sicher reisen und pünktlich ankommen - egal wie weit Sie gehen.'
                 ]
             ],
             'why_choose' => [
                 'title' => 'Warum uns wählen',
-                'intro' => 'Wir verstehen, dass ein Umzug über lange Distanzen mehr ist als nur eine Reise - es ist ein wichtiger Übergang im Leben. Deshalb konzentrieren wir uns auf Zuverlässigkeit, Sicherheit und klare Kommunikation in jedem Schritt.',
+                'intro' => '',
                 'features' => [
-                    [
-                        'title' => 'Bundesweite Abdeckung:',
-                        'text' => 'Egal wohin Sie gehen, wir bieten Dienstleistungen in wichtigen Städten und Bundesstaaten der USA an'
-                    ],
-                    [
-                        'title' => 'Komplette Dienstleistungen:',
-                        'text' => 'Von professioneller Verpackung bis zur Entladung am neuen Standort - wir übernehmen alles, sodass Sie keinen Finger rühren müssen.'
-                    ],
-                    [
-                        'title' => 'Dedizierter Umzugs-Koordinator:',
-                        'text' => 'Sie haben einen einzigen Ansprechpartner, der Ihren Umzug organisiert und ihn von Anfang bis Ende stressfrei hält.'
-                    ],
-                    [
-                        'title' => 'Transparente Preise:',
-                        'text' => 'Keine versteckten Gebühren oder Überraschungskosten - nur klare und ehrliche Schätzungen basierend auf Entfernung und Gewicht.'
-                    ]
                 ]
             ],
             'how_it_works' => [
                 'title' => 'Wie es funktioniert',
-                'intro' => 'Wir haben die Umzugserfahrung in einen einfachen 3-Schritte-Prozess vereinfacht, der Schnelligkeit, Sicherheit und Seelenfrieden gewährleistet. So verläuft Ihre Reise mit uns:',
+                'intro' => '',
                 'steps' => [
-                    [
-                        'number' => '01',
-                        'title' => 'Kostenloses Angebot erhalten'
-                    ],
-                    [
-                        'number' => '02',
-                        'title' => 'Terminvereinbarung und Vorbereitung'
-                    ],
-                    [
-                        'number' => '03',
-                        'title' => 'Umzug und Lieferung'
-                    ]
                 ]
             ]
         ],
@@ -110,26 +77,6 @@ require_once $rootDir . '/Layout/header.php';
                     <div class="umzug-info-header">
                         <h5 class="umzug-info-title">Was enthalten ist</h5>
                         <ul class="umzug-included-list">
-                            <li class="umzug-included-item">
-                                <strong class="umzug-included-title">Professionelle Verpackung und Auspacken:</strong>
-                                <span class="umzug-included-text">Wir verpacken, schützen und organisieren Ihre Habseligkeiten sorgfältig und packen sie dann sicher in Ihrem neuen Zuhause aus.</span>
-                            </li>
-                            <li class="umzug-included-item">
-                                <strong class="umzug-included-title">Sichere Beladung und Transport:</strong>
-                                <span class="umzug-included-text">Unsere erfahrenen Umzugshelfer verwenden moderne Ausrüstung und sichere Techniken, um sicherzustellen, dass alles sicher über lange Distanzen transportiert wird.</span>
-                            </li>
-                            <li class="umzug-included-item">
-                                <strong class="umzug-included-title">Möbelmontage und -demontage:</strong>
-                                <span class="umzug-included-text">Wir demontieren Betten, Tische und andere Möbelstücke und montieren sie dann genau dort wieder zusammen, wo Sie sie brauchen.</span>
-                            </li>
-                            <li class="umzug-included-item">
-                                <strong class="umzug-included-title">Echtzeit-Verfolgung und Kommunikation:</strong>
-                                <span class="umzug-included-text">Bleiben Sie mit regelmäßigen Updates und direktem Kontakt zu Ihrem persönlichen Umzugs-Koordinator auf dem Laufenden.</span>
-                            </li>
-                            <li class="umzug-included-item">
-                                <strong class="umzug-included-title">Grundversicherung:</strong>
-                                <span class="umzug-included-text">Ihre Gegenstände sind mit einer Abdeckung geschützt, die den Industriestandards entspricht. Optionale Vollwertabdeckung verfügbar.</span>
-                            </li>
                         </ul>
                     </div>
                 </div>
@@ -139,17 +86,13 @@ require_once $rootDir . '/Layout/header.php';
                     <div class="umzug-info-header">
                         <h5 class="umzug-info-title">Servicebereiche</h5>
                         <div class="umzug-service-areas">
-                            <div class="umzug-service-area-tag">New York</div>
-                            <div class="umzug-service-area-tag">Washington</div>
-                            <div class="umzug-service-area-tag">Pennsylvania</div>
-                            <div class="umzug-service-area-tag">California</div>
-                            <div class="umzug-service-area-tag">Illinois</div>
-                            <div class="umzug-service-area-tag">Arizona</div>
-                            <div class="umzug-service-area-tag">Florida</div>
-                            <div class="umzug-service-area-tag">Georgia</div>
-                            <div class="umzug-service-area-tag">Colorado</div>
-                            <div class="umzug-service-area-tag">Texas</div>
-                            <div class="umzug-service-area-tag">Newzlend</div>
+                            <div class="umzug-service-area-tag">Taunus</div>
+                            <div class="umzug-service-area-tag">Rheingau</div>
+                            <div class="umzug-service-area-tag">Rheinhessen</div>
+                            <div class="umzug-service-area-tag">Frankfurt / Main-Taunus</div>
+                            <div class="umzug-service-area-tag">Frankfurt</div>
+                            <div class="umzug-service-area-tag">Wetterau</div>
+                            <div class="umzug-service-area-tag">Darmstadt</div>
                         </div>
                     </div>
                 </div>
@@ -282,4 +225,3 @@ require_once $rootDir . '/Layout/header.php';
 // Подключаем footer
 require_once $rootDir . '/Layout/footer.php';
 ?>
-

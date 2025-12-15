@@ -1,0 +1,36 @@
+{
+    "menu_title": "",
+    "hero": {
+        "title": "Umzüge über lange Distanzen",
+        "description": "Egal, ob Sie für Arbeit, Familie oder einen Neuanfang umziehen — wir übernehmen alle schweren Aufgaben von Anfang bis Ende.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Überblick",
+        "paragraphs": []
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "",
+        "features": []
+    },
+    "how_it_works": {
+        "title": "Wie es funktioniert",
+        "intro": "",
+        "steps": []
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [],
+    "service_areas": [
+        "Taunus",
+        "Rheingau",
+        "Rheinhessen",
+        "Frankfurt / Main-Taunus",
+        "Frankfurt",
+        "Wetterau",
+        "Darmstadt"
+    ]
+}

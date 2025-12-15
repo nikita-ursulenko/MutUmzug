@@ -1,0 +1,107 @@
+{
+    "menu_title": "Firmenumzug",
+    "hero": {
+        "title": "Firmenumzug mit MUT Umzüge & Transport - Für einen reibungslosen Neustart",
+        "description": "Ein Firmenumzug ist ein bedeutsamer Schritt für jedes Unternehmen und erfordert eine professionelle und gut durchdachte Umsetzung. Bei MUT Umzüge & Transport stehen wir Ihnen als zuverlässiger Partner zur Seite, um Ihren Firmenumzug reibungslos und effizient zu gestalten. Unser Ziel ist es, dass Ihr Unternehmen nahtlos in den neuen Räumlichkeiten durchstarten kann.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Überblick",
+        "paragraphs": [
+            "Ein Firmenumzug ist ein bedeutsamer Schritt für jedes Unternehmen und erfordert eine professionelle und gut durchdachte Umsetzung. Bei MUT Umzüge & Transport stehen wir Ihnen als zuverlässiger Partner zur Seite, um Ihren Firmenumzug reibungslos und effizient zu gestalten. Unser Ziel ist es, dass Ihr Unternehmen nahtlos in den neuen Räumlichkeiten durchstarten kann.",
+            "Unser erfahrenes Team arbeitet eng mit Ihnen zusammen, um Ihren Firmenumzug detailliert zu planen. Wir besprechen Ihre Anforderungen und Wünsche, um einen individuellen Umzugsplan zu erstellen, der optimal auf die Bedürfnisse Ihres Unternehmens zugeschnitten ist."
+        ]
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Wir verstehen, dass ein Firmenumzug mehr ist als nur ein Transport – es ist ein wichtiger Übergang für Ihr Unternehmen. Deshalb konzentrieren wir uns auf Zuverlässigkeit, Sicherheit und klare Kommunikation in jedem Schritt.",
+        "features": [
+            {
+                "title": "Professionelle Planung für Ihren Firmenumzug",
+                "text": "Unser erfahrenes Team arbeitet eng mit Ihnen zusammen, um Ihren Firmenumzug detailliert zu planen. Wir besprechen Ihre Anforderungen und Wünsche, um einen individuellen Umzugsplan zu erstellen, der optimal auf die Bedürfnisse Ihres Unternehmens zugeschnitten ist. Dabei berücksichtigen wir auch spezielle Anforderungen, die ein Firmenumzug mit sich bringen kann, wie die Minimierung von Ausfallzeiten oder die Sicherung von sensiblen Unternehmensdaten."
+            },
+            {
+                "title": "Effizienter Transport Ihrer Geschäftsausstattung",
+                "text": "Wir transportieren Ihre Geschäftsausstattung, Büromöbel, IT-Infrastruktur und sonstiges Inventar mit größter Sorgfalt und Effizienz. Unsere geschulten Mitarbeiter verpacken alles fachgerecht, um Transportschäden zu minimieren und gewährleisten eine sichere Beförderung Ihrer Unternehmensgüter."
+            },
+            {
+                "title": "Minimierung von Ausfallzeiten",
+                "text": "Wir wissen, dass Zeit im Geschäftsleben kostbar ist. Deshalb arbeiten wir effizient und termingerecht, um die Ausfallzeiten Ihres Unternehmens während des Firmenumzugs so gering wie möglich zu halten. Wir planen den Umzug so, dass Ihre Geschäftstätigkeit möglichst wenig beeinträchtigt wird."
+            },
+            {
+                "title": "Diskretion und Vertraulichkeit",
+                "text": "Bei einem Firmenumzug ist die Vertraulichkeit Ihrer Unternehmensdaten und sensiblen Informationen von größter Bedeutung. Unsere Mitarbeiter gehen mit höchster Diskretion vor und gewährleisten einen vertrauensvollen Umgang mit Ihren geschäftlichen Angelegenheiten."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "Wie es funktioniert",
+        "intro": "Unser Firmenumzugsservice wird in mehreren klar strukturierten Schritten durchgeführt, um Ihnen einen reibungslosen Ablauf zu gewährleisten.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Beratung und Planung"
+            },
+            {
+                "number": "02",
+                "title": "Vorbereitung und Verpackung"
+            },
+            {
+                "number": "03",
+                "title": "Demontage und Transport"
+            },
+            {
+                "number": "04",
+                "title": "Montage und Einrichtung"
+            },
+            {
+                "number": "05",
+                "title": "Abschluss und Übergabe"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [
+        {
+            "title": "Demontage und Montage Ihrer Büromöbel",
+            "text": "Wir demontieren Ihre Büromöbel sorgfältig und setzen sie am neuen Standort wieder fachgerecht zusammen. Unsere Experten kümmern sich um jede Schraube und jeden Scharnier, damit Ihre Möbel in perfektem Zustand ankommen."
+        },
+        {
+            "title": "IT-Transport und Einrichtung",
+            "text": "Unsere Spezialisten transportieren Ihre IT-Ausrüstung sicher und richten sie am neuen Standort professionell ein. Wir sorgen dafür, dass Ihre Computer, Server und Netzwerke schnell wieder einsatzbereit sind."
+        },
+        {
+            "title": "Möbel- und Inventarlagerung",
+            "text": "Falls zwischen Auszug und Einzug eine Wartezeit besteht, bieten wir sichere Lagerungsmöglichkeiten für Ihre Möbel und Ihr Inventar. Unsere Lagerräume sind klimakontrolliert und versichert."
+        },
+        {
+            "title": "Entsorgung und Recycling nicht mehr benötigter Gegenstände",
+            "text": "Wir helfen Ihnen bei der Entsorgung von nicht mehr benötigten Gegenständen und sorgen für umweltgerechtes Recycling. So können Sie sich auf das Wesentliche konzentrieren."
+        }
+    ],
+    "service_areas": [
+        "Frankfurt",
+        "Wiesbaden",
+        "Mainz",
+        "Offenbach",
+        "Oestrich-Winkel",
+        "Rüdesheim",
+        "Schlangenbad",
+        "Idstein",
+        "Groß-Gerau",
+        "Eschborn",
+        "Flörsheim",
+        "Ginsheim-Gustavsburg",
+        "Kelkheim",
+        "Kelsterbach",
+        "Mörfelden-Waldorf",
+        "Raunheim",
+        "Rüsselsheim",
+        "Trebur",
+        "Nauheim",
+        "Hofheim"
+    ]
+}

@@ -1,0 +1,112 @@
+{
+    "menu_title": "Überseeumzug",
+    "hero": {
+        "title": "Überseeumzug Wiesbaden – Ihr Partner für stressfreie Umzüge mit MUT Umzüge & Transport",
+        "description": "Planen Sie einen Überseeumzug Wiesbaden? MUT Umzüge & Transport hilft Ihnen mit professionellem Service beim Umzug nach Übersee. Wir bieten Ihnen alles rund um den Internationalen Seetransport, die Übersee-Umzugsspedition und den Fernumzug Übersee.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Alles über Überseeumzug Wiesbaden",
+        "paragraphs": [
+            "Ein Überseeumzug Wiesbaden ist eine große Herausforderung, aber mit der Unterstützung von MUT Umzüge & Transport wird der ganze Prozess unkompliziert und stressfrei. Wenn Sie in eine andere Ecke der Welt umziehen möchten, sei es aus beruflichen oder privaten Gründen, bieten wir Ihnen alles, was Sie für einen reibungslosen Umzug benötigen. Unsere erfahrenen Experten begleiten Sie von der ersten Planung bis zum endgültigen Zielort. Dabei kümmern wir uns um alles, von der sicheren Verpackung Ihrer Habseligkeiten bis zum Internationalen Seetransport.",
+            "Der Umzug nach Übersee erfordert eine detaillierte Organisation. Es gibt viele logistische Aspekte zu beachten, von Zollbestimmungen bis hin zu den besten Transportwegen. Wir helfen Ihnen, den richtigen Plan zu erstellen, damit Sie sich keine Sorgen machen müssen. Unser Service umfasst auch die Übersee-Umzugsspedition, die eine zuverlässige Durchführung des Umzugs sicherstellt. Zudem bieten wir Ihnen Unterstützung beim Fernumzug Übersee, um auch große Distanzen mit größter Sorgfalt und Effizienz zu überbrücken. Vertrauen Sie auf unsere Erfahrung, um Ihren Überseeumzug Wiesbaden problemlos zu realisieren."
+        ]
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Professionelle Dienstleistungen für Überseeumzüge ab Wiesbaden. Wir bieten individuelle Lösungen für jeden Umzug – lokal und international.",
+        "features": [
+            {
+                "title": "Individuelle Lösungen",
+                "text": "Individuelle Lösungen für jeden Umzug – lokal und international. Wir passen unsere Dienstleistungen an Ihre spezifischen Bedürfnisse an."
+            },
+            {
+                "title": "Sicherer Transport",
+                "text": "Sicherer Transport von Möbeln, Elektronik und empfindlichen Gegenständen. Wir gewährleisten, dass Ihre Habseligkeiten sicher und unbeschädigt ankommen."
+            },
+            {
+                "title": "Erfahrene Umzugsprofis",
+                "text": "Erfahrene Umzugsprofis, die ihre Arbeit beherrschen. Unser Team verfügt über langjährige Erfahrung im Internationalen Seetransport und der Übersee-Umzugsspedition."
+            },
+            {
+                "title": "Flexibilität",
+                "text": "Flexibilität bei kurzfristigen Anfragen und besonderen Anforderungen. Wir passen uns Ihren Zeitplänen und Bedürfnissen an."
+            },
+            {
+                "title": "Perfekt abgestimmt auf Privatkunden und Unternehmen",
+                "text": "Ein Überseeumzug Wiesbaden mit MUT Umzüge & Transport ist speziell auf die Bedürfnisse von Privatkunden und Unternehmen zugeschnitten. Ganz gleich, ob Sie als Privatperson ins Ausland ziehen oder als Unternehmen einen Umzug nach Übersee organisieren müssen – wir bieten Ihnen maßgeschneiderte Lösungen."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "So funktioniert unsere Überseeumzug Wiesbaden",
+        "intro": "Ein Überseeumzug Wiesbaden mit MUT Umzüge & Transport ist gut durchdacht und strukturiert. Vom ersten Beratungsgespräch bis zum endgültigen Zielort sorgen wir für einen reibungslosen Ablauf.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Detaillierte Planung"
+            },
+            {
+                "number": "02",
+                "title": "Individueller Zeitplan"
+            },
+            {
+                "number": "03",
+                "title": "Sichere Verpackung"
+            },
+            {
+                "number": "04",
+                "title": "Internationaler Seetransport"
+            },
+            {
+                "number": "05",
+                "title": "Zollabwicklung und Lieferung"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [
+        {
+            "title": "Fachgerechter Transport",
+            "text": "Unser Team sorgt dafür, dass Ihre Möbel sicher und unbeschädigt ankommen. Mit unserer langjährigen Erfahrung garantieren wir höchste Sorgfalt."
+        },
+        {
+            "title": "Versicherungsschutz inklusive",
+            "text": "Sie können beruhigt sein – wir versichern Ihre Habseligkeiten während des gesamten Umzugs. Sollte etwas passieren, sind Sie gesetzlich abgesichert."
+        },
+        {
+            "title": "Steuerfrei Umziehen",
+            "text": "NATO- und US-Soldaten profitieren von steuerfreien Umzugsservices durch VAT Forms – für weniger Umzugskosten."
+        },
+        {
+            "title": "Komplette Zollabwicklung",
+            "text": "Wir übernehmen die komplette Zollabwicklung, sodass Sie sich um nichts kümmern müssen."
+        }
+    ],
+    "service_areas": [
+        "Frankfurt",
+        "Wiesbaden",
+        "Mainz",
+        "Offenbach",
+        "Oestrich-Winkel",
+        "Rüdesheim",
+        "Schlangenbad",
+        "Idstein",
+        "Groß-Gerau",
+        "Eschborn",
+        "Flörsheim",
+        "Ginsheim-Gustavsburg",
+        "Kelkheim",
+        "Kelsterbach",
+        "Mörfelden-Waldorf",
+        "Raunheim",
+        "Rüsselsheim",
+        "Trebur",
+        "Nauheim",
+        "Hofheim"
+    ]
+}
+

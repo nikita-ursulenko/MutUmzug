@@ -1,0 +1,106 @@
+{
+    "menu_title": "Privatumzug",
+    "hero": {
+        "title": "Privatumzug mit MUT Umzüge & Transport",
+        "description": "Planen Sie einen Privatumzug Wiesbaden in nächster Zeit? Bei MUT Umzüge & Transport stehen wir Ihnen mit unserem erfahrenen Team und unserer Expertise zur Seite, um Ihren Privatumzug zu einem reibungslosen und stressfreien Erlebnis zu machen.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Unsere maßgeschneiderte Lösungen",
+        "paragraphs": [
+            "Wir wissen, dass jeder Privatumzug einzigartig ist und individuelle Anforderungen mit sich bringt. Deshalb bieten wir maßgeschneiderte Lösungen, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind. Egal, ob Sie in eine neue Wohnung, ein Haus oder ein anderes Land umziehen, unser professionelles Team unterstützt Sie von Anfang bis Ende."
+        ]
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Bei MUT Umzüge & Transport bieten wir Ihnen professionelle Dienstleistungen für Ihren Privatumzug, die höchste Qualität und Zuverlässigkeit garantieren.",
+        "features": [
+            {
+                "title": "Beratung und Planung",
+                "text": "Ein erfolgreicher Privatumzug beginnt mit einer gründlichen Planung. Unser Team steht Ihnen zur Seite, um alle Aspekte Ihres Umzugs zu besprechen und einen detaillierten Umzugsplan zu erstellen. Wir nehmen uns die Zeit, um Ihre Bedürfnisse und Wünsche zu verstehen, damit der Umzug reibungslos verläuft und Sie sich auf das Wesentliche konzentrieren können."
+            },
+            {
+                "title": "Sichere Verpackung und Transport",
+                "text": "Die Sicherheit Ihrer persönlichen Gegenstände liegt uns am Herzen. Unsere erfahrenen Umzugsspezialisten verpacken Ihre Möbel und Besitztümer mit äußerster Sorgfalt, um sie während des Transports optimal zu schützen. Wir verwenden hochwertiges Verpackungsmaterial und moderne Techniken, um Transportschäden zu minimieren und eine sichere Lieferung zu gewährleisten."
+            },
+            {
+                "title": "Modernste Ausstattung und Fahrzeuge",
+                "text": "Unsere Umzugsfahrzeuge sind mit fortschrittlicher Technologie und Sicherheitseinrichtungen ausgestattet, um einen reibungslosen Transport Ihrer Güter zu gewährleisten. Unser Fuhrpark wird regelmäßig gewartet und erfüllt höchste Standards, damit Ihre Gegenstände sicher an Ihrem neuen Wohnort ankommen."
+            },
+            {
+                "title": "Zuverlässige Termineinhaltung",
+                "text": "Wir wissen, dass Zeit eine wertvolle Ressource ist, daher halten wir uns strikt an die vereinbarten Termine. Sie können sich darauf verlassen, dass wir pünktlich sind und Ihren Privatumzug gemäß Ihrem Zeitplan durchführen."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "Wie es funktioniert",
+        "intro": "Unser erfahrenes Team begleitet Sie durch den gesamten Umzugsprozess, von der ersten Beratung bis zur Ankunft am neuen Wohnort.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Beratung und Planung"
+            },
+            {
+                "number": "02",
+                "title": "Terminvereinbarung"
+            },
+            {
+                "number": "03",
+                "title": "Verpackung und Vorbereitung"
+            },
+            {
+                "number": "04",
+                "title": "Transport und Lieferung"
+            },
+            {
+                "number": "05",
+                "title": "Aufbau und Einrichtung"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [
+        {
+            "title": "Beratung und Planung",
+            "text": "Gründliche Planung und detaillierter Umzugsplan, abgestimmt auf Ihre individuellen Bedürfnisse und Wünsche."
+        },
+        {
+            "title": "Sichere Verpackung",
+            "text": "Professionelle Verpackung Ihrer Möbel und Besitztümer mit hochwertigem Material und modernen Techniken."
+        },
+        {
+            "title": "Pünktliche Termineinhaltung",
+            "text": "Strikte Einhaltung der vereinbarten Termine, damit Ihr Umzug gemäß Ihrem Zeitplan verläuft."
+        },
+        {
+            "title": "Entspannt ankommen",
+            "text": "Unser zuvorkommendes Team unterstützt Sie beim Be- und Entladen, dem Aufbau von Möbeln und allen weiteren Anforderungen."
+        }
+    ],
+    "service_areas": [
+        "Frankfurt",
+        "Wiesbaden",
+        "Mainz",
+        "Offenbach",
+        "Oestrich-Winkel",
+        "Rüdesheim",
+        "Schlangenbad",
+        "Idstein",
+        "Groß-Gerau",
+        "Eschborn",
+        "Flörsheim",
+        "Ginsheim-Gustavsburg",
+        "Kelkheim",
+        "Kelsterbach",
+        "Mörfelden-Waldorf",
+        "Raunheim",
+        "Rüsselsheim",
+        "Trebur",
+        "Nauheim",
+        "Hofheim"
+    ]
+}

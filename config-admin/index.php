@@ -295,8 +295,10 @@ $action = $_GET['action'] ?? 'list';
 $showPages = isset($_GET['pages']) || $action === 'pages';
 $showContacts = isset($_GET['contacts']) || $action === 'contacts';
 $showSettings = isset($_GET['settings']) || $action === 'settings';
+$showPagesManagement = isset($_GET['pages_management']) || $action === 'pages_management';
 $pagePath = $_GET['page'] ?? '';
 $componentName = isset($_GET['component']) ? $_GET['component'] : '';
+$pageSlug = $_GET['page_slug'] ?? ''; // Для управления страницами lagerhaus
 
 // Валидация пути страницы (защита от path traversal)
 if (!empty($pagePath) && !SecurityHelper::validatePagePath($pagePath)) {
@@ -430,6 +432,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_meta'])) {
                         }
                     }
                 }
+        }
+    }
+}
+
+/**
+ * Обрабатывает загрузку изображения для страниц lagerhaus
+ * @param array $file Массив из $_FILES
+ * @param string $baseDir Базовая директория (например, 'lagerhouse')
+ * @param string $slug Slug страницы
+ * @param string $imageType Тип изображения (например, 'hero', 'gallery_1', 'gallery_2')
+ * @return array ['success' => bool, 'path' => string|null, 'error' => string|null]
+ */
+function handleImageUpload($file, $baseDir, $slug, $imageType) {
+    $uploadDir = dirname(__DIR__) . "/assets/images/{$baseDir}/{$slug}/";
+    if (!is_dir($uploadDir)) {
+        @mkdir($uploadDir, 0755, true);
+    }
+    
+    $allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    $maxSize = 10 * 1024 * 1024; // 10MB
+    
+    // Валидация типа файла
+    $mimeType = getMimeType($file['tmp_name'], $file['name']);
+    
+    if (!in_array($mimeType, $allowedTypes)) {
+        return ['success' => false, 'path' => null, 'error' => "❌ Неподдерживаемый тип файла. Разрешены: JPG, PNG, GIF, WebP"];
+    } elseif ($file['size'] > $maxSize) {
+        return ['success' => false, 'path' => null, 'error' => "❌ Файл слишком большой. Максимальный размер: 10MB"];
+    } else {
+        // Генерируем уникальное имя файла
+        $extension = pathinfo($file['name'], PATHINFO_EXTENSION) ?: 'jpg';
+        // Очищаем extension от опасных символов
+        $extension = preg_replace('/[^a-zA-Z0-9]/', '', strtolower($extension));
+        if (empty($extension)) {
+            // Определяем расширение по MIME типу
+            $mimeToExt = [
+                'image/jpeg' => 'jpg',
+                'image/jpg' => 'jpg',
+                'image/png' => 'png',
+                'image/gif' => 'gif',
+                'image/webp' => 'webp'
+            ];
+            $extension = $mimeToExt[$mimeType] ?? 'jpg';
+        }
+        $fileName = $imageType . '_' . time() . '.' . $extension;
+        $targetPath = $uploadDir . $fileName;
+        
+        if (move_uploaded_file($file['tmp_name'], $targetPath)) {
+            $imagePath = "/assets/images/{$baseDir}/{$slug}/{$fileName}";
+            SecurityHelper::logAction('PAGE_IMAGE_UPLOADED', "Slug: {$slug}, Type: {$imageType}, File: {$fileName}");
+            return ['success' => true, 'path' => $imagePath, 'error' => null];
+        } else {
+            return ['success' => false, 'path' => null, 'error' => "❌ Ошибка при загрузке файла. Проверьте права на запись в assets/images/{$baseDir}/{$slug}/"];
         }
     }
 }
@@ -929,6 +984,436 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_images'])) {
             } else {
                 $message = "❌ Ошибка при сохранении. Проверьте права на запись в config/pages/";
                 SecurityHelper::logAction('SAVE_IMAGES_FAILED', "Path: {$path}");
+            }
+        }
+    }
+}
+
+// Обработка сохранения страницы lagerhaus (создание/редактирование)
+// Должна быть ДО начала HTML вывода, чтобы header() работал корректно
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_page'])) {
+    if (!isset($_POST['csrf_token']) || !SecurityHelper::validateCSRFToken($_POST['csrf_token'])) {
+        $message = "❌ Ошибка безопасности. Обновите страницу и попробуйте снова.";
+    } else {
+        $slug = trim($_POST['page_slug'] ?? '');
+        $menuTitle = trim($_POST['menu_title'] ?? '');
+        $heroTitle = trim($_POST['hero_title'] ?? '');
+        $heroDescription = trim($_POST['hero_description'] ?? '');
+        $uploadError = null;
+        
+        // Обработка загрузки hero изображения
+        $heroImage = trim($_POST['hero_image'] ?? '/assets/images/lagerhouse/umzug.jpg');
+        if (isset($_FILES['hero_image_file']) && $_FILES['hero_image_file']['error'] === UPLOAD_ERR_OK) {
+            $uploadResult = handleImageUpload($_FILES['hero_image_file'], 'lagerhouse', $slug, 'hero');
+            if ($uploadResult['success']) {
+                $heroImage = $uploadResult['path'];
+            } else {
+                $uploadError = $uploadResult['error'];
+            }
+        }
+        
+        // Overview
+        $overviewTitle = trim($_POST['overview_title'] ?? 'Überblick');
+        $overviewParagraphs = array_filter(array_map('trim', explode("\n", $_POST['overview_paragraphs'] ?? '')));
+        
+        // Why Choose
+        $whyChooseTitle = trim($_POST['why_choose_title'] ?? 'Warum uns wählen');
+        $whyChooseIntro = trim($_POST['why_choose_intro'] ?? '');
+        $whyChooseFeatures = [];
+        for ($i = 1; $i <= 10; $i++) {
+            $featureTitle = trim($_POST["why_choose_feature_{$i}_title"] ?? '');
+            $featureText = trim($_POST["why_choose_feature_{$i}_text"] ?? '');
+            if (!empty($featureTitle) || !empty($featureText)) {
+                $whyChooseFeatures[] = ['title' => $featureTitle, 'text' => $featureText];
+            }
+        }
+        
+        // How it works
+        $howItWorksTitle = trim($_POST['how_it_works_title'] ?? 'Wie es funktioniert');
+        $howItWorksIntro = trim($_POST['how_it_works_intro'] ?? '');
+        $howItWorksSteps = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $stepNumber = trim($_POST["how_it_works_step_{$i}_number"] ?? '');
+            $stepTitle = trim($_POST["how_it_works_step_{$i}_title"] ?? '');
+            if (!empty($stepNumber) || !empty($stepTitle)) {
+                $howItWorksSteps[] = ['number' => $stepNumber, 'title' => $stepTitle];
+            }
+        }
+        
+        // Обработка загрузки gallery изображений
+        $galleryImage1 = trim($_POST['gallery_image_1'] ?? '/assets/images/lagerhouse/umzug/cta1.png');
+        if (isset($_FILES['gallery_image_1_file']) && $_FILES['gallery_image_1_file']['error'] === UPLOAD_ERR_OK) {
+            if (empty($uploadError)) {
+                $uploadResult = handleImageUpload($_FILES['gallery_image_1_file'], 'lagerhouse', $slug, 'gallery_1');
+                if ($uploadResult['success']) {
+                    $galleryImage1 = $uploadResult['path'];
+                } else {
+                    $uploadError = $uploadResult['error'];
+                }
+            }
+        }
+        
+        $galleryImage2 = trim($_POST['gallery_image_2'] ?? '/assets/images/lagerhouse/umzug/cta2.jpg');
+        if (isset($_FILES['gallery_image_2_file']) && $_FILES['gallery_image_2_file']['error'] === UPLOAD_ERR_OK) {
+            if (empty($uploadError)) {
+                $uploadResult = handleImageUpload($_FILES['gallery_image_2_file'], 'lagerhouse', $slug, 'gallery_2');
+                if ($uploadResult['success']) {
+                    $galleryImage2 = $uploadResult['path'];
+                } else {
+                    $uploadError = $uploadResult['error'];
+                }
+            }
+        }
+        
+        // What is included
+        $includedItems = [];
+        for ($i = 1; $i <= 10; $i++) {
+            $itemTitle = trim($_POST["included_item_{$i}_title"] ?? '');
+            $itemText = trim($_POST["included_item_{$i}_text"] ?? '');
+            if (!empty($itemTitle) || !empty($itemText)) {
+                $includedItems[] = ['title' => $itemTitle, 'text' => $itemText];
+            }
+        }
+        
+        // Service areas
+        $serviceAreas = array_filter(array_map('trim', explode("\n", $_POST['service_areas'] ?? '')));
+        
+        // Валидация (продолжаем только если не было ошибок загрузки файлов)
+        if (!empty($uploadError)) {
+            $message = $uploadError;
+        } elseif (empty($slug) || !preg_match('/^[a-z0-9-]+$/', $slug)) {
+            $message = "❌ Некорректный slug страницы (только латиница, цифры и дефисы)";
+        } elseif (empty($heroTitle)) {
+            $message = "❌ Заголовок hero обязателен";
+        } else {
+            // Создаем директорию страницы
+            $pageDir = dirname(__DIR__) . '/page/lagerhaus/' . $slug;
+            if (!is_dir($pageDir)) {
+                mkdir($pageDir, 0755, true);
+            }
+            
+            // Генерируем PHP файл на основе шаблона
+            $phpContent = '<?php
+// Определяем корень проекта
+$rootDir = dirname(dirname(dirname(__DIR__)));
+
+// Подключаем компоненты
+require_once $rootDir . \'/components/Image.php\';
+require_once $rootDir . \'/components/UmzugContentSection.php\';
+require_once $rootDir . \'/components/OtherServicesSection.php\';
+require_once $rootDir . \'/components/ContactForm.php\';
+require_once $rootDir . \'/components/OneServiceContact.php\';
+
+// Мета-теги автоматически загружаются из config/pages/lagerhaus/' . addslashes($slug) . '/meta.json
+
+// Подключаем head и header
+require_once $rootDir . \'/Layout/head.php\';
+require_once $rootDir . \'/Layout/header.php\';
+?>
+
+<main class="main-content">
+    <section class="umzug-hero-section">
+        <div class="umzug-hero-container container">
+            <div class="umzug-hero-header">
+                <h1 class="umzug-hero-title">' . addslashes($heroTitle) . '</h1>
+                <div class="umzug-hero-description">
+                    <p>' . addslashes($heroDescription) . '</p>
+                </div>
+            </div>
+            <div class="umzug-hero-image-wrapper">
+                <?= Image::render(\'' . addslashes($heroImage) . '\', \'Umzug - MUT Umzüge & Transport\', [\'class\' => \'umzug-hero-image\']); ?>
+            </div>
+        </div>
+    </section>
+
+    <?= UmzugContentSection::render(
+        [
+            \'overview\' => [
+                \'title\' => \'' . addslashes($overviewTitle) . '\',
+                \'paragraphs\' => [';
+            
+            foreach ($overviewParagraphs as $para) {
+                $phpContent .= "\n                    '" . addslashes($para) . "',";
+            }
+            
+            $phpContent .= '
+                ]
+            ],
+            \'why_choose\' => [
+                \'title\' => \'' . addslashes($whyChooseTitle) . '\',
+                \'intro\' => \'' . addslashes($whyChooseIntro) . '\',
+                \'features\' => [';
+            
+            foreach ($whyChooseFeatures as $feature) {
+                $phpContent .= "
+                    [
+                        'title' => '" . addslashes($feature['title']) . "',
+                        'text' => '" . addslashes($feature['text']) . "'
+                    ],";
+            }
+            
+            $phpContent .= '
+                ]
+            ],
+            \'how_it_works\' => [
+                \'title\' => \'' . addslashes($howItWorksTitle) . '\',
+                \'intro\' => \'' . addslashes($howItWorksIntro) . '\',
+                \'steps\' => [';
+            
+            foreach ($howItWorksSteps as $step) {
+                $phpContent .= "
+                    [
+                        'number' => '" . addslashes($step['number']) . "',
+                        'title' => '" . addslashes($step['title']) . "'
+                    ],";
+            }
+            
+            $phpContent .= '
+                ]
+            ]
+        ],
+        [
+            \'section_class\' => \'umzug-content-section\'
+        ]
+    ); ?>
+
+    <section class="umzug-gallery-section">
+        <div class="umzug-gallery-container container">
+            <div class="umzug-gallery-wrapper">
+                <div class="umzug-gallery-item umzug-gallery-item-large">
+                    <?= Image::render(\'' . addslashes($galleryImage1) . '\', \'Umzugsservice Galerie - MUT Umzüge & Transport\', [\'class\' => \'umzug-gallery-image\']); ?>
+                </div>
+                <div class="umzug-gallery-item umzug-gallery-item-small">
+                    <?= Image::render(\'' . addslashes($galleryImage2) . '\', \'Umzugsservice Galerie - MUT Umzüge & Transport\', [\'class\' => \'umzug-gallery-image\']); ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="umzug-info-section">
+        <div class="umzug-info-container container">
+            <div class="umzug-info-content">
+                <!-- What is included -->
+                <div class="umzug-info-block">
+                    <div class="umzug-info-header">
+                        <h5 class="umzug-info-title">Was enthalten ist</h5>
+                        <ul class="umzug-included-list">';
+            
+            foreach ($includedItems as $item) {
+                $phpContent .= "
+                            <li class=\"umzug-included-item\">
+                                <strong class=\"umzug-included-title\">" . htmlspecialchars($item['title']) . ":</strong>
+                                <span class=\"umzug-included-text\">" . htmlspecialchars($item['text']) . "</span>
+                            </li>";
+            }
+            
+            $phpContent .= '
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service areas -->
+                <div class="umzug-info-block">
+                    <div class="umzug-info-header">
+                        <h5 class="umzug-info-title">Servicebereiche</h5>
+                        <div class="umzug-service-areas">';
+            
+            foreach ($serviceAreas as $area) {
+                $phpContent .= "
+                            <div class=\"umzug-service-area-tag\">" . htmlspecialchars($area) . "</div>";
+            }
+            
+            $phpContent .= '
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact info -->
+                <?= OneServiceContact::render([\'section_class\' => \'umzug-contact-block\']); ?>
+            </div>
+        </div>
+    </section>
+
+    <section class="umzug-testimonials-section">
+        <div class="umzug-testimonials-container container">
+            <div class="umzug-testimonials-header">
+                <div class="umzug-testimonials-badge">
+                    <span>BEWERTUNGEN</span>
+                </div>
+                <h2 class="umzug-testimonials-title">Erfolgsgeschichten unserer Kunden</h2>
+            </div>
+            <div class="umzug-testimonials-carousel-wrapper">
+                <div class="umzug-testimonials-carousel">
+                    <div class="umzug-testimonial-card">
+                        <div class="umzug-testimonial-user">
+                            <div class="umzug-testimonial-profile">
+                                <?= Image::render(\'/assets/images/lagerhouse/umzug/reviews_person.jpg\', \'Maxin Will - Product Manager\', [\'class\' => \'umzug-testimonial-avatar\']); ?>
+                                <div class="umzug-testimonial-info">
+                                    <div class="umzug-testimonial-name">Maxin Will</div>
+                                    <div class="umzug-testimonial-role">Product Manager</div>
+                                </div>
+                            </div>
+                            <div class="umzug-testimonial-quote-icon">
+                                <?= Image::render(\'/assets/images/lagerhouse/umzug/review_icon.svg\', \'Quote Icon\', [\'class\' => \'umzug-quote-icon-svg\']); ?>
+                            </div>
+                        </div>
+                        <div class="umzug-testimonial-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco
+                        </div>
+                    </div>
+                    <div class="umzug-testimonial-card">
+                        <div class="umzug-testimonial-user">
+                            <div class="umzug-testimonial-profile">
+                                <?= Image::render(\'/assets/images/lagerhouse/umzug/reviews_person.jpg\', \'Maxin Will - Product Manager\', [\'class\' => \'umzug-testimonial-avatar\']); ?>
+                                <div class="umzug-testimonial-info">
+                                    <div class="umzug-testimonial-name">Maxin Will</div>
+                                    <div class="umzug-testimonial-role">Product Manager</div>
+                                </div>
+                            </div>
+                            <div class="umzug-testimonial-quote-icon">
+                                <?= Image::render(\'/assets/images/lagerhouse/umzug/review_icon.svg\', \'Quote Icon\', [\'class\' => \'umzug-quote-icon-svg\']); ?>
+                            </div>
+                        </div>
+                        <div class="umzug-testimonial-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco
+                        </div>
+                    </div>
+                    <div class="umzug-testimonial-card">
+                        <div class="umzug-testimonial-user">
+                            <div class="umzug-testimonial-profile">
+                                <?= Image::render(\'/assets/images/lagerhouse/umzug/reviews_person.jpg\', \'Maxin Will - Product Manager\', [\'class\' => \'umzug-testimonial-avatar\']); ?>
+                                <div class="umzug-testimonial-info">
+                                    <div class="umzug-testimonial-name">Maxin Will</div>
+                                    <div class="umzug-testimonial-role">Product Manager</div>
+                                </div>
+                            </div>
+                            <div class="umzug-testimonial-quote-icon">
+                                <?= Image::render(\'/assets/images/lagerhouse/umzug/review_icon.svg\', \'Quote Icon\', [\'class\' => \'umzug-quote-icon-svg\']); ?>
+                            </div>
+                        </div>
+                        <div class="umzug-testimonial-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="umzug-testimonials-pagination">
+                <button class="umzug-pagination-dot umzug-pagination-dot-active" data-index="0"></button>
+                <button class="umzug-pagination-dot" data-index="1"></button>
+                <button class="umzug-pagination-dot" data-index="2"></button>
+            </div>
+        </div>
+    </section>
+
+    <?= OtherServicesSection::render(
+        \'Verbundener Service\',
+        \'Andere Dienstleistungen\',
+        \'Erkunden Sie unser vollständiges Angebot an Umzugsdienstleistungen, die auf jede Anforderung zugeschnitten sind – von lokalen Umzügen bis hin zu sicherer Lagerung und professioneller Verpackung.\',
+        \'Alle Dienstleistungen ansehen\',
+        \'/lagerhaus/\',
+        [
+            [
+                \'image\' => \'/assets/images/lagerhouse/umzug/cta_black.jpg\',
+                \'title\' => \'Geschäftsumzüge\',
+                \'description\' => \'Professionelle Büro- und Geschäftsumzüge mit minimaler Ausfallzeit.\',
+                \'link\' => \'/lagerhaus/\'
+            ],
+            [
+                \'image\' => \'/assets/images/lagerhouse/umzug/cta_black.jpg\',
+                \'title\' => \'Geschäftsumzüge\',
+                \'description\' => \'Professionelle Büro- und Geschäftsumzüge mit minimaler Ausfallzeit.\',
+                \'link\' => \'/lagerhaus/\'
+            ],
+            [
+                \'image\' => \'/assets/images/lagerhouse/umzug/cta_black.jpg\',
+                \'title\' => \'Geschäftsumzüge\',
+                \'description\' => \'Professionelle Büro- und Geschäftsumzüge mit minimaler Ausfallzeit.\',
+                \'link\' => \'/lagerhaus/\'
+            ],
+            [
+                \'image\' => \'/assets/images/lagerhouse/umzug/cta_black.jpg\',
+                \'title\' => \'Geschäftsumzüge\',
+                \'description\' => \'Professionelle Büro- und Geschäftsumzüge mit minimaler Ausfallzeit.\',
+                \'link\' => \'/lagerhaus/\'
+            ]
+        ],
+        [
+            \'section_class\' => \'other-services-section\'
+        ]
+    ); ?>
+
+        <?= ContactForm::render(
+            \'Kontaktieren Sie uns\',
+            \'Senden Sie uns Ihre Anfrage – wir melden uns zeitnah zurück und besprechen alle Details zu Ihrem Umzug.\',
+            [
+                \'section_class\' => \'contact-form-section\'
+            ]
+        );
+        ?>
+</main>
+
+<?php
+// Подключаем footer
+require_once $rootDir . \'/Layout/footer.php\';
+?>
+';
+            
+            // Сохраняем файл
+            if (file_put_contents($pageDir . '/index.php', $phpContent)) {
+                // Создаем директорию конфига
+                $configDir = dirname(__DIR__) . '/config/pages/lagerhaus/' . $slug;
+                if (!is_dir($configDir)) {
+                    mkdir($configDir, 0755, true);
+                }
+                
+                // Создаем базовый конфиг meta.json если его нет
+                $metaFile = $configDir . '/meta.json';
+                if (!file_exists($metaFile)) {
+                    $metaData = [
+                        'title' => $heroTitle . ' - MUT Umzüge & Transport',
+                        'description' => !empty($heroDescription) ? $heroDescription : $heroTitle,
+                        'keywords' => 'Umzug, Umzugsunternehmen, Wiesbaden, ' . $heroTitle
+                    ];
+                    file_put_contents($metaFile, json_encode($metaData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+                }
+                
+                // Сохраняем page-config.json с полной конфигурацией
+                $pageConfigData = [
+                    'menu_title' => $menuTitle,
+                    'hero' => [
+                        'title' => $heroTitle,
+                        'description' => $heroDescription,
+                        'image' => $heroImage
+                    ],
+                    'overview' => [
+                        'title' => $overviewTitle,
+                        'paragraphs' => $overviewParagraphs
+                    ],
+                    'why_choose' => [
+                        'title' => $whyChooseTitle,
+                        'intro' => $whyChooseIntro,
+                        'features' => $whyChooseFeatures
+                    ],
+                    'how_it_works' => [
+                        'title' => $howItWorksTitle,
+                        'intro' => $howItWorksIntro,
+                        'steps' => $howItWorksSteps
+                    ],
+                    'gallery' => [
+                        'image_1' => $galleryImage1,
+                        'image_2' => $galleryImage2
+                    ],
+                    'included_items' => $includedItems,
+                    'service_areas' => $serviceAreas
+                ];
+                $pageConfigFile = $configDir . '/page-config.json';
+                file_put_contents($pageConfigFile, json_encode($pageConfigData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+                
+                SecurityHelper::logAction('PAGE_SAVED', "Page: lagerhaus/{$slug}");
+                header('Location: ?action=pages_management&saved=1');
+                exit;
+            } else {
+                $message = "❌ Ошибка при сохранении файла страницы";
             }
         }
     }
@@ -1755,7 +2240,7 @@ $pages = ConfigLoader::getAllPages();
             <div class="sidebar">
                 <div class="sidebar-header">
                     <div class="sidebar-nav">
-                        <a href="?" class="sidebar-nav-button <?= (!$showPages && !$showContacts && !$showSettings && empty($pagePath)) ? 'active' : '' ?>">
+                        <a href="?" class="sidebar-nav-button <?= (!$showPages && !$showContacts && !$showSettings && !$showPagesManagement && empty($pagePath)) ? 'active' : '' ?>">
                             <span class="sidebar-nav-icon">🏠</span>
                             <span>Dashboard</span>
                         </a>
@@ -1767,6 +2252,10 @@ $pages = ConfigLoader::getAllPages();
                             <span class="sidebar-nav-icon">📞</span>
                             <span>Kontakt</span>
                         </a>
+                        <a href="?action=pages_management" class="sidebar-nav-button <?= ($showPagesManagement) ? 'active' : '' ?>">
+                            <span class="sidebar-nav-icon">📝</span>
+                            <span>Управление страницами</span>
+                        </a>
                         <a href="?action=settings" class="sidebar-nav-button <?= ($showSettings) ? 'active' : '' ?>">
                             <span class="sidebar-nav-icon">⚙️</span>
                             <span>Общие настройки</span>
@@ -1775,11 +2264,7 @@ $pages = ConfigLoader::getAllPages();
                 </div>
             </div>
             <div class="main-content">
-                <?php if (isset($_GET['saved'])): ?>
-                    <div class="message success">
-                        ✅ Данные успешно сохранены!
-                    </div>
-                <?php elseif (isset($message)): ?>
+                <?php if (isset($message)): ?>
                     <div class="message <?= strpos($message, '✅') !== false ? 'success' : 'error' ?>">
                         <?= htmlspecialchars($message) ?>
                     </div>
@@ -2299,6 +2784,650 @@ $pages = ConfigLoader::getAllPages();
                                 </button>
                             </form>
                         </div>
+                    </div>
+                <?php elseif ($showPagesManagement): ?>
+                    <?php
+                    // Обработка удаления страницы
+                    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_page'])) {
+                        if (!isset($_POST['csrf_token']) || !SecurityHelper::validateCSRFToken($_POST['csrf_token'])) {
+                            $message = "❌ Ошибка безопасности. Обновите страницу и попробуйте снова.";
+                        } else {
+                            $slugToDelete = $_POST['page_slug'] ?? '';
+                            if (!empty($slugToDelete) && preg_match('/^[a-z0-9-]+$/', $slugToDelete)) {
+                                $pageDir = dirname(__DIR__) . '/page/lagerhaus/' . $slugToDelete;
+                                $pageFile = $pageDir . '/index.php';
+                                
+                                if (file_exists($pageFile)) {
+                                    // Удаляем директорию страницы
+                                    function deleteDirectory($dir) {
+                                        if (!file_exists($dir)) return true;
+                                        if (!is_dir($dir)) return unlink($dir);
+                                        foreach (scandir($dir) as $item) {
+                                            if ($item == '.' || $item == '..') continue;
+                                            if (!deleteDirectory($dir . DIRECTORY_SEPARATOR . $item)) return false;
+                                        }
+                                        return rmdir($dir);
+                                    }
+                                    
+                                    if (deleteDirectory($pageDir)) {
+                                        // Удаляем конфиг страницы если есть
+                                        $configDir = dirname(__DIR__) . '/config/pages/lagerhaus/' . $slugToDelete;
+                                        $metaFile = $configDir . '/meta.json';
+                                        $imagesFile = $configDir . '/images.json';
+                                        $pageConfigFile = $configDir . '/page-config.json';
+                                        if (file_exists($metaFile)) @unlink($metaFile);
+                                        if (file_exists($imagesFile)) @unlink($imagesFile);
+                                        if (file_exists($pageConfigFile)) @unlink($pageConfigFile);
+                                        if (is_dir($configDir) && count(scandir($configDir)) == 2) @rmdir($configDir);
+                                        
+                                        SecurityHelper::logAction('PAGE_DELETED', "Page: lagerhaus/{$slugToDelete}");
+                                        header('Location: ?action=pages_management&deleted=1');
+                                        exit;
+                                    } else {
+                                        $message = "❌ Ошибка при удалении страницы";
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Получаем список существующих страниц
+                    $lagerhausDir = dirname(__DIR__) . '/page/lagerhaus';
+                    $existingPages = [];
+                    if (is_dir($lagerhausDir)) {
+                        $dirs = scandir($lagerhausDir);
+                        foreach ($dirs as $dir) {
+                            if ($dir != '.' && $dir != '..' && is_dir($lagerhausDir . '/' . $dir) && file_exists($lagerhausDir . '/' . $dir . '/index.php')) {
+                                $existingPages[] = $dir;
+                            }
+                        }
+                    }
+                    sort($existingPages);
+                    
+                    // Если редактирование - загружаем данные страницы
+                    $editMode = !empty($pageSlug) && in_array($pageSlug, $existingPages);
+                    $pageData = null;
+                    if ($editMode) {
+                        // Загружаем конфигурацию из JSON
+                        $configFile = dirname(__DIR__) . '/config/pages/lagerhaus/' . $pageSlug . '/page-config.json';
+                        if (file_exists($configFile)) {
+                            $pageConfig = json_decode(file_get_contents($configFile), true);
+                            if ($pageConfig) {
+                                $pageData = [
+                                    'slug' => $pageSlug,
+                                    'menu_title' => $pageConfig['menu_title'] ?? '',
+                                    'hero_title' => $pageConfig['hero']['title'] ?? '',
+                                    'hero_description' => $pageConfig['hero']['description'] ?? '',
+                                    'hero_image' => $pageConfig['hero']['image'] ?? '/assets/images/lagerhouse/umzug.jpg',
+                                    'overview_title' => $pageConfig['overview']['title'] ?? 'Überblick',
+                                    'overview_paragraphs' => implode("\n", $pageConfig['overview']['paragraphs'] ?? []),
+                                    'why_choose_title' => $pageConfig['why_choose']['title'] ?? 'Warum uns wählen',
+                                    'why_choose_intro' => $pageConfig['why_choose']['intro'] ?? '',
+                                    'why_choose_features' => $pageConfig['why_choose']['features'] ?? [],
+                                    'how_it_works_title' => $pageConfig['how_it_works']['title'] ?? 'Wie es funktioniert',
+                                    'how_it_works_intro' => $pageConfig['how_it_works']['intro'] ?? '',
+                                    'how_it_works_steps' => $pageConfig['how_it_works']['steps'] ?? [],
+                                    'gallery_image_1' => $pageConfig['gallery']['image_1'] ?? '/assets/images/lagerhouse/umzug/cta1.png',
+                                    'gallery_image_2' => $pageConfig['gallery']['image_2'] ?? '/assets/images/lagerhouse/umzug/cta2.jpg',
+                                    'included_items' => $pageConfig['included_items'] ?? [],
+                                    'service_areas' => implode("\n", $pageConfig['service_areas'] ?? [])
+                                ];
+                            }
+                        }
+                        
+                        // Если конфиг не найден, пытаемся парсить PHP файл (fallback)
+                        if (!$pageData) {
+                            $pageFile = $lagerhausDir . '/' . $pageSlug . '/index.php';
+                            $pageContent = file_get_contents($pageFile);
+                            
+                            preg_match('/umzug-hero-title">(.+?)<\/h1>/s', $pageContent, $heroTitleMatch);
+                            preg_match('/umzug-hero-description">\s*<p>(.+?)<\/p>/s', $pageContent, $heroDescMatch);
+                            preg_match('/Image::render\(\'(.+?)\', \'Umzug - MUT Umzüge & Transport\'/s', $pageContent, $heroImageMatch);
+                            
+                            $pageData = [
+                                'slug' => $pageSlug,
+                                'hero_title' => $heroTitleMatch[1] ?? '',
+                                'hero_description' => $heroDescMatch[1] ?? '',
+                                'hero_image' => $heroImageMatch[1] ?? '/assets/images/lagerhouse/umzug.jpg'
+                            ];
+                        }
+                    }
+                    ?>
+                    <div class="pages-management-view">
+                        <h2 style="margin-bottom: 2rem; color: #212529; font-size: 2rem; font-weight: 700;">📝 Управление страницами</h2>
+                        
+                        <?php if (isset($_GET['deleted'])): ?>
+                            <div class="message success" style="margin-bottom: 1.5rem;">
+                                ✅ Страница успешно удалена!
+                            </div>
+                        <?php elseif (isset($message)): ?>
+                            <div class="message <?= strpos($message, '✅') !== false ? 'success' : 'error' ?>" style="margin-bottom: 1.5rem;">
+                                <?= htmlspecialchars($message) ?>
+                            </div>
+                        <?php endif; ?>
+                        
+                        <?php if (isset($_GET['saved'])): ?>
+                            <div id="save-notification" style="position: fixed; bottom: 20px; right: 20px; background: #10b981; color: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 9999; display: flex; align-items: center; gap: 0.75rem; font-weight: 500; animation: slideInRight 0.3s ease-out;">
+                                <span style="font-size: 1.25rem;">✅</span>
+                                <span>Страница успешно сохранена!</span>
+                            </div>
+                            <script>
+                                (function() {
+                                    const notification = document.getElementById('save-notification');
+                                    if (notification) {
+                                        // Автоматически скрываем через 4 секунды
+                                        setTimeout(function() {
+                                            notification.style.animation = 'slideOutRight 0.3s ease-out';
+                                            setTimeout(function() {
+                                                notification.remove();
+                                                // Убираем параметр saved из URL без перезагрузки
+                                                const url = new URL(window.location);
+                                                url.searchParams.delete('saved');
+                                                window.history.replaceState({}, '', url);
+                                            }, 300);
+                                        }, 4000);
+                                    }
+                                })();
+                            </script>
+                            <style>
+                                @keyframes slideInRight {
+                                    from {
+                                        transform: translateX(100%);
+                                        opacity: 0;
+                                    }
+                                    to {
+                                        transform: translateX(0);
+                                        opacity: 1;
+                                    }
+                                }
+                                @keyframes slideOutRight {
+                                    from {
+                                        transform: translateX(0);
+                                        opacity: 1;
+                                    }
+                                    to {
+                                        transform: translateX(100%);
+                                        opacity: 0;
+                                    }
+                                }
+                            </style>
+                        <?php endif; ?>
+                        
+                        <?php if ($editMode || isset($_GET['create'])): ?>
+                            <?php
+                            // Форма создания/редактирования страницы
+                            $isEdit = $editMode;
+                            $formTitle = $isEdit ? 'Редактирование страницы' : 'Создание новой страницы';
+                            ?>
+                            <div style="margin-bottom: 1.5rem;">
+                                <a href="?action=pages_management" style="color: #1e3a8a; text-decoration: none; font-weight: 600;">← Назад к списку</a>
+                            </div>
+                            
+                            <form method="POST" enctype="multipart/form-data" style="background: #f8f9fa; padding: 2rem; border-radius: 12px;">
+                                <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
+                                
+                                <h3 style="margin-bottom: 1.5rem; color: #212529; font-size: 1.5rem;"><?= htmlspecialchars($formTitle) ?></h3>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Slug страницы (URL путь):</label>
+                                    <input type="text" name="page_slug" value="<?= htmlspecialchars($pageData['slug'] ?? '') ?>" 
+                                           <?= $isEdit ? 'readonly style="background: #e9ecef;"' : '' ?>
+                                           pattern="[a-z0-9-]+" required
+                                           style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                    <small style="color: #6c757d; font-size: 0.875rem;">Только латиница, цифры и дефисы. Пример: meine-umzugsservice</small>
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Название в меню:</label>
+                                    <input type="text" name="menu_title" value="<?= htmlspecialchars($pageData['menu_title'] ?? '') ?>" 
+                                           style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                    <small style="color: #6c757d; font-size: 0.875rem;">Название пункта меню (опционально)</small>
+                                </div>
+                                
+                                <hr style="margin: 2rem 0; border: none; border-top: 2px solid #dee2e6;">
+                                
+                                <h4 style="margin-bottom: 1rem; color: #212529;">Hero секция</h4>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Заголовок:</label>
+                                    <input type="text" name="hero_title" value="<?= htmlspecialchars($pageData['hero_title'] ?? '') ?>" required
+                                           style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Описание:</label>
+                                    <textarea name="hero_description" rows="3" 
+                                              style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;"><?= htmlspecialchars($pageData['hero_description'] ?? '') ?></textarea>
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Изображение hero:</label>
+                                    <div style="margin-bottom: 0.75rem;">
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #6c757d; font-size: 0.9rem;">Загрузить новое изображение (опционально):</label>
+                                        <input type="file" name="hero_image_file" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp" 
+                                               style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; background: white; cursor: pointer; font-size: 0.95rem;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #6c757d; font-size: 0.9rem;">Или указать путь к существующему изображению:</label>
+                                        <input type="text" name="hero_image" value="<?= htmlspecialchars($pageData['hero_image'] ?? '/assets/images/lagerhouse/umzug.jpg') ?>" 
+                                               style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                    </div>
+                                    <?php if (!empty($pageData['hero_image'])): ?>
+                                        <div style="margin-top: 0.75rem;">
+                                            <small style="color: #6c757d; font-size: 0.85rem;">Текущее изображение: </small>
+                                            <img src="<?= htmlspecialchars($pageData['hero_image']) ?>" alt="Hero preview" style="max-width: 200px; max-height: 150px; border: 1px solid #dee2e6; border-radius: 6px; margin-top: 0.5rem;">
+                                        </div>
+                                    <?php endif; ?>
+                                    <small style="display: block; margin-top: 0.5rem; color: #6c757d; font-size: 0.85rem;">
+                                        Поддерживаемые форматы: JPG, PNG, GIF, WebP. Максимальный размер: 10MB
+                                    </small>
+                                </div>
+                                
+                                <hr style="margin: 2rem 0; border: none; border-top: 2px solid #dee2e6;">
+                                
+                                <h4 style="margin-bottom: 1rem; color: #212529;">Overview секция</h4>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Заголовок:</label>
+                                    <input type="text" name="overview_title" value="<?= htmlspecialchars($pageData['overview_title'] ?? 'Überblick') ?>" 
+                                           style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Параграфы (каждый с новой строки):</label>
+                                    <textarea name="overview_paragraphs" rows="5" 
+                                              style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;"><?= htmlspecialchars($pageData['overview_paragraphs'] ?? '') ?></textarea>
+                                </div>
+                                
+                                <hr style="margin: 2rem 0; border: none; border-top: 2px solid #dee2e6;">
+                                
+                                <h4 style="margin-bottom: 1rem; color: #212529;">Why Choose секция</h4>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Заголовок:</label>
+                                    <input type="text" name="why_choose_title" value="<?= htmlspecialchars($pageData['why_choose_title'] ?? 'Warum uns wählen') ?>" 
+                                           style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Вводный текст:</label>
+                                    <textarea name="why_choose_intro" rows="3" 
+                                              style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;"><?= htmlspecialchars($pageData['why_choose_intro'] ?? '') ?></textarea>
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Особенности (до 10):</label>
+                                    <?php 
+                                    $features = $pageData['why_choose_features'] ?? [];
+                                    for ($i = 1; $i <= 10; $i++): 
+                                        $feature = $features[$i - 1] ?? ['title' => '', 'text' => ''];
+                                    ?>
+                                        <div style="margin-bottom: 1rem; padding: 1rem; background: white; border-radius: 8px; border: 1px solid #dee2e6;">
+                                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057; font-size: 0.9rem;">Особенность <?= $i ?>:</label>
+                                            <input type="text" name="why_choose_feature_<?= $i ?>_title" value="<?= htmlspecialchars($feature['title']) ?>" placeholder="Заголовок" 
+                                                   style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid #dee2e6; border-radius: 6px; font-size: 0.9rem;">
+                                            <textarea name="why_choose_feature_<?= $i ?>_text" rows="2" placeholder="Текст" 
+                                                      style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 6px; font-size: 0.9rem;"><?= htmlspecialchars($feature['text']) ?></textarea>
+                                        </div>
+                                    <?php endfor; ?>
+                                </div>
+                                
+                                <hr style="margin: 2rem 0; border: none; border-top: 2px solid #dee2e6;">
+                                
+                                <h4 style="margin-bottom: 1rem; color: #212529;">How It Works секция</h4>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Заголовок:</label>
+                                    <input type="text" name="how_it_works_title" value="<?= htmlspecialchars($pageData['how_it_works_title'] ?? 'Wie es funktioniert') ?>" 
+                                           style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Вводный текст:</label>
+                                    <textarea name="how_it_works_intro" rows="3" 
+                                              style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;"><?= htmlspecialchars($pageData['how_it_works_intro'] ?? '') ?></textarea>
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Шаги (до 5):</label>
+                                    <?php 
+                                    $steps = $pageData['how_it_works_steps'] ?? [];
+                                    for ($i = 1; $i <= 5; $i++): 
+                                        $step = $steps[$i - 1] ?? ['number' => '', 'title' => ''];
+                                    ?>
+                                        <div style="margin-bottom: 1rem; padding: 1rem; background: white; border-radius: 8px; border: 1px solid #dee2e6;">
+                                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057; font-size: 0.9rem;">Шаг <?= $i ?>:</label>
+                                            <input type="text" name="how_it_works_step_<?= $i ?>_number" value="<?= htmlspecialchars($step['number']) ?>" placeholder="Номер (например: 01)" 
+                                                   style="width: 20%; padding: 0.5rem; margin-right: 1rem; border: 1px solid #dee2e6; border-radius: 6px; font-size: 0.9rem;">
+                                            <input type="text" name="how_it_works_step_<?= $i ?>_title" value="<?= htmlspecialchars($step['title']) ?>" placeholder="Название шага" 
+                                                   style="width: 75%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 6px; font-size: 0.9rem;">
+                                        </div>
+                                    <?php endfor; ?>
+                                </div>
+                                
+                                <hr style="margin: 2rem 0; border: none; border-top: 2px solid #dee2e6;">
+                                
+                                <h4 style="margin-bottom: 1rem; color: #212529;">Gallery секция</h4>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Изображение 1 (большое):</label>
+                                    <div style="margin-bottom: 0.75rem;">
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #6c757d; font-size: 0.9rem;">Загрузить новое изображение (опционально):</label>
+                                        <input type="file" name="gallery_image_1_file" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp" 
+                                               style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; background: white; cursor: pointer; font-size: 0.95rem;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #6c757d; font-size: 0.9rem;">Или указать путь к существующему изображению:</label>
+                                        <input type="text" name="gallery_image_1" value="<?= htmlspecialchars($pageData['gallery_image_1'] ?? '/assets/images/lagerhouse/umzug/cta1.png') ?>" 
+                                               style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                    </div>
+                                    <?php 
+                                    $currentGalleryImage1 = $pageData['gallery_image_1'] ?? '/assets/images/lagerhouse/umzug/cta1.png';
+                                    if (!empty($currentGalleryImage1)): ?>
+                                        <div style="margin-top: 0.75rem;">
+                                            <small style="color: #6c757d; font-size: 0.85rem;">Текущее изображение: </small>
+                                            <img src="<?= htmlspecialchars($currentGalleryImage1) ?>" alt="Gallery 1 preview" style="max-width: 200px; max-height: 150px; border: 1px solid #dee2e6; border-radius: 6px; margin-top: 0.5rem; display: block;">
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Изображение 2 (маленькое):</label>
+                                    <div style="margin-bottom: 0.75rem;">
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #6c757d; font-size: 0.9rem;">Загрузить новое изображение (опционально):</label>
+                                        <input type="file" name="gallery_image_2_file" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp" 
+                                               style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; background: white; cursor: pointer; font-size: 0.95rem;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #6c757d; font-size: 0.9rem;">Или указать путь к существующему изображению:</label>
+                                        <input type="text" name="gallery_image_2" value="<?= htmlspecialchars($pageData['gallery_image_2'] ?? '/assets/images/lagerhouse/umzug/cta2.jpg') ?>" 
+                                               style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                                    </div>
+                                    <?php 
+                                    $currentGalleryImage2 = $pageData['gallery_image_2'] ?? '/assets/images/lagerhouse/umzug/cta2.jpg';
+                                    if (!empty($currentGalleryImage2)): ?>
+                                        <div style="margin-top: 0.75rem;">
+                                            <small style="color: #6c757d; font-size: 0.85rem;">Текущее изображение: </small>
+                                            <img src="<?= htmlspecialchars($currentGalleryImage2) ?>" alt="Gallery 2 preview" style="max-width: 200px; max-height: 150px; border: 1px solid #dee2e6; border-radius: 6px; margin-top: 0.5rem; display: block;">
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                                
+                                <hr style="margin: 2rem 0; border: none; border-top: 2px solid #dee2e6;">
+                                
+                                <h4 style="margin-bottom: 1rem; color: #212529;">What is Included секция</h4>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Элементы списка (до 10):</label>
+                                    <?php 
+                                    $includedItems = $pageData['included_items'] ?? [];
+                                    for ($i = 1; $i <= 10; $i++): 
+                                        $item = $includedItems[$i - 1] ?? ['title' => '', 'text' => ''];
+                                    ?>
+                                        <div style="margin-bottom: 1rem; padding: 1rem; background: white; border-radius: 8px; border: 1px solid #dee2e6;">
+                                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057; font-size: 0.9rem;">Элемент <?= $i ?>:</label>
+                                            <input type="text" name="included_item_<?= $i ?>_title" value="<?= htmlspecialchars($item['title']) ?>" placeholder="Заголовок" 
+                                                   style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid #dee2e6; border-radius: 6px; font-size: 0.9rem;">
+                                            <textarea name="included_item_<?= $i ?>_text" rows="2" placeholder="Текст" 
+                                                      style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 6px; font-size: 0.9rem;"><?= htmlspecialchars($item['text']) ?></textarea>
+                                        </div>
+                                    <?php endfor; ?>
+                                </div>
+                                
+                                <hr style="margin: 2rem 0; border: none; border-top: 2px solid #dee2e6;">
+                                
+                                <h4 style="margin-bottom: 1rem; color: #212529;">Service Areas секция</h4>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057;">Области обслуживания (каждая с новой строки):</label>
+                                    <textarea name="service_areas" rows="5" placeholder="New York&#10;Washington&#10;Pennsylvania"
+                                              style="width: 100%; padding: 0.75rem; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;"><?= htmlspecialchars($pageData['service_areas'] ?? '') ?></textarea>
+                                </div>
+                                
+                                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                    <button type="submit" name="save_page" 
+                                            style="padding: 0.75rem 2rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;">
+                                        💾 Сохранить страницу
+                                    </button>
+                                    <a href="?action=pages_management" 
+                                       style="padding: 0.75rem 2rem; background: #6c757d; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem; text-decoration: none; display: inline-block;">
+                                        Отмена
+                                    </a>
+                                </div>
+                            </form>
+                        <?php else: ?>
+                            <!-- Список существующих страниц -->
+                            <div style="margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                                <div>
+                                    <h3 style="margin: 0 0 0.5rem 0; color: #212529; font-size: 1.5rem; font-weight: 700;">Страницы</h3>
+                                    <p style="margin: 0; color: #6c757d; font-size: 0.95rem;">Управление страницами в директории lagerhaus/</p>
+                                </div>
+                                <a href="?action=pages_management&create=1" 
+                                   style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1.75rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 6px rgba(30, 58, 138, 0.25); transition: all 0.2s ease; white-space: nowrap;">
+                                    <span style="font-size: 1.25rem;">➕</span>
+                                    <span>Создать новую страницу</span>
+                                </a>
+                            </div>
+                            
+                            <style>
+                                a[href*="create=1"]:hover {
+                                    transform: translateY(-2px);
+                                    box-shadow: 0 6px 12px rgba(30, 58, 138, 0.35) !important;
+                                }
+                                
+                                .page-cards-grid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                                    gap: 1.5rem;
+                                }
+                                
+                                @media (max-width: 768px) {
+                                    .page-cards-grid {
+                                        grid-template-columns: 1fr;
+                                    }
+                                }
+                                
+                                @media (min-width: 1200px) {
+                                    .page-cards-grid {
+                                        grid-template-columns: repeat(auto-fill, minmax(320px, 450px));
+                                    }
+                                }
+                                
+                                @media (min-width: 1600px) {
+                                    .page-cards-grid {
+                                        grid-template-columns: repeat(auto-fill, minmax(320px, 420px));
+                                    }
+                                }
+                                
+                                .page-card {
+                                    background: white;
+                                    border-radius: 16px;
+                                    padding: 1.75rem;
+                                    box-shadow: 0 4px 6px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.06);
+                                    border: 2px solid #e9ecef;
+                                    transition: all 0.3s ease;
+                                    position: relative;
+                                    overflow: hidden;
+                                    display: flex;
+                                    flex-direction: column;
+                                    max-width: 100%;
+                                    box-sizing: border-box;
+                                }
+                                
+                                .page-card::before {
+                                    content: '';
+                                    position: absolute;
+                                    top: 0;
+                                    right: 0;
+                                    width: 80px;
+                                    height: 80px;
+                                    background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(15, 23, 42, 0.05) 100%);
+                                    border-radius: 0 16px 0 60px;
+                                }
+                                
+                                
+                                .page-card-header {
+                                    margin-bottom: 1.5rem;
+                                    position: relative;
+                                    z-index: 1;
+                                }
+                                
+                                .page-card-header h3 {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 0.75rem;
+                                    margin: 0 0 0.75rem 0;
+                                    color: #212529;
+                                    font-size: 1.35rem;
+                                    font-weight: 700;
+                                    line-height: 1.2;
+                                }
+                                
+                                .page-card-header h3::before {
+                                    content: '📄';
+                                    width: 40px;
+                                    height: 40px;
+                                    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+                                    border-radius: 10px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 1.25rem;
+                                    flex-shrink: 0;
+                                }
+                                
+                                .page-card-path {
+                                    display: inline-flex;
+                                    align-items: center;
+                                    gap: 0.5rem;
+                                    color: #6c757d;
+                                    font-size: 0.875rem;
+                                    font-family: 'Courier New', 'Monaco', monospace;
+                                    background: #f8f9fa;
+                                    padding: 0.5rem 0.75rem;
+                                    border-radius: 8px;
+                                    border: 1px solid #e9ecef;
+                                }
+                                
+                                .page-card-footer {
+                                    margin-top: auto;
+                                    padding-top: 1.25rem;
+                                    border-top: 2px solid #f1f3f5;
+                                    display: flex;
+                                    gap: 0.75rem;
+                                    position: relative;
+                                    z-index: 1;
+                                    width: 100%;
+                                    box-sizing: border-box;
+                                }
+                                
+                                .page-card-footer a,
+                                .page-card-footer button {
+                                    padding: 0.625rem 0.75rem;
+                                    border-radius: 10px;
+                                    text-decoration: none;
+                                    text-align: center;
+                                    font-size: 0.875rem;
+                                    font-weight: 600;
+                                    transition: all 0.2s ease;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    border: none;
+                                    cursor: pointer;
+                                    font-family: inherit;
+                                    min-width: 0;
+                                    flex: 1;
+                                    box-sizing: border-box;
+                                    white-space: nowrap;
+                                }
+                                
+                                .page-card-footer form {
+                                    margin: 0;
+                                    display: flex;
+                                    min-width: 0;
+                                    flex: 1;
+                                }
+                                
+                                .page-card-footer form button {
+                                    width: 100%;
+                                    box-sizing: border-box;
+                                    min-width: 0;
+                                }
+                                
+                                @media (max-width: 480px) {
+                                    .page-card-footer {
+                                        flex-direction: column;
+                                    }
+                                    
+                                    .page-card-footer a,
+                                    .page-card-footer form {
+                                        flex: none;
+                                        width: 100%;
+                                    }
+                                }
+                                
+                                
+                                .page-card-footer a[href*="page_slug"] {
+                                    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+                                    color: white;
+                                    box-shadow: 0 2px 4px rgba(30, 58, 138, 0.2);
+                                }
+                                
+                                .page-card-footer a[href*="page_slug"]:hover {
+                                    box-shadow: 0 4px 8px rgba(30, 58, 138, 0.3) !important;
+                                    transform: translateY(-1px);
+                                }
+                                
+                                .page-card-footer button[type="submit"] {
+                                    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+                                    color: white;
+                                    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+                                }
+                                
+                                .page-card-footer button[type="submit"]:hover {
+                                    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3) !important;
+                                    transform: translateY(-1px);
+                                }
+                            </style>
+                            
+                            <?php if (empty($existingPages)): ?>
+                                <div style="padding: 3rem 2rem; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 16px; text-align: center; border: 2px dashed #dee2e6;">
+                                    <div style="font-size: 3rem; margin-bottom: 1rem;">📄</div>
+                                    <p style="margin: 0; color: #6c757d; font-size: 1.1rem; font-weight: 500;">Пока нет созданных страниц</p>
+                                    <p style="margin: 0.5rem 0 0 0; color: #adb5bd; font-size: 0.95rem;">Создайте первую страницу используя кнопку выше</p>
+                                </div>
+                            <?php else: ?>
+                                <div class="page-cards-grid">
+                                    <?php foreach ($existingPages as $slug): ?>
+                                        <div class="page-card">
+                                            <div class="page-card-header">
+                                                <h3><?= htmlspecialchars(ucfirst(str_replace('-', ' ', $slug))) ?></h3>
+                                                <div class="page-card-path">
+                                                    <span style="color: #adb5bd;">📁</span>
+                                                    <span>/lagerhaus/<?= htmlspecialchars($slug) ?>/</span>
+                                                </div>
+                                            </div>
+                                            <div class="page-card-footer">
+                                                <a href="/lagerhaus/<?= htmlspecialchars($slug) ?>/" target="_blank">
+                                                    Просмотр
+                                                </a>
+                                                <a href="?action=pages_management&page_slug=<?= urlencode($slug) ?>">
+                                                    Редактировать
+                                                </a>
+                                                <form method="POST" onsubmit="return confirm('Вы уверены, что хотите удалить эту страницу?');">
+                                                    <input type="hidden" name="csrf_token" value="<?= SecurityHelper::generateCSRFToken() ?>">
+                                                    <input type="hidden" name="page_slug" value="<?= htmlspecialchars($slug) ?>">
+                                                    <button type="submit" name="delete_page">
+                                                        Удалить
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+                        <?php endif; ?>
                     </div>
                 <?php elseif ($showContacts): ?>
                     <?php

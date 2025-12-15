@@ -1,0 +1,115 @@
+{
+    "menu_title": "Seniorenumzug",
+    "hero": {
+        "title": "Seniorenumzüge mit MUT Umzüge & Transport - Einfühlsam und Professionell",
+        "description": "Ein Seniorenumzug ist eine bedeutsame Veränderung im Leben, die mit vielen Emotionen und Herausforderungen verbunden sein kann. Bei MUT Umzüge & Transport wissen wir um die besonderen Bedürfnisse und Sensibilität, die ein solcher Umzug mit sich bringt. Unser spezialisiertes Team steht Ihnen einfühlsam und professionell zur Seite, um diesen Übergang so reibungslos und stressfrei wie möglich zu gestalten.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Verständnisvoll und Individuell",
+        "paragraphs": [
+            "Wir verstehen, dass ein Seniorenumzug mehr als nur das physische Verlagern von Besitztümern ist. Es ist der Abschied von einem geliebten Zuhause, das oft viele Erinnerungen birgt. Daher nehmen wir uns die Zeit, Ihnen zuzuhören und Ihre speziellen Anforderungen zu verstehen. Unser Ziel ist es, einen maßgeschneiderten Umzugsplan zu erstellen, der Ihren Bedürfnisse gerecht wird und Ihnen ein Gefühl von Sicherheit und Vertrautheit vermittelt."
+        ]
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Bei MUT Umzüge & Transport bieten wir Ihnen einfühlsame und professionelle Unterstützung für Seniorenumzüge, die auf Ihre individuellen Bedürfnisse zugeschnitten ist.",
+        "features": [
+            {
+                "title": "Verständnisvoll und Individuell",
+                "text": "Wir verstehen, dass ein Seniorenumzug mehr als nur das physische Verlagern von Besitztümern ist. Es ist der Abschied von einem geliebten Zuhause, das oft viele Erinnerungen birgt. Daher nehmen wir uns die Zeit, Ihnen zuzuhören und Ihre speziellen Anforderungen zu verstehen. Unser Ziel ist es, einen maßgeschneiderten Umzugsplan zu erstellen, der Ihren Bedürfnisse gerecht wird und Ihnen ein Gefühl von Sicherheit und Vertrautheit vermittelt."
+            },
+            {
+                "title": "Professionelle Unterstützung in jeder Phase",
+                "text": "Unser erfahrenes Team begleitet Sie während des gesamten Umzugsprozesses. Von der ersten Beratung über die sorgfältige Verpackung Ihrer persönlichen Gegenstände bis hin zum Transport und der Einrichtung am neuen Ort - wir kümmern uns um jedes Detail, damit Sie sich auf das Wichtige konzentrieren können: den Neuanfang."
+            },
+            {
+                "title": "Sensibler Umgang mit Erinnerungsstücken",
+                "text": "Erinnerungsstücke und persönliche Gegenstände sind von unschätzbarem Wert, insbesondere bei einem Seniorenumzug. Unser Team behandelt diese mit äußerster Sorgfalt und Respekt. Wir gewährleisten, dass Ihre wertvollen Erinnerungen sicher verpackt und transportiert werden, um sie unversehrt an Ihr neues Zuhause zu bringen."
+            },
+            {
+                "title": "Barrierefreiheit und Komfort",
+                "text": "Wir legen großen Wert darauf, dass der Seniorenumzug barrierefrei und komfortabel abläuft. Unsere Mitarbeiter sind geschult und einfühlsam im Umgang mit älteren Menschen und berücksichtigen eventuelle körperliche Einschränkungen oder besondere Bedürfnisse. Unsere modernen Transportfahrzeuge sind so ausgestattet, dass der Be- und Entladevorgang mühelos vonstattengeht."
+            },
+            {
+                "title": "Rücksichtsvoller Zeitplan",
+                "text": "Ein Seniorenumzug kann Zeit benötigen, um sich anzupassen und wohlzufühlen. Wir nehmen Rücksicht auf Ihre individuellen Zeitpläne und sorgen dafür, dass der Umzug in Ihrem Tempo erfolgt. Unser Team ist stets pünktlich und zuverlässig, damit Sie sich keine Sorgen machen müssen."
+            },
+            {
+                "title": "Ein vertrauensvoller Partner",
+                "text": "MUT Umzüge & Transport ist Ihr vertrauensvoller Partner für Seniorenumzüge. Wir setzen unser ganzes Herzblut ein, um Ihnen einen nahtlosen Übergang in Ihr neues Zuhause zu ermöglichen. Unser Ziel ist es, Ihnen Sicherheit und Vertrauen zu vermitteln und Ihnen einen angenehmen Start in diese neue Phase Ihres Lebens zu ermöglichen."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "Wie es funktioniert",
+        "intro": "Unser erfahrenes Team begleitet Sie durch den gesamten Umzugsprozess, von der ersten Beratung bis zur Ankunft am neuen Wohnort.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Erste Beratung"
+            },
+            {
+                "number": "02",
+                "title": "Individuelle Planung"
+            },
+            {
+                "number": "03",
+                "title": "Sorgfältige Verpackung"
+            },
+            {
+                "number": "04",
+                "title": "Barrierefreier Transport"
+            },
+            {
+                "number": "05",
+                "title": "Einrichtung am neuen Ort"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [
+        {
+            "title": "Einfühlsame Beratung",
+            "text": "Wir nehmen uns Zeit für Ihre individuellen Bedürfnisse und Erwartungen, um einen maßgeschneiderten Umzugsplan zu erstellen."
+        },
+        {
+            "title": "Sorgfältige Verpackung",
+            "text": "Professionelle Verpackung Ihrer Erinnerungsstücke und persönlichen Gegenstände mit größter Sorgfalt und Respekt."
+        },
+        {
+            "title": "Barrierefreie Durchführung",
+            "text": "Rücksichtsvoller und einfühlsamer Umgang mit älteren Menschen, Berücksichtigung körperlicher Einschränkungen."
+        },
+        {
+            "title": "Pünktlichkeit und Zuverlässigkeit",
+            "text": "Unser Team ist stets pünktlich und zuverlässig, damit Sie sich keine Sorgen machen müssen."
+        }
+    ],
+    "service_areas": [
+        "Frankfurt",
+        "Wiesbaden",
+        "Mainz",
+        "Offenbach",
+        "Oestrich-Winkel",
+        "Rüdesheim",
+        "Schlangenbad",
+        "Idstein",
+        "Groß-Gerau",
+        "Eschborn",
+        "Flörsheim",
+        "Ginsheim-Gustavsburg",
+        "Kelkheim",
+        "Kelsterbach",
+        "Mörfelden-Waldorf",
+        "Raunheim",
+        "Rüsselsheim",
+        "Trebur",
+        "Nauheim",
+        "Hofheim"
+    ]
+}
+

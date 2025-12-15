@@ -14,6 +14,48 @@ $isKontakt  = strpos($currentPath, '/kontakt/') === 0;
 function menu_active($condition) {
     return $condition ? ' active' : '';
 }
+
+// Функция для получения списка страниц lagerhaus для меню
+function getLagerhausMenuItems() {
+    $lagerhausDir = dirname(__DIR__) . '/page/lagerhaus';
+    $menuItems = [];
+    
+    // Всегда добавляем основной пункт SERVICE
+    $menuItems[] = [
+        'url' => '/lagerhaus/',
+        'title' => 'SERVICE',
+        'slug' => ''
+    ];
+    
+    if (is_dir($lagerhausDir)) {
+        $dirs = scandir($lagerhausDir);
+        foreach ($dirs as $dir) {
+            if ($dir != '.' && $dir != '..' && is_dir($lagerhausDir . '/' . $dir) && file_exists($lagerhausDir . '/' . $dir . '/index.php')) {
+                $slug = $dir;
+                $configFile = dirname(__DIR__) . '/config/pages/lagerhaus/' . $slug . '/page-config.json';
+                $title = ucfirst(str_replace('-', ' ', $slug)); // Дефолтное название из slug
+                
+                // Пытаемся загрузить menu_title из конфига
+                if (file_exists($configFile)) {
+                    $config = json_decode(file_get_contents($configFile), true);
+                    if ($config && !empty($config['menu_title'])) {
+                        $title = $config['menu_title'];
+                    }
+                }
+                
+                $menuItems[] = [
+                    'url' => '/lagerhaus/' . $slug . '/',
+                    'title' => strtoupper($title),
+                    'slug' => $slug
+                ];
+            }
+        }
+    }
+    
+    return $menuItems;
+}
+
+$lagerhausMenuItems = getLagerhausMenuItems();
 ?>
 <body>
     <header class="site-header ">
@@ -31,8 +73,9 @@ function menu_active($condition) {
                         <li class="menu-item menu-has-children">
                             <a href="#" class="menu-link services-menu-link<?= menu_active($isServices); ?>">SERVICES <span class="menu-arrow">▼</span></a>
                             <ul class="sub-menu">
-                                <li><a href="/lagerhaus/" class="<?= menu_active($currentPath === '/lagerhaus/' || $currentPath === '/lagerhaus'); ?>">SERVICE</a></li>
-                                <li><a href="/lagerhaus/umzug/" class="<?= menu_active(strpos($currentPath, '/lagerhaus/umzug/') === 0); ?>">UMZUG</a></li>
+                                <?php foreach ($lagerhausMenuItems as $item): ?>
+                                    <li><a href="<?= htmlspecialchars($item['url']) ?>" class="<?= menu_active($currentPath === $item['url'] || ($item['slug'] && strpos($currentPath, $item['url']) === 0)); ?>"><?= htmlspecialchars($item['title']) ?></a></li>
+                                <?php endforeach; ?>
                             </ul>
                         </li>
                         <li class="menu-item"><a href="/location/" class="menu-link<?= menu_active($isLocation); ?>">LOCATION</a></li>
@@ -57,8 +100,9 @@ function menu_active($condition) {
                     <li class="menu-item menu-has-children">
                         <a href="#" class="menu-link services-menu-link<?= menu_active($isServices); ?>">SERVICES <span class="menu-arrow">▼</span></a>
                         <ul class="sub-menu">
-                            <li><a href="/lagerhaus/" class="<?= menu_active($currentPath === '/lagerhaus/' || $currentPath === '/lagerhaus'); ?>">SERVICE</a></li>
-                            <li><a href="/lagerhaus/umzug/" class="<?= menu_active(strpos($currentPath, '/lagerhaus/umzug/') === 0); ?>">UMZUG</a></li>
+                            <?php foreach ($lagerhausMenuItems as $item): ?>
+                                <li><a href="<?= htmlspecialchars($item['url']) ?>" class="<?= menu_active($currentPath === $item['url'] || ($item['slug'] && strpos($currentPath, $item['url']) === 0)); ?>"><?= htmlspecialchars($item['title']) ?></a></li>
+                            <?php endforeach; ?>
                         </ul>
                     </li>
                     <li class="menu-item"><a href="/location/" class="menu-link<?= menu_active($isLocation); ?>">LOCATION</a></li>

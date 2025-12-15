@@ -1,0 +1,65 @@
+{
+    "menu_title": "Internationaler Umzug",
+    "hero": {
+        "title": "Internationaler Umzug Wiesbaden mit MUT Umzüge & Transport",
+        "description": "Planen Sie einen Internationalen Umzug? MUT Umzüge & Transport aus Wiesbaden hilft Ihnen, Ihren Umzug ins Ausland stressfrei zu gestalten. Verlassen Sie sich auf unsere Erfahrung im Auslandstransport und lassen Sie uns Ihren Umzug international sicher und zuverlässig durchführen – mit einer erfahrenen Spedition international an Ihrer Seite.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Alles über den Internationalen Umzug",
+        "paragraphs": {
+            "0": "Ein Internationaler Umzug ist eine große Herausforderung, die sorgfältige Planung und Organisation erfordert. Wenn Sie sich auf einen Umzug ins Ausland vorbereiten, ist es wichtig, einen zuverlässigen Partner wie MUT Umzüge & Transport aus Wiesbaden an Ihrer Seite zu haben. Mit unserer langjährigen Erfahrung im Bereich Auslandstransport garantieren wir Ihnen einen reibungslosen und sicheren Umzug international.",
+            "2": "Ganz gleich, ob Sie privat oder als Unternehmen umziehen – wir bieten Ihnen maßgeschneiderte Lösungen für Ihren internationalen Umzug. Unser Team kümmert sich um alle Aspekte, von der Planung bis hin zum sicheren Transport Ihrer Möbel und Habseligkeiten. Als professionelle Spedition international kennen wir uns bestens mit den Anforderungen und Vorschriften verschiedener Länder aus. Vertrauen Sie auf unsere Expertise, um Ihre internationalen Umzugspläne stressfrei umzusetzen."
+        }
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Ein Internationaler Umzug ist für Privatpersonen und Unternehmen eine bedeutende Veränderung, die sorgfältig geplant werden muss. MUT Umzüge & Transport aus Wiesbaden bietet Ihnen maßgeschneiderte Lösungen, die genau auf Ihre Bedürfnisse abgestimmt sind. Ob Umzug ins Ausland für die Familie oder der Auslandstransport für Ihr Unternehmen – wir sorgen dafür, dass alles reibungslos verläuft.",
+        "features": [
+            {
+                "title": "Fachgerechter Transport",
+                "text": "Unser Team sorgt dafür, dass Ihre Möbel sicher und unbeschädigt ankommen. Mit unserer langjährigen Erfahrung garantieren wir höchste Sorgfalt."
+            },
+            {
+                "title": "Versicherungsschutz inklusive",
+                "text": "Sie können beruhigt sein – wir versichern Ihre Habseligkeiten während des gesamten Umzugs. Sollte etwas passieren, sind Sie gesetzlich abgesichert."
+            },
+            {
+                "title": "Steuerfrei Umziehen",
+                "text": "NATO- und US-Soldaten profitieren von steuerfreien Umzugsservices durch VAT Forms – für weniger Umzugskosten."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "Wie es funktioniert",
+        "intro": "Ein Internationaler Umzug erfordert eine sorgfältige Planung und präzise Ausführung. MUT Umzüge & Transport aus Wiesbaden begleitet Sie durch den gesamten Prozess, um sicherzustellen, dass Ihr Umzug ins Ausland stressfrei und effizient verläuft. Zunächst beginnen wir mit einer umfassenden Beratung, bei der wir Ihre individuellen Bedürfnisse besprechen und den besten Ablauf für Ihren Auslandstransport planen.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Umfassende Beratung"
+            },
+            {
+                "number": "02",
+                "title": "Sicheres Verpacken"
+            },
+            {
+                "number": "03",
+                "title": "Zollformalitäten und Bestimmungen"
+            },
+            {
+                "number": "04",
+                "title": "Auslandstransport"
+            },
+            {
+                "number": "05",
+                "title": "Ankunft am Zielort"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [],
+    "service_areas": []
+}

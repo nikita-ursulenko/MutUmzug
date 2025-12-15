@@ -1,0 +1,112 @@
+{
+    "menu_title": "Nationaler Umzug",
+    "hero": {
+        "title": "Nationaler Umzug Wiesbaden mit MUT Umzüge & Transport",
+        "description": "Planen Sie einen nationalen Umzug Wiesbaden? Wir bieten Ihnen professionellen Umzugsservice Deutschland für Ihren Inlandsumzug oder Fernumzug. Vertrauen Sie auf die Experten von MUT Umzüge & Transport, Ihrem zuverlässigen Partner für Umzüge innerhalb Deutschlands.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Alles über den Nationalen Umzug Wiesbaden",
+        "paragraphs": [
+            "Ein nationaler Umzug Wiesbaden ist mehr als nur das Verpacken von Möbeln und Kisten – es ist ein gut geplanter Prozess, der Ihre gesamte Umzugserfahrung erleichtern kann. Bei MUT Umzüge & Transport bieten wir Ihnen nicht nur einen Umzugsservice Deutschland, sondern auch maßgeschneiderte Lösungen für Ihren Inlandsumzug oder Fernumzug. Egal, ob Sie innerhalb Deutschlands umziehen oder von einer weit entfernten Stadt in Wiesbaden starten, wir sorgen dafür, dass Ihr Umzug sicher und effizient verläuft.",
+            "Mit unserer jahrelangen Erfahrung wissen wir, dass jeder Umzug individuell ist. Daher bieten wir Ihnen nicht nur Transport, sondern auch einen Rundum-Service: vom Packen der Kartons bis zum sicheren Transport Ihrer wertvollen Möbel. Als Ihr zuverlässiger Partner für einen nationalen Umzug Wiesbaden stellen wir sicher, dass Ihr Umzug stressfrei abläuft, damit Sie sich ganz auf den Start in Ihrem neuen Zuhause konzentrieren können. Vertrauen Sie auf den Umzugsservice von MUT Umzüge & Transport – Ihrem Experten für Umzüge innerhalb Deutschlands."
+        ]
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Maßgeschneiderte Umzugslösungen für nationale Umzüge ab Wiesbaden. Wir bieten individuelle Lösungen für jeden Umzug – lokal und international.",
+        "features": [
+            {
+                "title": "Individuelle Lösungen",
+                "text": "Individuelle Lösungen für jeden Umzug – lokal und international. Wir passen unsere Dienstleistungen an Ihre spezifischen Bedürfnisse an."
+            },
+            {
+                "title": "Sicherer Transport",
+                "text": "Sicherer Transport von Möbeln, Elektronik und empfindlichen Gegenständen. Wir gewährleisten, dass Ihre Habseligkeiten sicher und unbeschädigt ankommen."
+            },
+            {
+                "title": "Erfahrene Umzugsprofis",
+                "text": "Erfahrene Umzugsprofis, die ihre Arbeit beherrschen. Unser Team verfügt über langjährige Erfahrung im Umzugsservice Deutschland."
+            },
+            {
+                "title": "Flexibilität",
+                "text": "Flexibilität bei kurzfristigen Anfragen und besonderen Anforderungen. Wir passen uns Ihren Zeitplänen und Bedürfnissen an."
+            },
+            {
+                "title": "Perfekt abgestimmt auf Privatkunden und Unternehmen",
+                "text": "Ein nationaler Umzug Wiesbaden mit MUT Umzüge & Transport ist genau auf die unterschiedlichen Anforderungen von Privatkunden und Unternehmen abgestimmt. Ob Sie als Privatperson in eine neue Wohnung ziehen oder ein Unternehmen einen Inlandsumzug innerhalb Deutschlands plant, wir bieten für jedes Vorhaben den passenden Service."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "So funktioniert unser Nationaler Umzug Wiesbaden",
+        "intro": "Ein nationaler Umzug Wiesbaden mit MUT Umzüge & Transport läuft in mehreren gut abgestimmten Schritten ab, um Ihnen den bestmöglichen Service zu bieten.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Persönliche Beratung"
+            },
+            {
+                "number": "02",
+                "title": "Detaillierte Planung"
+            },
+            {
+                "number": "03",
+                "title": "Sorgfältige Verpackung"
+            },
+            {
+                "number": "04",
+                "title": "Sicherer Transport"
+            },
+            {
+                "number": "05",
+                "title": "Zusatzleistungen"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [
+        {
+            "title": "Fachgerechter Transport",
+            "text": "Unser Team sorgt dafür, dass Ihre Möbel sicher und unbeschädigt ankommen. Mit unserer langjährigen Erfahrung garantieren wir höchste Sorgfalt."
+        },
+        {
+            "title": "Versicherungsschutz inklusive",
+            "text": "Sie können beruhigt sein – wir versichern Ihre Habseligkeiten während des gesamten Umzugs. Sollte etwas passieren, sind Sie gesetzlich abgesichert."
+        },
+        {
+            "title": "Steuerfrei Umziehen",
+            "text": "NATO- und US-Soldaten profitieren von steuerfreien Umzugsservices durch VAT Forms – für weniger Umzugskosten."
+        },
+        {
+            "title": "Zusatzleistungen",
+            "text": "Wir bieten Ihnen auch Zusatzleistungen wie Möbelmontage und Entsorgung an, damit Ihr Umzug so stressfrei wie möglich verläuft."
+        }
+    ],
+    "service_areas": [
+        "Frankfurt",
+        "Wiesbaden",
+        "Mainz",
+        "Offenbach",
+        "Oestrich-Winkel",
+        "Rüdesheim",
+        "Schlangenbad",
+        "Idstein",
+        "Groß-Gerau",
+        "Eschborn",
+        "Flörsheim",
+        "Ginsheim-Gustavsburg",
+        "Kelkheim",
+        "Kelsterbach",
+        "Mörfelden-Waldorf",
+        "Raunheim",
+        "Rüsselsheim",
+        "Trebur",
+        "Nauheim",
+        "Hofheim"
+    ]
+}
+

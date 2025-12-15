@@ -1,0 +1,107 @@
+{
+    "menu_title": "Lagerhaus",
+    "hero": {
+        "title": "Lagerhaus und Einlagerung mit MUT Umzüge & Transport - Sicher, Komfortabel und Flexibel",
+        "description": "Benötigen Sie eine sichere und komfortable Lösung für die Einlagerung Ihrer Güter? Lagerhaus und Einlagerung mit MUT Umzüge & Transport – Sicher, Komfortabel und Flexibel. Bei MUT Umzüge & Transport bieten wir Ihnen professionelle Lagerhausdienstleistungen, um Ihre persönlichen oder geschäftlichen Gegenstände sicher und flexibel zu lagern. Unser modernes Lagerhaus gewährleistet eine zuverlässige Aufbewahrung Ihrer Güter, sei es für kurze oder längere Zeiträume.",
+        "image": "/assets/images/lagerhouse/umzug.jpg"
+    },
+    "overview": {
+        "title": "Überblick",
+        "paragraphs": [
+            "Unser Lagerhaus bietet die ideale Umgebung für die Einlagerung verschiedenster Güter, sei es Haushaltsgegenstände, Büromöbel, Waren oder Archive.",
+            "Wir stellen Ihnen maßgeschneiderte Lagerflächen zur Verfügung, die Ihren individuellen Anforderungen gerecht werden."
+        ]
+    },
+    "why_choose": {
+        "title": "Warum uns wählen",
+        "intro": "Wir verstehen, dass die Einlagerung Ihrer Güter Vertrauen und Zuverlässigkeit erfordert. Deshalb bieten wir Ihnen umfassende Lagerhauslösungen, die Sicherheit, Sauberkeit und Flexibilität in den Mittelpunkt stellen.",
+        "features": [
+            {
+                "title": "Sicherheit und Schutz Ihrer Güter",
+                "text": "Die Sicherheit Ihrer eingelagerten Güter hat für uns höchste Priorität. Unser Lagerhaus ist mit modernen Sicherheitssystemen ausgestattet, darunter Videoüberwachung, Alarmanlagen und Zugangskontrollen. Ihr Eigentum ist bei uns in sicheren Händen."
+            },
+            {
+                "title": "Verpackung und Schutz",
+                "text": "Unsere geschulten Mitarbeiter verpacken Ihre Gegenstände sorgfältig und verwenden hochwertiges Verpackungsmaterial, um einen sicheren Transport zu gewährleisten. Zudem achten wir darauf, dass jeder Artikel individuell geschützt wird, um Beschädigungen während des Transports zuverlässig zu vermeiden."
+            },
+            {
+                "title": "Sauberkeit und Klimatisierung",
+                "text": "Unser Lagerhaus wird regelmäßig gereinigt und gepflegt, um optimale Bedingungen für die Aufbewahrung Ihrer Güter zu gewährleisten. Darüber hinaus bieten wir klimatisierte Lagerflächen, um empfindliche Gegenstände vor Temperaturschwankungen zu schützen."
+            },
+            {
+                "title": "Einfacher Zugriff auf Ihre Güter",
+                "text": "Wir wissen, dass Sie möglicherweise Zugriff auf Ihre eingelagerten Güter benötigen. Deshalb bieten wir Ihnen eine bequeme und unkomplizierte Möglichkeit, auf Ihre Lagerflächen zuzugreifen, wenn Sie sie benötigen. Egal, ob Sie Ihre Güter für kurze oder langfristige Zeiträume einlagern möchten, wir passen uns Ihren Bedürfnissen an."
+            }
+        ]
+    },
+    "how_it_works": {
+        "title": "Wie es funktioniert",
+        "intro": "Unser Lagerhausservice wird in mehreren klar strukturierten Schritten durchgeführt, um Ihnen einen reibungslosen Ablauf zu gewährleisten.",
+        "steps": [
+            {
+                "number": "01",
+                "title": "Beratung und Bedarfsanalyse"
+            },
+            {
+                "number": "02",
+                "title": "Verpackung und Vorbereitung"
+            },
+            {
+                "number": "03",
+                "title": "Transport und Einlagerung"
+            },
+            {
+                "number": "04",
+                "title": "Sichere Verwahrung"
+            },
+            {
+                "number": "05",
+                "title": "Zugriff und Rücktransport"
+            }
+        ]
+    },
+    "gallery": {
+        "image_1": "/assets/images/lagerhouse/umzug/cta1.png",
+        "image_2": "/assets/images/lagerhouse/umzug/cta2.jpg"
+    },
+    "included_items": [
+        {
+            "title": "Maßgeschneiderte Lagerflächen",
+            "text": "Wir stellen Ihnen individuelle Lagerflächen zur Verfügung, die Ihren spezifischen Anforderungen und Bedürfnissen gerecht werden. Egal ob Haushaltsgegenstände, Büromöbel, Waren oder Archive."
+        },
+        {
+            "title": "Moderne Sicherheitssysteme",
+            "text": "Unser Lagerhaus ist mit Videoüberwachung, Alarmanlagen und Zugangskontrollen ausgestattet, um maximale Sicherheit für Ihre Güter zu gewährleisten."
+        },
+        {
+            "title": "Professionelle Verpackung",
+            "text": "Unsere geschulten Mitarbeiter verpacken Ihre Gegenstände sorgfältig mit hochwertigem Verpackungsmaterial und achten auf individuellen Schutz jedes Artikels."
+        },
+        {
+            "title": "Klimatisierte Lagerräume",
+            "text": "Wir bieten klimatisierte Lagerflächen an, um empfindliche Gegenstände vor Temperaturschwankungen zu schützen. Regelmäßige Reinigung und Pflege gewährleisten optimale Bedingungen."
+        }
+    ],
+    "service_areas": [
+        "Frankfurt",
+        "Wiesbaden",
+        "Mainz",
+        "Offenbach",
+        "Oestrich-Winkel",
+        "Rüdesheim",
+        "Schlangenbad",
+        "Idstein",
+        "Groß-Gerau",
+        "Eschborn",
+        "Flörsheim",
+        "Ginsheim-Gustavsburg",
+        "Kelkheim",
+        "Kelsterbach",
+        "Mörfelden-Waldorf",
+        "Raunheim",
+        "Rüsselsheim",
+        "Trebur",
+        "Nauheim",
+        "Hofheim"
+    ]
+}
