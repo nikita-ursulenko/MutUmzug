@@ -175,21 +175,33 @@ require_once $rootDir . '/Layout/header.php';
         [
             [
                 'avatar' => '/assets/images/lagerhouse/umzug/reviews_person.jpg',
-                'name' => 'Maxin Will',
-                'role' => 'Product Manager',
-                'text' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco'
+                'name' => 'Thomas Müller',
+                'role' => 'Geschäftsführer',
+                'text' => 'Wir waren sehr zufrieden mit dem Service von MUT Umzüge. Das Team war pünktlich, professionell und sehr vorsichtig mit unseren Möbeln. Der Umzug nach Frankreich verlief reibungslos und ohne Probleme. Besonders beeindruckt hat uns die gute Kommunikation und die transparente Abrechnung. Sehr empfehlenswert!'
             ],
             [
                 'avatar' => '/assets/images/lagerhouse/umzug/reviews_person.jpg',
-                'name' => 'Maxin Will',
-                'role' => 'Product Manager',
-                'text' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco'
+                'name' => 'Anna Schneider',
+                'role' => 'Familienmutter',
+                'text' => 'Als Familie mit zwei Kindern war der Umzug nach Spanien eine große Herausforderung. MUT Umzüge hat uns dabei sehr unterstützt. Die Mitarbeiter waren geduldig, freundlich und haben alles sorgfältig verpackt. Besonders die Kinderzimmer wurden mit viel Sorgfalt behandelt. Vielen Dank für den stressfreien Umzug!'
             ],
             [
                 'avatar' => '/assets/images/lagerhouse/umzug/reviews_person.jpg',
-                'name' => 'Maxin Will',
-                'role' => 'Product Manager',
-                'text' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamcoLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud exercitation ullamco'
+                'name' => 'Dr. Michael Weber',
+                'role' => 'Arzt',
+                'text' => 'Der internationale Umzug unserer Praxis war eine komplexe Aufgabe. MUT Umzüge hat alles perfekt organisiert - von der Verpackung der medizinischen Geräte bis zur termingerechten Ankunft in Italien. Die professionelle Herangehensweise und die Zuverlässigkeit haben uns überzeugt. Absolut zuverlässig!'
+            ],
+            [
+                'avatar' => '/assets/images/lagerhouse/umzug/reviews_person.jpg',
+                'name' => 'Sabine Hoffmann',
+                'role' => 'Unternehmerin',
+                'text' => 'Unser Firmenumzug nach Österreich wurde von MUT Umzüge hervorragend durchgeführt. Das Team hat unsere Büroeinrichtung sehr sorgfältig demontiert, verpackt und am neuen Standort wieder aufgebaut. Die minimale Ausfallzeit war entscheidend für unser Geschäft. Top Service!'
+            ],
+            [
+                'avatar' => '/assets/images/lagerhouse/umzug/reviews_person.jpg',
+                'name' => 'Peter Fischer',
+                'role' => 'Rentner',
+                'text' => 'Als Rentner war ich zunächst besorgt wegen des Umzugs nach Portugal. Aber MUT Umzüge hat alle meine Bedenken zerstreut. Die Mitarbeiter waren sehr respektvoll, haben auf meine Wünsche gehört und alles sehr behutsam behandelt. Der Umzug war stressfrei und gut organisiert. Vielen Dank!'
             ]
         ],
         [

@@ -273,33 +273,23 @@
     const carouselWrapper = document.querySelector('.umzug-testimonials-carousel-wrapper');
     const carousel = document.querySelector('.umzug-testimonials-carousel');
     const cards = document.querySelectorAll('.umzug-testimonial-card');
-    const dots = document.querySelectorAll('.umzug-pagination-dot');
+    const pagination = document.querySelector('.umzug-testimonials-pagination');
     
-    if (!carouselWrapper || !carousel || cards.length === 0 || dots.length === 0) return;
+    if (!carouselWrapper || !carousel || cards.length === 0 || !pagination) return;
     
-    let currentIndex = 0; // Start at first card
-    let visibleCards = 3;
+    let currentIndex = 0; // индекс первой видимой карточки
+    let visibleCards = 1; // сколько карточек влезает в видимую область
+    let totalPages = 1;   // сколько всего "страниц" (точек)
+    let dots = [];        // актуальный список точек
     
-    // Calculate visible cards based on screen size
-    function updateVisibleCards() {
-        const width = window.innerWidth;
-        if (width <= 768) {
-            visibleCards = 1; // Mobile: show 1 card
-        } else if (width <= 1200) {
-            visibleCards = 2; // Tablet: show 2 cards
-        } else {
-            visibleCards = 3; // Desktop: show 3 cards
-        }
-    }
-    
-    // Get card dimensions
+    // Получаем размеры карточки и gap между ними
     function getCardDimensions() {
         if (cards.length === 0) return { width: 403.85, gap: 24.23 };
+        
         const firstCard = cards[0];
         const cardRect = firstCard.getBoundingClientRect();
         let cardWidth = cardRect.width;
         
-        // Fallback to computed style if getBoundingClientRect returns 0
         if (!cardWidth || cardWidth === 0) {
             const cardStyle = window.getComputedStyle(firstCard);
             cardWidth = parseFloat(cardStyle.width) || 403.85;
@@ -307,35 +297,90 @@
         
         const carouselStyle = window.getComputedStyle(carousel);
         const gap = parseFloat(carouselStyle.gap) || 24.23;
-        return { width: cardWidth, gap: gap };
+        
+        return { width: cardWidth, gap };
     }
     
-    // Update carousel position
-    function updateCarousel() {
-        updateVisibleCards();
+    // Пересчитываем, сколько карточек умещается в видимую область
+    function updateVisibleCards() {
         const { width, gap } = getCardDimensions();
+        const wrapperWidth = carouselWrapper.clientWidth || carouselWrapper.getBoundingClientRect().width;
         
-        // On tablet, we want to show 2 cards at a time, starting from currentIndex
-        // So translateX should be calculated based on currentIndex
+        if (!wrapperWidth || !width) {
+            visibleCards = 1;
+            return;
+        }
+        
+        const perView = Math.floor(wrapperWidth / (width + gap));
+        visibleCards = Math.max(1, perView);
+    }
+    
+    // Пересчитываем количество страниц (точек) и пересобираем пагинацию
+    function rebuildDots() {
+        updateVisibleCards();
+        
+        // Рассчитываем количество страниц
+        // Максимальный индекс, с которого можно начать показ (чтобы последняя карточка была видна)
+        const maxStartIndex = Math.max(0, cards.length - visibleCards);
+        
+        // Если все карточки помещаются на одном слайде, нужна только одна точка
+        if (maxStartIndex === 0) {
+            totalPages = 1;
+        } else if (maxStartIndex < visibleCards) {
+            // Если maxStartIndex меньше visibleCards, нам нужны 2 страницы:
+            // одна начинается с 0, другая с maxStartIndex
+            totalPages = 2;
+        } else {
+            // Количество страниц = сколько раз мы можем сдвинуть на visibleCards позиций,
+            // пока не достигнем maxStartIndex
+            totalPages = Math.floor(maxStartIndex / visibleCards) + 1;
+            
+            // Проверяем: если последняя страница начинается строго после maxStartIndex, она избыточна
+            const lastPageStartIndex = (totalPages - 1) * visibleCards;
+            if (lastPageStartIndex > maxStartIndex) {
+                totalPages = Math.max(1, totalPages - 1);
+            }
+        }
+        
+        // Очищаем существующие точки и создаём новые
+        pagination.innerHTML = '';
+        dots = [];
+        
+        for (let i = 0; i < totalPages; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'umzug-pagination-dot' + (i === 0 ? ' umzug-pagination-dot-active' : '');
+            dot.setAttribute('data-index', String(i));
+            
+            dot.addEventListener('click', function() {
+                // При клике переходим на соответствующую "страницу"
+                const pageIndex = i;
+                const maxStartIndex = Math.max(0, cards.length - visibleCards);
+                currentIndex = Math.min(pageIndex * visibleCards, maxStartIndex);
+                updateCarouselPositionAndDots();
+            });
+            
+            pagination.appendChild(dot);
+            dots.push(dot);
+        }
+        
+        // Актуализируем currentIndex после изменения числа страниц
+        const currentPage = Math.floor(currentIndex / visibleCards);
+        if (currentPage >= totalPages) {
+            const maxStartIndex = Math.max(0, cards.length - visibleCards);
+            currentIndex = maxStartIndex;
+        }
+    }
+    
+    // Обновляем transform и активную точку
+    function updateCarouselPositionAndDots() {
+        const { width, gap } = getCardDimensions();
         const translateX = -currentIndex * (width + gap);
         carousel.style.transform = `translateX(${translateX}px)`;
         
-        // Update pagination dots
-        // Calculate which dot should be active based on current index and visible cards
-        let activeDotIndex = 0;
-        if (visibleCards === 1) {
-            // Mobile: each dot represents one card
-            activeDotIndex = currentIndex;
-        } else if (visibleCards === 2) {
-            // Tablet: show 2 cards at a time, dots represent starting positions
-            activeDotIndex = Math.min(currentIndex, dots.length - 1);
-        } else {
-            // Desktop: all cards visible, but dots still work for navigation
-            activeDotIndex = Math.min(currentIndex, dots.length - 1);
-        }
+        const activePage = Math.floor(currentIndex / visibleCards);
         
         dots.forEach((dot, index) => {
-            if (index === activeDotIndex) {
+            if (index === activePage) {
                 dot.classList.add('umzug-pagination-dot-active');
             } else {
                 dot.classList.remove('umzug-pagination-dot-active');
@@ -343,56 +388,43 @@
         });
     }
     
-    // Pagination dot click handlers
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', function() {
-            updateVisibleCards();
-            if (visibleCards === 1) {
-                // Mobile: show card at index
-                currentIndex = index;
-            } else if (visibleCards === 2) {
-                // Tablet: show 2 cards starting from index
-                // Make sure we don't go beyond available cards (max 2 cards can be shown)
-                const maxIndex = Math.max(0, cards.length - visibleCards);
-                currentIndex = Math.min(index, maxIndex);
-            } else {
-                // Desktop: all 3 cards visible, dots just for indication
-                currentIndex = 0;
-            }
-            updateCarousel();
-        });
-    });
-    
-    // Handle window resize
+    // Обработка ресайза: пересчёт видимых карточек и точек
     let resizeTimeout;
     window.addEventListener('resize', function() {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(function() {
-            updateVisibleCards();
-            const maxIndex = Math.max(0, cards.length - visibleCards);
-            if (currentIndex > maxIndex) {
-                currentIndex = maxIndex;
+            const prevVisibleCards = visibleCards;
+            rebuildDots();
+            
+            // После пересчёта следим, чтобы currentIndex был валидным
+            const maxStartIndex = Math.max(0, cards.length - visibleCards);
+            if (currentIndex > maxStartIndex) {
+                currentIndex = maxStartIndex;
             }
-            updateCarousel();
+            
+            // Если количество видимых карточек изменилось, то currentIndex уже учитывает пересчёт в rebuildDots
+            if (visibleCards !== prevVisibleCards) {
+                const currentPage = Math.floor(currentIndex / visibleCards);
+                currentIndex = Math.min(currentPage * visibleCards, maxStartIndex);
+            }
+            
+            updateCarouselPositionAndDots();
         }, 250);
     });
     
-    // Auto-slide functionality
+    // Автоскролл
     let autoSlideInterval = null;
     function startAutoSlide() {
         if (autoSlideInterval) return;
+        
         autoSlideInterval = setInterval(function() {
-            updateVisibleCards();
-            // Calculate max index based on visible cards
-            const maxIndex = visibleCards === 1 ? cards.length - 1 : 
-                           visibleCards === 2 ? cards.length - 2 : 
-                           0; // Desktop shows all, so no need to slide
-            if (maxIndex > 0) {
-                currentIndex = (currentIndex + 1) % (maxIndex + 1);
-            } else {
-                currentIndex = (currentIndex + 1) % dots.length;
-            }
-            updateCarousel();
+            if (totalPages <= 1) return;
+            
+            const currentPage = Math.floor(currentIndex / visibleCards);
+            const nextPage = (currentPage + 1) % totalPages;
+            const maxStartIndex = Math.max(0, cards.length - visibleCards);
+            currentIndex = Math.min(nextPage * visibleCards, maxStartIndex);
+            updateCarouselPositionAndDots();
         }, 5000);
     }
     
@@ -403,16 +435,14 @@
         }
     }
     
-    // Pause on hover
-    if (carouselWrapper) {
-        carouselWrapper.addEventListener('mouseenter', stopAutoSlide);
-        carouselWrapper.addEventListener('mouseleave', startAutoSlide);
-    }
+    // Пауза при наведении
+    carouselWrapper.addEventListener('mouseenter', stopAutoSlide);
+    carouselWrapper.addEventListener('mouseleave', startAutoSlide);
     
-    // Initialize
-    updateVisibleCards();
-    currentIndex = 0; // Reset to first card
-    updateCarousel();
+    // Инициализация
+    rebuildDots();
+    currentIndex = 0;
+    updateCarouselPositionAndDots();
     startAutoSlide();
 })();
 
