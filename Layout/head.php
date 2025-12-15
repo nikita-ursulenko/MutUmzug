@@ -122,7 +122,11 @@ $page_og_description = $page_og_description ?? $page_description;
 $page_og_image = $page_og_image ?? '/assets/images/logo-v2.svg';
 
 // Определяем базовый URL для canonical и OG image
-$baseUrl = 'https://mut-umzug.de';
+// Для локальной разработки используем относительный путь, для продакшена - абсолютный
+$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'] ?? 'mut-umzug.de';
+$port = (!empty($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] != 80 && $_SERVER['SERVER_PORT'] != 443) ? ':' . $_SERVER['SERVER_PORT'] : '';
+$baseUrl = $protocol . '://' . $host . $port;
 $canonicalUrl = $baseUrl . $page_path;
 
 // Для Open Graph image используем полный URL
@@ -147,41 +151,41 @@ function esc_html($text) {
     <!-- Favicon -->
     <?php
     $projectRoot = dirname(__DIR__);
-    $timestamp = time();
     
+    // Используем относительные пути для favicon (работают везде)
     // Apple Touch Icon (iOS)
     $appleIcon = $projectRoot . '/apple-touch-icon.png';
     if (file_exists($appleIcon)) {
         $timestamp = filemtime($appleIcon);
-        echo '    <link rel="apple-touch-icon" sizes="180x180" href="' . esc_html($baseUrl . '/apple-touch-icon.png?' . $timestamp) . '">' . "\n";
+        echo '    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?' . $timestamp . '">' . "\n";
     }
     
     // Favicon PNG (современные браузеры)
     $favicon32 = $projectRoot . '/favicon-32x32.png';
     if (file_exists($favicon32)) {
         $timestamp = filemtime($favicon32);
-        echo '    <link rel="icon" type="image/png" sizes="32x32" href="' . esc_html($baseUrl . '/favicon-32x32.png?' . $timestamp) . '">' . "\n";
+        echo '    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?' . $timestamp . '">' . "\n";
     }
     
     $favicon16 = $projectRoot . '/favicon-16x16.png';
     if (file_exists($favicon16)) {
         $timestamp = filemtime($favicon16);
-        echo '    <link rel="icon" type="image/png" sizes="16x16" href="' . esc_html($baseUrl . '/favicon-16x16.png?' . $timestamp) . '">' . "\n";
+        echo '    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?' . $timestamp . '">' . "\n";
     }
     
     // Favicon ICO (старые браузеры)
     $faviconIco = $projectRoot . '/favicon.ico';
     if (file_exists($faviconIco)) {
         $timestamp = filemtime($faviconIco);
-        echo '    <link rel="icon" type="image/x-icon" href="' . esc_html($baseUrl . '/favicon.ico?' . $timestamp) . '">' . "\n";
-        echo '    <link rel="shortcut icon" type="image/x-icon" href="' . esc_html($baseUrl . '/favicon.ico?' . $timestamp) . '">' . "\n";
+        echo '    <link rel="icon" type="image/x-icon" href="/favicon.ico?' . $timestamp . '">' . "\n";
+        echo '    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?' . $timestamp . '">' . "\n";
     }
     
     // Web App Manifest (Android, PWA)
     $manifest = $projectRoot . '/site.webmanifest';
     if (file_exists($manifest)) {
         $timestamp = filemtime($manifest);
-        echo '    <link rel="manifest" href="' . esc_html($baseUrl . '/site.webmanifest?' . $timestamp) . '">' . "\n";
+        echo '    <link rel="manifest" href="/site.webmanifest?' . $timestamp . '">' . "\n";
     }
     
     // Theme color для мобильных браузеров
